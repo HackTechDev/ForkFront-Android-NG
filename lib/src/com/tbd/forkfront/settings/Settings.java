@@ -8,6 +8,7 @@ import androidx.fragment.app.Fragment;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
 import androidx.preference.PreferenceScreen;
+import com.tbd.forkfront.context.CmdRegistry;
 import com.tbd.forkfront.gamepad.GamepadDispatcher;
 import com.tbd.forkfront.gamepad.UiContext;
 
@@ -92,6 +93,7 @@ public class Settings extends AppCompatActivity
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
+    CmdRegistry.init(this);
     super.onCreate(savedInstanceState);
     if (savedInstanceState == null) {
       fragment = new SettingsFragment();

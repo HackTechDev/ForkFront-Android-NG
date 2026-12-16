@@ -75,7 +75,7 @@
 			android:textAppearance="?attr/textAppearanceBodySmall"
 			android:textColor="?attr/colorOnSurfaceVariant"
 			android:gravity="center"
-			android:text="Wizard"
+			android:text="@string/wizard"
 			android:visibility="gone"/>
 
 	</LinearLayout>

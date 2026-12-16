@@ -57,7 +57,7 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
     if (mSelectAllBtn instanceof Button) {
       mSelectAllBtn.setOnClickListener(
           v -> {
-            if (((Button) mSelectAllBtn).getText().equals("Select all")) {
+            if (getString(R.string.select_all).contentEquals(((Button) mSelectAllBtn).getText())) {
               dispatchSelectAll();
             } else {
               dispatchClearAll();
@@ -142,7 +142,7 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
         break;
       }
     }
-    ((Button) mSelectAllBtn).setText(any ? "Clear all" : "Select all");
+    ((Button) mSelectAllBtn).setText(any ? R.string.clear_all : R.string.select_all);
   }
 
   private void toggleItemOrGroupAt(int pos) {

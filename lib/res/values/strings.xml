@@ -5,4 +5,267 @@
     <string name="discard_changes">Discard Changes</string>
     <string name="settings">Settings</string>
     <string name="close">Close</string>
+
+    <string name="cmd_move_north_west">Move North-West</string>
+    <string name="cmd_move_north_west_desc">Move one step diagonally NW</string>
+    <string name="cmd_move_north">Move North</string>
+    <string name="cmd_move_north_desc">Move one step North</string>
+    <string name="cmd_move_north_east">Move North-East</string>
+    <string name="cmd_move_north_east_desc">Move one step diagonally NE</string>
+    <string name="cmd_move_west">Move West</string>
+    <string name="cmd_move_west_desc">Move one step West</string>
+    <string name="cmd_move_east">Move East</string>
+    <string name="cmd_move_east_desc">Move one step East</string>
+    <string name="cmd_move_south_west">Move South-West</string>
+    <string name="cmd_move_south_west_desc">Move one step diagonally SW</string>
+    <string name="cmd_move_south">Move South</string>
+    <string name="cmd_move_south_desc">Move one step South</string>
+    <string name="cmd_move_south_east">Move South-East</string>
+    <string name="cmd_move_south_east_desc">Move one step diagonally SE</string>
+    <string name="cmd_wait">Wait</string>
+    <string name="cmd_wait_desc">Wait one turn</string>
+    <string name="cmd_up_stairs">Up Stairs</string>
+    <string name="cmd_up_stairs_desc">Go up the stairs</string>
+    <string name="cmd_down_stairs">Down Stairs</string>
+    <string name="cmd_down_stairs_desc">Go down the stairs</string>
+    <string name="cmd_travel">Travel</string>
+    <string name="cmd_travel_desc">Travel to a location</string>
+    <string name="cmd_move_far">Move Far</string>
+    <string name="cmd_move_far_desc">Move far in a direction</string>
+    <string name="cmd_force_fight">Force Fight</string>
+    <string name="cmd_force_fight_desc">Fight a monster even if you don\'t see it</string>
+    <string name="cmd_move_without_picking_up">Move Without Picking Up</string>
+    <string name="cmd_move_without_picking_up_desc">Move to a square without picking up items</string>
+    <string name="cmd_throw">Throw</string>
+    <string name="cmd_throw_desc">Throw an item</string>
+    <string name="cmd_fire">Fire</string>
+    <string name="cmd_fire_desc">Fire from your quiver</string>
+    <string name="cmd_apply">Apply</string>
+    <string name="cmd_apply_desc">Apply a tool (wands, etc.)</string>
+    <string name="cmd_zap_wand">Zap Wand</string>
+    <string name="cmd_zap_wand_desc">Zap a wand</string>
+    <string name="cmd_kick">Kick</string>
+    <string name="cmd_kick_desc">Kick something</string>
+    <string name="cmd_inventory">Inventory</string>
+    <string name="cmd_inventory_desc">Show your full inventory</string>
+    <string name="cmd_drop_item">Drop Item</string>
+    <string name="cmd_drop_item_desc">Drop an item from your inventory</string>
+    <string name="cmd_drop_many">Drop Many</string>
+    <string name="cmd_drop_many_desc">Drop several objects</string>
+    <string name="cmd_wield_weapon">Wield Weapon</string>
+    <string name="cmd_wield_weapon_desc">Wield a weapon</string>
+    <string name="cmd_wear_armor">Wear Armor</string>
+    <string name="cmd_wear_armor_desc">Wear a piece of armor</string>
+    <string name="cmd_take_off_armor">Take Off Armor</string>
+    <string name="cmd_take_off_armor_desc">Take off a piece of armor</string>
+    <string name="cmd_take_off_many">Take Off Many</string>
+    <string name="cmd_take_off_many_desc">Take off several pieces of armor</string>
+    <string name="cmd_put_on_accessory">Put On Accessory</string>
+    <string name="cmd_put_on_accessory_desc">Put on a ring or amulet</string>
+    <string name="cmd_remove_accessory">Remove Accessory</string>
+    <string name="cmd_remove_accessory_desc">Remove a ring or amulet</string>
+    <string name="cmd_quiver">Quiver</string>
+    <string name="cmd_quiver_desc">Ready ammunition for firing</string>
+    <string name="cmd_quaff_potion">Quaff Potion</string>
+    <string name="cmd_quaff_potion_desc">Quaff a potion</string>
+    <string name="cmd_eat_food">Eat Food</string>
+    <string name="cmd_eat_food_desc">Eat some food</string>
+    <string name="cmd_swap_weapons">Swap Weapons</string>
+    <string name="cmd_swap_weapons_desc">Exchange primary and secondary weapons</string>
+    <string name="cmd_show_tools">Show Tools</string>
+    <string name="cmd_show_tools_desc">Show tools in inventory</string>
+    <string name="cmd_show_gold">Show Gold</string>
+    <string name="cmd_show_gold_desc">Show amount of gold carried</string>
+    <string name="cmd_show_armor">Show Armor</string>
+    <string name="cmd_show_armor_desc">Show armor being worn</string>
+    <string name="cmd_open_door">Open Door</string>
+    <string name="cmd_open_door_desc">Open a closed door</string>
+    <string name="cmd_close_door">Close Door</string>
+    <string name="cmd_close_door_desc">Close an open door</string>
+    <string name="cmd_pick_up">Pick Up</string>
+    <string name="cmd_pick_up_desc">Pick up items on current square</string>
+    <string name="cmd_search">Search</string>
+    <string name="cmd_search_desc">Search for secret doors and traps</string>
+    <string name="cmd_engrave">Engrave</string>
+    <string name="cmd_engrave_desc">Engrave on the floor</string>
+    <string name="cmd_call_name">Call/Name</string>
+    <string name="cmd_call_name_desc">Name an object or creature</string>
+    <string name="cmd_dip">Dip</string>
+    <string name="cmd_dip_desc">Dip an object into something</string>
+    <string name="cmd_loot">Loot</string>
+    <string name="cmd_loot_desc">Loot a container or altar</string>
+    <string name="cmd_sit">Sit</string>
+    <string name="cmd_sit_desc">Sit down</string>
+    <string name="cmd_chat">Chat</string>
+    <string name="cmd_chat_desc">Talk to a monster</string>
+    <string name="cmd_force">Force</string>
+    <string name="cmd_force_desc">Force a lock</string>
+    <string name="cmd_ride">Ride</string>
+    <string name="cmd_ride_desc">Ride or dismount a steed</string>
+    <string name="cmd_tip">Tip</string>
+    <string name="cmd_tip_desc">Tip over a container</string>
+    <string name="cmd_untrap">Untrap</string>
+    <string name="cmd_untrap_desc">Untrap something</string>
+    <string name="cmd_cast_spell">Cast Spell</string>
+    <string name="cmd_cast_spell_desc">Cast a spell</string>
+    <string name="cmd_read_scroll">Read Scroll</string>
+    <string name="cmd_read_scroll_desc">Read a scroll or book</string>
+    <string name="cmd_enhance_skills">Enhance Skills</string>
+    <string name="cmd_enhance_skills_desc">Improve your weapon skills</string>
+    <string name="cmd_pray">Pray</string>
+    <string name="cmd_pray_desc">Pray to your god</string>
+    <string name="cmd_invoke">Invoke</string>
+    <string name="cmd_invoke_desc">Invoke an artifact\'s special power</string>
+    <string name="cmd_teleport">Teleport</string>
+    <string name="cmd_teleport_desc">Teleport to another location</string>
+    <string name="cmd_look_around">Look Around</string>
+    <string name="cmd_look_around_desc">Show what is on a map square</string>
+    <string name="cmd_look_at_floor">Look at Floor</string>
+    <string name="cmd_look_at_floor_desc">Show what is on the floor here</string>
+    <string name="cmd_discoveries">Discoveries</string>
+    <string name="cmd_discoveries_desc">Show known item types</string>
+    <string name="cmd_options">Options</string>
+    <string name="cmd_options_desc">View/change game options</string>
+    <string name="cmd_show_traps">Show Traps</string>
+    <string name="cmd_show_traps_desc">Show known traps on the level</string>
+    <string name="cmd_help">Help</string>
+    <string name="cmd_help_desc">Show help files</string>
+    <string name="cmd_identify_symbol">Identify Symbol</string>
+    <string name="cmd_identify_symbol_desc">Identify a symbol on the screen</string>
+    <string name="cmd_history">History</string>
+    <string name="cmd_history_desc">Show long version and history</string>
+    <string name="cmd_attributes">Attributes</string>
+    <string name="cmd_attributes_desc">Show your attributes</string>
+    <string name="cmd_annotate">Annotate</string>
+    <string name="cmd_annotate_desc">Add a note to the current level</string>
+    <string name="cmd_conduct">Conduct</string>
+    <string name="cmd_conduct_desc">Show voluntary challenges</string>
+    <string name="cmd_overview">Overview</string>
+    <string name="cmd_overview_desc">Show dungeon overview</string>
+    <string name="cmd_jump">Jump</string>
+    <string name="cmd_jump_desc">Jump to a location</string>
+    <string name="cmd_turn">Turn</string>
+    <string name="cmd_turn_desc">Turn undead</string>
+    <string name="cmd_wipe">Wipe</string>
+    <string name="cmd_wipe_desc">Wipe your face</string>
+    <string name="cmd_save_game">Save Game</string>
+    <string name="cmd_save_game_desc">Save the game and exit</string>
+    <string name="cmd_quit">Quit</string>
+    <string name="cmd_quit_desc">Quit without saving</string>
+    <string name="cmd_version">Version</string>
+    <string name="cmd_version_desc">Show version information</string>
+    <string name="cat_movement">Movement</string>
+    <string name="cat_combat">Combat</string>
+    <string name="cat_inventory">Inventory</string>
+    <string name="cat_magic">Magic</string>
+    <string name="cat_interaction">Interaction</string>
+    <string name="cat_information">Information</string>
+    <string name="cat_misc">Miscellaneous</string>
+    <string name="cat_system">System</string>
+    <string name="status_str">St:</string>
+    <string name="status_dex">Dx:</string>
+    <string name="status_con">Co:</string>
+    <string name="status_int">In:</string>
+    <string name="status_wis">Wi:</string>
+    <string name="status_cha">Ch:</string>
+    <string name="status_score">S:</string>
+    <string name="status_hp">HP:</string>
+    <string name="status_pw">Pw:</string>
+    <string name="status_ac">AC:</string>
+    <string name="status_xp">Xp:</string>
+    <string name="status_time">T:</string>
+    <string name="answer_yes">Yes</string>
+    <string name="answer_no">No</string>
+    <string name="answer_cancel">Cancel</string>
+    <string name="answer_all">All</string>
+    <string name="answer_right">Right</string>
+    <string name="answer_left">Left</string>
+    <string name="answer_continue">Continue</string>
+    <string name="answer_none">None</string>
+    <string name="question_really">Really</string>
+    <string name="more">--More--</string>
+    <string name="more_count">--More (%1$d)--</string>
+    <string name="more_lines">--%1$d more--</string>
+    <string name="select_all">Select all</string>
+    <string name="clear_all">Clear all</string>
+    <string name="save_and_quit">Save and Quit</string>
+    <string name="save_and_quit_confirm">Save your game and quit?</string>
+    <string name="quit_no_save">Quit without Saving</string>
+    <string name="quit_no_save_confirm">Are you sure? All progress since last save will be lost!</string>
+    <string name="name_empty">Name cannot be empty</string>
+    <string name="name_too_long">Name too long</string>
+    <string name="name_exists">Character already exists</string>
+    <string name="commands">Commands</string>
+    <string name="character_identity">%1$s the %2$s</string>
+    <string name="all_commands">All Commands</string>
+    <string name="select_amount">Select amount</string>
+    <string name="back">Back</string>
+    <string name="ok">Ok</string>
+    <string name="command_palette">Command Palette</string>
+    <string name="command_picker">Command Picker</string>
+    <string name="choose_character">Choose your character</string>
+    <string name="character_name">Character name</string>
+    <string name="wizard_mode">Wizard mode</string>
+    <string name="cancel">Cancel</string>
+    <string name="begin">Begin</string>
+    <string name="file_content">File content</string>
+    <string name="save">Save</string>
+    <string name="discard">Discard</string>
+    <string name="tap_to_continue">Tap to continue</string>
+    <string name="preparing">Preparing NetHack content...</string>
+    <string name="pin_commands">Pin Commands</string>
+    <string name="done">Done</string>
+    <string name="wizard">Wizard</string>
+    <string name="new_character">New Character</string>
+    <string name="widget_properties">Widget Properties</string>
+    <string name="button_label">Button Label</string>
+    <string name="horizontal_orientation">Horizontal Orientation</string>
+    <string name="opacity">Opacity</string>
+    <string name="font_size">Font Size</string>
+    <string name="rows">Rows</string>
+    <string name="columns">Columns</string>
+    <string name="command_category">Command Category</string>
+    <string name="context_only">Context-Relevant Only</string>
+    <string name="pin_commands_button">Pin Commands...</string>
+    <string name="move_to_other_screen">Move to Other Screen</string>
+    <string name="delete_widget">Delete Widget</string>
+    <string name="edit_overlay">Edit Overlay</string>
+    <string name="save_game">Save Game</string>
+    <string name="help">Help</string>
+    <string name="version">Version</string>
+    <string name="save_changes">Save Changes</string>
+
+    <!-- In the order of the BL_MASK_* bits of the engine's botl.h -->
+    <string-array name="status_conditions">
+        <item>Bare</item>
+        <item>Blind</item>
+        <item>Busy</item>
+        <item>Conf</item>
+        <item>Deaf</item>
+        <item>Iron</item>
+        <item>Fly</item>
+        <item>FoodPois</item>
+        <item>Glow</item>
+        <item>Grab</item>
+        <item>Hallu</item>
+        <item>Held</item>
+        <item>Icy</item>
+        <item>InLava</item>
+        <item>Lev</item>
+        <item>Parlyz</item>
+        <item>Ride</item>
+        <item>Zzz</item>
+        <item>Slime</item>
+        <item>Slip</item>
+        <item>Stone</item>
+        <item>Strngl</item>
+        <item>Stun</item>
+        <item>Sub</item>
+        <item>TermIll</item>
+        <item>Teth</item>
+        <item>Trap</item>
+        <item>Out</item>
+        <item>WLegs</item>
+        <item>UHold</item>
+    </string-array>
 </resources>

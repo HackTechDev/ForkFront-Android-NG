@@ -207,14 +207,14 @@ public class WidgetLayoutController {
 
     ControlWidget.WidgetData data = new ControlWidget.WidgetData();
     data.type = "palette";
-    data.label = "Commands";
+    data.label = activity.getString(R.string.commands);
     data.x = 100;
     data.y = 100;
     data.w = (int) (100 * density);
     data.h = (int) (60 * density);
 
     MaterialButton btn = ThemeUtils.createButtonText(activity);
-    btn.setText("Commands");
+    btn.setText(data.label);
     btn.setIconResource(android.R.drawable.ic_menu_search);
     btn.setOnClickListener(
         v -> {

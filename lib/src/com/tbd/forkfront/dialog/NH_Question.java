@@ -119,26 +119,26 @@ public class NH_Question {
       switch (choice) {
         case 'y':
         case 'Y':
-          return "Yes";
+          return mRoot.getResources().getString(R.string.answer_yes);
         case 'n':
         case 'N':
-          return "No";
+          return mRoot.getResources().getString(R.string.answer_no);
         case 'q':
         case 'Q':
-          return "Cancel";
+          return mRoot.getResources().getString(R.string.answer_cancel);
         case 'a':
         case 'A':
-          return "All";
+          return mRoot.getResources().getString(R.string.answer_all);
         case 'r':
         case 'R':
-          return "Right";
+          return mRoot.getResources().getString(R.string.answer_right);
         case 'l':
         case 'L':
-          return "Left";
+          return mRoot.getResources().getString(R.string.answer_left);
         case ' ':
-          return "Continue";
+          return mRoot.getResources().getString(R.string.answer_continue);
         case '-':
-          return "None";
+          return mRoot.getResources().getString(R.string.answer_none);
         default:
           return Character.toString(choice);
       }
@@ -212,8 +212,14 @@ public class NH_Question {
       mState.getMapInput().hideControls();
     }
 
+    /** Is this a "Really ...?" question? The engine may ask it in English or translated. */
+    private boolean isReallyQuestion() {
+      return mQuestion.startsWith("Really")
+          || mQuestion.startsWith(mRoot.getResources().getString(R.string.question_really));
+    }
+
     private void maybeDisableInput() {
-      if (mChoices.length == 2 && mQuestion.startsWith("Really")) {
+      if (mChoices.length == 2 && isReallyQuestion()) {
         mIsDisabled = true;
         new Handler()
             .postDelayed(

@@ -8,26 +8,26 @@
         <item
             android:id="@+id/nav_edit_overlay"
             android:icon="@android:drawable/ic_menu_edit"
-            android:title="Edit Overlay" />
+            android:title="@string/edit_overlay" />
         <item
             android:id="@+id/nav_save_game"
             android:icon="@android:drawable/ic_menu_save"
-            android:title="Save Game" />
+            android:title="@string/save_game" />
         <item
             android:id="@+id/nav_quit"
             android:icon="@android:drawable/ic_lock_power_off"
-            android:title="Save and Quit" />
+            android:title="@string/save_and_quit" />
         <item
             android:id="@+id/nav_quit_no_save"
             android:icon="@android:drawable/ic_delete"
-            android:title="Quit without Saving" />
+            android:title="@string/quit_no_save" />
         <item
             android:id="@+id/nav_help"
             android:icon="@android:drawable/ic_menu_help"
-            android:title="Help" />
+            android:title="@string/help" />
         <item
             android:id="@+id/nav_version"
             android:icon="@android:drawable/ic_menu_info_details"
-            android:title="Version" />
+            android:title="@string/version" />
     </group>
 </menu>

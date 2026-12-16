@@ -61,7 +61,7 @@
 				android:layout_height="wrap_content">
 				<Button
 					style="@style/ButtonText"
-					android:text="Ok"
+					android:text="@string/ok"
 					android:layout_gravity="center"
 					android:id="@+id/btn_ok"
 					android:layout_width="match_parent"

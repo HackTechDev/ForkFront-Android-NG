@@ -274,7 +274,7 @@ public class WidgetPropertiesFragment extends DialogFragment {
 
       // Build category list (All + all categories)
       String[] categories = new String[CmdRegistry.Category.values().length + 1];
-      categories[0] = "All Commands";
+      categories[0] = getString(R.string.all_commands);
       for (int i = 0; i < CmdRegistry.Category.values().length; i++) {
         categories[i + 1] = CmdRegistry.Category.values()[i].getDisplayName();
       }
@@ -286,13 +286,13 @@ public class WidgetPropertiesFragment extends DialogFragment {
 
       // Set current value
       if (mCategory == null || mCategory.isEmpty()) {
-        categoryDropdown.setText("All Commands", false);
+        categoryDropdown.setText(getString(R.string.all_commands), false);
       } else {
         try {
           CmdRegistry.Category cat = CmdRegistry.Category.valueOf(mCategory);
           categoryDropdown.setText(cat.getDisplayName(), false);
         } catch (IllegalArgumentException e) {
-          categoryDropdown.setText("All Commands", false);
+          categoryDropdown.setText(getString(R.string.all_commands), false);
         }
       }
 

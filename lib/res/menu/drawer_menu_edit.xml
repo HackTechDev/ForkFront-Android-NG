@@ -8,10 +8,10 @@
         <item
             android:id="@+id/nav_save_changes"
             android:icon="@android:drawable/ic_menu_save"
-            android:title="Save Changes" />
+            android:title="@string/save_changes" />
         <item
             android:id="@+id/nav_discard_changes"
             android:icon="@android:drawable/ic_menu_revert"
-            android:title="Discard Changes" />
+            android:title="@string/discard_changes" />
     </group>
 </menu>

@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_widget">Ajouter un widget</string>
+    <string name="save_layout">Enregistrer la disposition</string>
+    <string name="discard_changes">Annuler les modifications</string>
+    <string name="settings">Réglages</string>
+    <string name="close">Fermer</string>
+
+    <string name="cmd_move_north_west">Nord-ouest</string>
+    <string name="cmd_move_north_west_desc">Faire un pas vers le nord-ouest</string>
+    <string name="cmd_move_north">Nord</string>
+    <string name="cmd_move_north_desc">Faire un pas vers le nord</string>
+    <string name="cmd_move_north_east">Nord-est</string>
+    <string name="cmd_move_north_east_desc">Faire un pas vers le nord-est</string>
+    <string name="cmd_move_west">Ouest</string>
+    <string name="cmd_move_west_desc">Faire un pas vers l\'ouest</string>
+    <string name="cmd_move_east">Est</string>
+    <string name="cmd_move_east_desc">Faire un pas vers l\'est</string>
+    <string name="cmd_move_south_west">Sud-ouest</string>
+    <string name="cmd_move_south_west_desc">Faire un pas vers le sud-ouest</string>
+    <string name="cmd_move_south">Sud</string>
+    <string name="cmd_move_south_desc">Faire un pas vers le sud</string>
+    <string name="cmd_move_south_east">Sud-est</string>
+    <string name="cmd_move_south_east_desc">Faire un pas vers le sud-est</string>
+    <string name="cmd_wait">Attendre</string>
+    <string name="cmd_wait_desc">Attendre un tour</string>
+    <string name="cmd_up_stairs">Monter</string>
+    <string name="cmd_up_stairs_desc">Monter l\'escalier</string>
+    <string name="cmd_down_stairs">Descendre</string>
+    <string name="cmd_down_stairs_desc">Descendre l\'escalier</string>
+    <string name="cmd_travel">Voyager</string>
+    <string name="cmd_travel_desc">Voyager vers un endroit de la carte</string>
+    <string name="cmd_move_far">Aller loin</string>
+    <string name="cmd_move_far_desc">Se déplacer loin dans une direction</string>
+    <string name="cmd_force_fight">Attaquer</string>
+    <string name="cmd_force_fight_desc">Combattre un monstre même sans le voir</string>
+    <string name="cmd_move_without_picking_up">Enjamber</string>
+    <string name="cmd_move_without_picking_up_desc">Avancer sans ramasser les objets</string>
+    <string name="cmd_throw">Lancer</string>
+    <string name="cmd_throw_desc">Lancer un objet</string>
+    <string name="cmd_fire">Tirer</string>
+    <string name="cmd_fire_desc">Tirer avec les munitions du carquois</string>
+    <string name="cmd_apply">Utiliser</string>
+    <string name="cmd_apply_desc">Utiliser un outil</string>
+    <string name="cmd_zap_wand">Baguette</string>
+    <string name="cmd_zap_wand_desc">Utiliser une baguette</string>
+    <string name="cmd_kick">Frapper</string>
+    <string name="cmd_kick_desc">Donner un coup de pied</string>
+    <string name="cmd_inventory">Inventaire</string>
+    <string name="cmd_inventory_desc">Afficher tout l\'inventaire</string>
+    <string name="cmd_drop_item">Poser</string>
+    <string name="cmd_drop_item_desc">Poser un objet</string>
+    <string name="cmd_drop_many">Poser lot</string>
+    <string name="cmd_drop_many_desc">Poser plusieurs objets</string>
+    <string name="cmd_wield_weapon">Manier arme</string>
+    <string name="cmd_wield_weapon_desc">Manier une arme</string>
+    <string name="cmd_wear_armor">Armure</string>
+    <string name="cmd_wear_armor_desc">Mettre une pièce d\'armure</string>
+    <string name="cmd_take_off_armor">Ôter armure</string>
+    <string name="cmd_take_off_armor_desc">Ôter une pièce d\'armure</string>
+    <string name="cmd_take_off_many">Ôter lot</string>
+    <string name="cmd_take_off_many_desc">Ôter plusieurs pièces d\'équipement</string>
+    <string name="cmd_put_on_accessory">Bijou</string>
+    <string name="cmd_put_on_accessory_desc">Mettre un anneau ou une amulette</string>
+    <string name="cmd_remove_accessory">Ôter bijou</string>
+    <string name="cmd_remove_accessory_desc">Ôter un anneau ou une amulette</string>
+    <string name="cmd_quiver">Carquois</string>
+    <string name="cmd_quiver_desc">Préparer des munitions</string>
+    <string name="cmd_quaff_potion">Boire</string>
+    <string name="cmd_quaff_potion_desc">Boire une potion</string>
+    <string name="cmd_eat_food">Manger</string>
+    <string name="cmd_eat_food_desc">Manger quelque chose</string>
+    <string name="cmd_swap_weapons">Autre arme</string>
+    <string name="cmd_swap_weapons_desc">Échanger l\'arme principale et l\'arme secondaire</string>
+    <string name="cmd_show_tools">Voir outils</string>
+    <string name="cmd_show_tools_desc">Afficher les outils utilisés</string>
+    <string name="cmd_show_gold">Voir armes</string>
+    <string name="cmd_show_gold_desc">Afficher les armes maniées</string>
+    <string name="cmd_show_armor">Voir armure</string>
+    <string name="cmd_show_armor_desc">Afficher l\'armure portée</string>
+    <string name="cmd_open_door">Ouvrir</string>
+    <string name="cmd_open_door_desc">Ouvrir une porte fermée</string>
+    <string name="cmd_close_door">Fermer</string>
+    <string name="cmd_close_door_desc">Fermer une porte ouverte</string>
+    <string name="cmd_pick_up">Ramasser</string>
+    <string name="cmd_pick_up_desc">Ramasser les objets de cette case</string>
+    <string name="cmd_search">Fouiller</string>
+    <string name="cmd_search_desc">Chercher portes secrètes et pièges</string>
+    <string name="cmd_engrave">Graver</string>
+    <string name="cmd_engrave_desc">Graver sur le sol</string>
+    <string name="cmd_call_name">Nommer</string>
+    <string name="cmd_call_name_desc">Nommer un objet ou une créature</string>
+    <string name="cmd_dip">Tremper</string>
+    <string name="cmd_dip_desc">Tremper un objet dans quelque chose</string>
+    <string name="cmd_loot">Piller</string>
+    <string name="cmd_loot_desc">Fouiller un conteneur</string>
+    <string name="cmd_sit">S\'asseoir</string>
+    <string name="cmd_sit_desc">S\'asseoir</string>
+    <string name="cmd_chat">Parler</string>
+    <string name="cmd_chat_desc">Parler à quelqu\'un</string>
+    <string name="cmd_force">Forcer</string>
+    <string name="cmd_force_desc">Forcer une serrure</string>
+    <string name="cmd_ride">Monter selle</string>
+    <string name="cmd_ride_desc">Monter une monture ou en descendre</string>
+    <string name="cmd_tip">Renverser</string>
+    <string name="cmd_tip_desc">Renverser un conteneur</string>
+    <string name="cmd_untrap">Désamorcer</string>
+    <string name="cmd_untrap_desc">Désamorcer un piège</string>
+    <string name="cmd_cast_spell">Lancer sort</string>
+    <string name="cmd_cast_spell_desc">Lancer un sort</string>
+    <string name="cmd_read_scroll">Lire</string>
+    <string name="cmd_read_scroll_desc">Lire un parchemin ou un livre</string>
+    <string name="cmd_enhance_skills">Talents</string>
+    <string name="cmd_enhance_skills_desc">Améliorer ses compétences</string>
+    <string name="cmd_pray">Prier</string>
+    <string name="cmd_pray_desc">Prier son dieu</string>
+    <string name="cmd_invoke">Invoquer</string>
+    <string name="cmd_invoke_desc">Invoquer le pouvoir d\'un artefact</string>
+    <string name="cmd_teleport">Téléporter</string>
+    <string name="cmd_teleport_desc">Se téléporter ailleurs</string>
+    <string name="cmd_look_around">Regarder</string>
+    <string name="cmd_look_around_desc">Décrire une case de la carte</string>
+    <string name="cmd_look_at_floor">Voir au sol</string>
+    <string name="cmd_look_at_floor_desc">Décrire ce qui est au sol ici</string>
+    <string name="cmd_discoveries">Connus</string>
+    <string name="cmd_discoveries_desc">Afficher les types d\'objets connus</string>
+    <string name="cmd_options">Options</string>
+    <string name="cmd_options_desc">Voir ou changer les options du jeu</string>
+    <string name="cmd_show_traps">Voir pièges</string>
+    <string name="cmd_show_traps_desc">Identifier un piège voisin</string>
+    <string name="cmd_help">Aide</string>
+    <string name="cmd_help_desc">Afficher l\'aide</string>
+    <string name="cmd_identify_symbol">Symbole</string>
+    <string name="cmd_identify_symbol_desc">Identifier un symbole de l\'écran</string>
+    <string name="cmd_history">Historique</string>
+    <string name="cmd_history_desc">Afficher la version et l\'histoire du jeu</string>
+    <string name="cmd_attributes">Attributs</string>
+    <string name="cmd_attributes_desc">Afficher ses attributs</string>
+    <string name="cmd_annotate">Annoter</string>
+    <string name="cmd_annotate_desc">Ajouter une note au niveau actuel</string>
+    <string name="cmd_conduct">Conduites</string>
+    <string name="cmd_conduct_desc">Afficher les défis volontaires</string>
+    <string name="cmd_overview">Plan</string>
+    <string name="cmd_overview_desc">Afficher un résumé du donjon</string>
+    <string name="cmd_jump">Sauter</string>
+    <string name="cmd_jump_desc">Sauter vers une case</string>
+    <string name="cmd_turn">Repousser</string>
+    <string name="cmd_turn_desc">Repousser les morts-vivants</string>
+    <string name="cmd_wipe">S\'essuyer</string>
+    <string name="cmd_wipe_desc">S\'essuyer le visage</string>
+    <string name="cmd_save_game">Sauvegarder</string>
+    <string name="cmd_save_game_desc">Sauvegarder et quitter</string>
+    <string name="cmd_quit">Abandonner</string>
+    <string name="cmd_quit_desc">Quitter sans sauvegarder</string>
+    <string name="cmd_version">Version</string>
+    <string name="cmd_version_desc">Afficher la version</string>
+    <string name="cat_movement">Déplacement</string>
+    <string name="cat_combat">Combat</string>
+    <string name="cat_inventory">Inventaire</string>
+    <string name="cat_magic">Magie</string>
+    <string name="cat_interaction">Interaction</string>
+    <string name="cat_information">Informations</string>
+    <string name="cat_misc">Divers</string>
+    <string name="cat_system">Système</string>
+    <string name="status_str">Fo:</string>
+    <string name="status_dex">Dx:</string>
+    <string name="status_con">Co:</string>
+    <string name="status_int">In:</string>
+    <string name="status_wis">Sa:</string>
+    <string name="status_cha">Ch:</string>
+    <string name="status_score">S:</string>
+    <string name="status_hp">PV:</string>
+    <string name="status_pw">Pm:</string>
+    <string name="status_ac">CA:</string>
+    <string name="status_xp">Xp:</string>
+    <string name="status_time">T:</string>
+    <string name="answer_yes">Oui</string>
+    <string name="answer_no">Non</string>
+    <string name="answer_cancel">Annuler</string>
+    <string name="answer_all">Tout</string>
+    <string name="answer_right">Droite</string>
+    <string name="answer_left">Gauche</string>
+    <string name="answer_continue">Continuer</string>
+    <string name="answer_none">Aucun</string>
+    <string name="question_really">Vraiment</string>
+    <string name="more">--Suite--</string>
+    <string name="more_count">--Suite (%1$d)--</string>
+    <string name="more_lines">--encore %1$d--</string>
+    <string name="select_all">Tout choisir</string>
+    <string name="clear_all">Tout effacer</string>
+    <string name="save_and_quit">Sauvegarder et quitter</string>
+    <string name="save_and_quit_confirm">Sauvegarder la partie et quitter ?</string>
+    <string name="quit_no_save">Quitter sans sauvegarder</string>
+    <string name="quit_no_save_confirm">Êtes-vous sûr ? Tout ce qui suit la dernière sauvegarde sera perdu !</string>
+    <string name="name_empty">Le nom ne peut pas être vide</string>
+    <string name="name_too_long">Nom trop long</string>
+    <string name="name_exists">Ce personnage existe déjà</string>
+    <string name="commands">Commandes</string>
+    <string name="character_identity">%1$s, %2$s</string>
+    <string name="all_commands">Toutes les commandes</string>
+    <string name="select_amount">Choisir la quantité</string>
+    <string name="back">Retour</string>
+    <string name="ok">OK</string>
+    <string name="command_palette">Commandes</string>
+    <string name="command_picker">Choisir une commande</string>
+    <string name="choose_character">Choisissez votre personnage</string>
+    <string name="character_name">Nom du personnage</string>
+    <string name="wizard_mode">Mode magicien</string>
+    <string name="cancel">Annuler</string>
+    <string name="begin">Commencer</string>
+    <string name="file_content">Contenu du fichier</string>
+    <string name="save">Enregistrer</string>
+    <string name="discard">Abandonner</string>
+    <string name="tap_to_continue">Touchez pour continuer</string>
+    <string name="preparing">Préparation des fichiers du jeu...</string>
+    <string name="pin_commands">Épingler des commandes</string>
+    <string name="done">Terminé</string>
+    <string name="wizard">Magicien</string>
+    <string name="new_character">Nouveau personnage</string>
+    <string name="widget_properties">Propriétés du widget</string>
+    <string name="button_label">Texte du bouton</string>
+    <string name="horizontal_orientation">Orientation horizontale</string>
+    <string name="opacity">Opacité</string>
+    <string name="font_size">Taille du texte</string>
+    <string name="rows">Lignes</string>
+    <string name="columns">Colonnes</string>
+    <string name="command_category">Catégorie de commandes</string>
+    <string name="context_only">Selon la situation seulement</string>
+    <string name="pin_commands_button">Épingler des commandes...</string>
+    <string name="move_to_other_screen">Déplacer vers l\'autre écran</string>
+    <string name="delete_widget">Supprimer le widget</string>
+    <string name="edit_overlay">Modifier l\'affichage</string>
+    <string name="save_game">Sauvegarder</string>
+    <string name="help">Aide</string>
+    <string name="version">Version</string>
+    <string name="save_changes">Enregistrer les modifications</string>
+
+    <!-- In the order of the BL_MASK_* bits of the engine's botl.h -->
+    <string-array name="status_conditions">
+        <item>MainsNues</item>
+        <item>Aveugle</item>
+        <item>Occupé</item>
+        <item>Confus</item>
+        <item>Sourd</item>
+        <item>Fer</item>
+        <item>Vol</item>
+        <item>Intox</item>
+        <item>Lueur</item>
+        <item>Agrippé</item>
+        <item>Hallu</item>
+        <item>Tenu</item>
+        <item>Glace</item>
+        <item>DansLave</item>
+        <item>Lévit</item>
+        <item>Paralysé</item>
+        <item>Monte</item>
+        <item>Zzz</item>
+        <item>Visqueux</item>
+        <item>Glisse</item>
+        <item>Pétrif</item>
+        <item>Étrangl</item>
+        <item>Étourdi</item>
+        <item>Immergé</item>
+        <item>MalMortel</item>
+        <item>Attaché</item>
+        <item>Piégé</item>
+        <item>KO</item>
+        <item>Jambes</item>
+        <item>Tient</item>
+    </string-array>
+</resources>

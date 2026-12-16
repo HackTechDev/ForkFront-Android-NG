@@ -148,6 +148,7 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
         PreferenceManager.getDefaultSharedPreferences(this).getString("theme_mode", "-1");
     AppCompatDelegate.setDefaultNightMode(Integer.parseInt(themeMode));
 
+    CmdRegistry.init(this);
     super.onCreate(savedInstanceState);
 
     Log.print("onCreate");
@@ -480,7 +481,7 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
   public boolean onCreateOptionsMenu(Menu menu) {
 
     Log.print("onCreateOptionsMenu");
-    menu.add(0, 1, 0, "Settings");
+    menu.add(0, 1, 0, R.string.settings);
 
     return super.onCreateOptionsMenu(menu);
   }

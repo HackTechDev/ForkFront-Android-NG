@@ -26,7 +26,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Widget Properties"
+                android:text="@string/widget_properties"
                 android:textAppearance="?attr/textAppearanceTitleLarge"
                 android:layout_centerVertical="true" />
 
@@ -44,7 +44,7 @@
             android:id="@+id/label_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Button Label"
+            android:hint="@string/button_label"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_marginBottom="16dp">
 
@@ -67,7 +67,7 @@
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
-                android:text="Horizontal Orientation"
+                android:text="@string/horizontal_orientation"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
@@ -85,7 +85,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Opacity"
+                android:text="@string/opacity"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:layout_marginBottom="8dp" />
 
@@ -125,7 +125,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Font Size"
+                android:text="@string/font_size"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:layout_marginBottom="8dp" />
 
@@ -166,7 +166,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Rows"
+                android:text="@string/rows"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:layout_marginBottom="8dp" />
 
@@ -207,7 +207,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Columns"
+                android:text="@string/columns"
                 android:textAppearance="?attr/textAppearanceBodyLarge"
                 android:layout_marginBottom="8dp" />
 
@@ -241,7 +241,7 @@
             android:id="@+id/category_layout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Command Category"
+            android:hint="@string/command_category"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             android:layout_marginBottom="16dp"
             android:visibility="gone">
@@ -266,7 +266,7 @@
                 android:layout_width="0dp"
                 android:layout_weight="1"
                 android:layout_height="wrap_content"
-                android:text="Context-Relevant Only"
+                android:text="@string/context_only"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
 
             <com.google.android.material.materialswitch.MaterialSwitch
@@ -287,7 +287,7 @@
                 android:id="@+id/btn_pin_commands"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Pin Commands..."
+                android:text="@string/pin_commands_button"
                 style="@style/ButtonText"
                 app:icon="@android:drawable/ic_menu_edit" />
         </LinearLayout>
@@ -297,7 +297,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="8dp"
-            android:text="Move to Other Screen"
+            android:text="@string/move_to_other_screen"
             style="@style/ButtonText"
             android:visibility="gone"
             app:icon="@android:drawable/ic_menu_share" />
@@ -306,7 +306,7 @@
             android:id="@+id/btn_delete"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Delete Widget"
+            android:text="@string/delete_widget"
             style="@style/ButtonErrorText"
             app:icon="@android:drawable/ic_menu_delete" />
 

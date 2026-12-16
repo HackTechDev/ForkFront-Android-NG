@@ -180,18 +180,18 @@ public class NH_CharacterPicker {
 
   private boolean validate(String name) {
     if (name.isEmpty()) {
-      mErrorText.setText("Name cannot be empty");
+      mErrorText.setText(R.string.name_empty);
       mErrorText.setVisibility(View.VISIBLE);
       return false;
     }
     if (name.length() > mMaxChars - 1) {
-      mErrorText.setText("Name too long");
+      mErrorText.setText(R.string.name_too_long);
       mErrorText.setVisibility(View.VISIBLE);
       return false;
     }
     for (String s : mSaves) {
       if (s.equalsIgnoreCase(name)) {
-        mErrorText.setText("Character already exists");
+        mErrorText.setText(R.string.name_exists);
         mErrorText.setVisibility(View.VISIBLE);
         return false;
       }

@@ -172,7 +172,7 @@ public class CommandPaletteWidget extends ControlWidget implements GameContextLi
             boolean bPinned = mPinnedCommands != null && mPinnedCommands.contains(b.getCommand());
             if (aPinned && !bPinned) return -1;
             if (!aPinned && bPinned) return 1;
-            return a.getDisplayName().compareToIgnoreCase(b.getDisplayName());
+            return CmdRegistry.compareNames(a, b);
           }
         });
 

@@ -21,7 +21,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pin Commands"
+                android:text="@string/pin_commands"
                 android:textAppearance="?attr/textAppearanceTitleLarge"
                 android:layout_centerVertical="true" />
 
@@ -54,7 +54,7 @@
             android:id="@+id/btn_done"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Done"
+            android:text="@string/done"
             style="@style/Widget.Material3.Button" />
 
     </LinearLayout>

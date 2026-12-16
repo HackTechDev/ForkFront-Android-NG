@@ -64,29 +64,6 @@ public class NHW_Status implements NH_Window {
     }
   }
 
-  // Condition bit names
-  private static final String[] CONDITION_NAMES = {
-    "Stone", "Slime", "Strngl", "FoodPois", "TermIll",
-    "Blind", "Deaf", "Stun", "Conf", "Hallu",
-    "Lev", "Fly", "Ride"
-  };
-
-  private static final long[] CONDITION_BITS = {
-    0x00000001L, // BL_MASK_STONE
-    0x00000002L, // BL_MASK_SLIME
-    0x00000004L, // BL_MASK_STRNGL
-    0x00000008L, // BL_MASK_FOODPOIS
-    0x00000010L, // BL_MASK_TERMILL
-    0x00000020L, // BL_MASK_BLIND
-    0x00000040L, // BL_MASK_DEAF
-    0x00000080L, // BL_MASK_STUN
-    0x00000100L, // BL_MASK_CONF
-    0x00000200L, // BL_MASK_HALLU
-    0x00000400L, // BL_MASK_LEV
-    0x00000800L, // BL_MASK_FLY
-    0x00001000L // BL_MASK_RIDE
-  };
-
   // Field indices (from botl.h)
   public static final int BL_TITLE = 0;
   public static final int BL_STR = 1;
@@ -399,12 +376,12 @@ public class NHW_Status implements NH_Window {
         appendField(0, title.value + " ", title.color);
       }
 
-      appendStat(0, BL_STR, "St:");
-      appendStat(0, BL_DX, "Dx:");
-      appendStat(0, BL_CO, "Co:");
-      appendStat(0, BL_IN, "In:");
-      appendStat(0, BL_WI, "Wi:");
-      appendStat(0, BL_CH, "Ch:");
+      appendStat(0, BL_STR, label(R.string.status_str));
+      appendStat(0, BL_DX, label(R.string.status_dex));
+      appendStat(0, BL_CO, label(R.string.status_con));
+      appendStat(0, BL_IN, label(R.string.status_int));
+      appendStat(0, BL_WI, label(R.string.status_wis));
+      appendStat(0, BL_CH, label(R.string.status_cha));
 
       StatusField align = mFields.get(BL_ALIGN);
       if (align != null && align.enabled) {
@@ -413,7 +390,7 @@ public class NHW_Status implements NH_Window {
 
       StatusField score = mFields.get(BL_SCORE);
       if (score != null && score.enabled) {
-        appendField(0, "S:" + score.value + " ", score.color);
+        appendField(0, label(R.string.status_score) + score.value + " ", score.color);
       }
     }
 
@@ -431,30 +408,30 @@ public class NHW_Status implements NH_Window {
       StatusField hp = mFields.get(BL_HP);
       StatusField hpmax = mFields.get(BL_HPMAX);
       if (hp != null && hp.enabled && hpmax != null && hpmax.enabled) {
-        appendField(1, "HP:" + hp.value + "(" + hpmax.value + ") ", hp.color);
+        appendField(1, label(R.string.status_hp) + hp.value + "(" + hpmax.value + ") ", hp.color);
       }
 
       StatusField pw = mFields.get(BL_ENE);
       StatusField pwmax = mFields.get(BL_ENEMAX);
       if (pw != null && pw.enabled && pwmax != null && pwmax.enabled) {
-        appendField(1, "Pw:" + pw.value + "(" + pwmax.value + ") ", pw.color);
+        appendField(1, label(R.string.status_pw) + pw.value + "(" + pwmax.value + ") ", pw.color);
       }
 
       StatusField ac = mFields.get(BL_AC);
       if (ac != null && ac.enabled) {
-        appendField(1, "AC:" + ac.value + " ", ac.color);
+        appendField(1, label(R.string.status_ac) + ac.value + " ", ac.color);
       }
 
       StatusField exp = mFields.get(BL_EXP);
       StatusField xp = mFields.get(BL_XP);
       if (exp != null && exp.enabled) {
         String xpVal = xp != null && xp.enabled ? "/" + xp.value : "";
-        appendField(1, "Xp:" + exp.value + xpVal + " ", exp.color);
+        appendField(1, label(R.string.status_xp) + exp.value + xpVal + " ", exp.color);
       }
 
       StatusField time = mFields.get(BL_TIME);
       if (time != null && time.enabled) {
-        appendField(1, "T:" + time.value + " ", time.color);
+        appendField(1, label(R.string.status_time) + time.value + " ", time.color);
       }
 
       StatusField hunger = mFields.get(BL_HUNGER);
@@ -462,12 +439,25 @@ public class NHW_Status implements NH_Window {
         appendField(1, hunger.value + " ", hunger.color);
       }
 
-      for (int i = 0; i < CONDITION_BITS.length; i++) {
-        if ((mConditionMask & CONDITION_BITS[i]) != 0) {
-          int nhColor = (int) mConditionColorMasks[i];
-          appendField(1, CONDITION_NAMES[i] + " ", nhColor);
+      String[] names = StatusConditions.names(mViews[0].getResources());
+      for (int i = 0; i < names.length; i++) {
+        long bit = 1L << i;
+        if ((mConditionMask & bit) != 0) {
+          appendField(1, names[i] + " ", conditionColor(bit));
         }
       }
+    }
+
+    /** Color whose mask includes this condition, or -1 for the default text color. */
+    private int conditionColor(long bit) {
+      for (int i = 0; i < 16; i++) {
+        if ((mConditionColorMasks[i] & bit) != 0) return i;
+      }
+      return -1;
+    }
+
+    private String label(int resId) {
+      return mViews[0].getResources().getString(resId);
     }
 
     private void appendStat(int row, int fieldIdx, String label) {

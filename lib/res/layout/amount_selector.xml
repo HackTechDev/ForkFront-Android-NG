@@ -24,7 +24,7 @@
                 android:layout_height="wrap_content">
 
             <TextView
-                android:text="Select amount"
+                android:text="@string/select_amount"
                 style="@style/DialogText"
                 android:padding="@dimen/padding_medium"
                 android:layout_width="wrap_content"
@@ -102,14 +102,14 @@
                 <Button
                     style="@style/ButtonText"
                     android:id="@+id/btn_1"
-                    android:text="Back"
+                    android:text="@string/back"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"/>
                 <Button
                     style="@style/ButtonText"
                     android:id="@+id/btn_0"
-                    android:text="Ok"
+                    android:text="@string/ok"
                     android:layout_weight="1"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"/>

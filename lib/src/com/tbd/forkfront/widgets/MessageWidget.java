@@ -53,7 +53,7 @@ public class MessageWidget extends ControlWidget implements NHW_Message.MessageU
 
     // Create --More-- TextView
     NH_TextView moreView = new NH_TextView(context);
-    moreView.setText("--More--");
+    moreView.setText(R.string.more);
     moreView.setTextColor(onPrimary);
     moreView.setBackgroundColor(primary);
     moreView.setTextSize(15);
@@ -123,7 +123,7 @@ public class MessageWidget extends ControlWidget implements NHW_Message.MessageU
   private void updateMoreButton() {
     if (mMoreCount > 0) {
       mMoreView.setVisibility(View.VISIBLE);
-      mMoreView.setText("--More (" + mMoreCount + ")--");
+      mMoreView.setText(getResources().getString(R.string.more_count, mMoreCount));
     } else {
       mMoreView.setVisibility(View.GONE);
     }

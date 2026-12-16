@@ -98,7 +98,8 @@ public class CharacterAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     void bind(String name, boolean isLast) {
       SaveMetadata meta = SaveMetadata.load(saveDir, name);
       if (meta.hasMetadata()) {
-        identityText.setText(String.format("%s the %s", name, meta.getRole()));
+        identityText.setText(
+            itemView.getResources().getString(R.string.character_identity, name, meta.getRole()));
         raceChip.setText(meta.getRace());
         alignmentChip.setText(meta.getAlignment());
         wizardChip.setVisibility(meta.isWizard() ? View.VISIBLE : View.GONE);

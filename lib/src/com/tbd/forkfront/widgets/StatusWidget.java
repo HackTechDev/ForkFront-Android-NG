@@ -7,6 +7,7 @@ import com.tbd.forkfront.R;
 import com.tbd.forkfront.ui.AutoFitTextView;
 import com.tbd.forkfront.ui.ThemeUtils;
 import com.tbd.forkfront.window.message.NHW_Status;
+import com.tbd.forkfront.window.message.StatusConditions;
 import com.tbd.forkfront.window.text.TextAttr;
 import java.util.HashMap;
 import java.util.Map;
@@ -21,19 +22,6 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
   private long mConditionMask;
   private long[] mConditionColorMasks;
   private boolean mNeedsRender;
-
-  private static final String[] CONDITION_NAMES = {
-    "Stone", "Slime", "Strngl", "FoodPois", "TermIll",
-    "Blind", "Deaf", "Stun", "Conf", "Hallu",
-    "Lev", "Fly", "Ride"
-  };
-
-  private static final long[] CONDITION_BITS = {
-    0x00000001L, 0x00000002L, 0x00000004L, 0x00000008L,
-    0x00000010L, 0x00000020L, 0x00000040L, 0x00000080L,
-    0x00000100L, 0x00000200L, 0x00000400L, 0x00000800L,
-    0x00001000L
-  };
 
   public StatusWidget(Context context, NHW_Status statusWindow) {
     super(context, createStatusView(context), "status");
@@ -167,17 +155,17 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
 
     NHW_Status.StatusField score = mFieldCache.get(NHW_Status.BL_SCORE);
     if (score != null && score.enabled && !score.value.isEmpty()) {
-      appendField(0, "S:" + score.value, score.color);
+      appendField(0, label(R.string.status_score) + score.value, score.color);
     }
   }
 
   private void buildRow2() {
-    appendStat(1, NHW_Status.BL_STR, "St:");
-    appendStat(1, NHW_Status.BL_DX, "Dx:");
-    appendStat(1, NHW_Status.BL_CO, "Co:");
-    appendStat(1, NHW_Status.BL_IN, "In:");
-    appendStat(1, NHW_Status.BL_WI, "Wi:");
-    appendStat(1, NHW_Status.BL_CH, "Ch:");
+    appendStat(1, NHW_Status.BL_STR, label(R.string.status_str));
+    appendStat(1, NHW_Status.BL_DX, label(R.string.status_dex));
+    appendStat(1, NHW_Status.BL_CO, label(R.string.status_con));
+    appendStat(1, NHW_Status.BL_IN, label(R.string.status_int));
+    appendStat(1, NHW_Status.BL_WI, label(R.string.status_wis));
+    appendStat(1, NHW_Status.BL_CH, label(R.string.status_cha));
   }
 
   private void buildRow3() {
@@ -194,23 +182,23 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     NHW_Status.StatusField hp = mFieldCache.get(NHW_Status.BL_HP);
     NHW_Status.StatusField hpmax = mFieldCache.get(NHW_Status.BL_HPMAX);
     if (hp != null && hp.enabled && hpmax != null && hpmax.enabled) {
-      appendField(2, "HP:" + hp.value + "(" + hpmax.value + ") ", hp.color);
+      appendField(2, label(R.string.status_hp) + hp.value + "(" + hpmax.value + ") ", hp.color);
     }
 
     NHW_Status.StatusField ene = mFieldCache.get(NHW_Status.BL_ENE);
     NHW_Status.StatusField enemax = mFieldCache.get(NHW_Status.BL_ENEMAX);
     if (ene != null && ene.enabled && enemax != null && enemax.enabled) {
-      appendField(2, "Pw:" + ene.value + "(" + enemax.value + ") ", ene.color);
+      appendField(2, label(R.string.status_pw) + ene.value + "(" + enemax.value + ") ", ene.color);
     }
 
     NHW_Status.StatusField ac = mFieldCache.get(NHW_Status.BL_AC);
     if (ac != null && ac.enabled) {
-      appendField(2, "AC:" + ac.value + " ", ac.color);
+      appendField(2, label(R.string.status_ac) + ac.value + " ", ac.color);
     }
 
     NHW_Status.StatusField xp = mFieldCache.get(NHW_Status.BL_XP);
     if (xp != null && xp.enabled) {
-      String xpText = "Xp:" + xp.value;
+      String xpText = label(R.string.status_xp) + xp.value;
 
       NHW_Status.StatusField exp = mFieldCache.get(NHW_Status.BL_EXP);
       if (exp != null && exp.enabled && !exp.value.isEmpty()) {
@@ -222,7 +210,7 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
 
     NHW_Status.StatusField time = mFieldCache.get(NHW_Status.BL_TIME);
     if (time != null && time.enabled && !time.value.isEmpty()) {
-      appendField(2, "T:" + time.value + " ", time.color);
+      appendField(2, label(R.string.status_time) + time.value + " ", time.color);
     }
 
     NHW_Status.StatusField hunger = mFieldCache.get(NHW_Status.BL_HUNGER);
@@ -254,10 +242,12 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
 
   private void appendConditions(int row) {
     // Display active conditions from bitmask
-    for (int i = 0; i < CONDITION_BITS.length && i < CONDITION_NAMES.length; i++) {
-      if ((mConditionMask & CONDITION_BITS[i]) != 0) {
-        int color = findConditionColor(CONDITION_BITS[i]);
-        appendField(row, CONDITION_NAMES[i] + " ", color);
+    String[] names = StatusConditions.names(getResources());
+    for (int i = 0; i < names.length; i++) {
+      long bit = 1L << i;
+      if ((mConditionMask & bit) != 0) {
+        int color = findConditionColor(bit);
+        appendField(row, names[i] + " ", color);
       }
     }
   }
@@ -286,5 +276,9 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     if (mStatusWindow != null) {
       mStatusWindow.removeListener(this);
     }
+  }
+
+  private String label(int resId) {
+    return getResources().getString(resId);
   }
 }

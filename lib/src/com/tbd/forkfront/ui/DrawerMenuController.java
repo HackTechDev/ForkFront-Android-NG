@@ -135,8 +135,8 @@ public class DrawerMenuController {
 
   private void showQuitConfirmation() {
     new androidx.appcompat.app.AlertDialog.Builder(mActivity)
-        .setTitle("Save and Quit")
-        .setMessage("Save your game and quit?")
+        .setTitle(R.string.save_and_quit)
+        .setMessage(R.string.save_and_quit_confirm)
         .setPositiveButton(
             android.R.string.ok,
             (dialog, which) -> {
@@ -151,8 +151,8 @@ public class DrawerMenuController {
 
   private void showQuitNoSaveConfirmation() {
     new androidx.appcompat.app.AlertDialog.Builder(mActivity)
-        .setTitle("Quit without Saving")
-        .setMessage("Are you sure? All progress since last save will be lost!")
+        .setTitle(R.string.quit_no_save)
+        .setMessage(R.string.quit_no_save_confirm)
         .setPositiveButton(
             android.R.string.ok,
             (dialog, which) -> {

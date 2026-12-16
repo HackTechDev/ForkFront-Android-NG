@@ -304,7 +304,7 @@ public class NHW_Message implements NH_Window {
     public void update() {
       updateText();
       if (mDispCount > SHOW_MAX_LINES) {
-        m_more.setText("--" + Integer.toString(mDispCount - SHOW_MAX_LINES) + " more--");
+        m_more.setText(mContext.getString(R.string.more_lines, mDispCount - SHOW_MAX_LINES));
         m_more.setVisibility(View.VISIBLE);
       } else m_more.setVisibility(View.GONE);
     }

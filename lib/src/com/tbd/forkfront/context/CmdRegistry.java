@@ -1,5 +1,9 @@
 package com.tbd.forkfront.context;
 
+import android.content.Context;
+import android.content.res.Resources;
+import com.tbd.forkfront.R;
+import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -13,37 +17,37 @@ import java.util.Set;
 public class CmdRegistry {
 
   public enum Category {
-    MOVEMENT("Movement"),
-    COMBAT("Combat"),
-    INVENTORY("Inventory"),
-    MAGIC("Magic"),
-    INTERACTION("Interaction"),
-    INFORMATION("Information"),
-    MISC("Miscellaneous"),
-    SYSTEM("System");
+    MOVEMENT(R.string.cat_movement),
+    COMBAT(R.string.cat_combat),
+    INVENTORY(R.string.cat_inventory),
+    MAGIC(R.string.cat_magic),
+    INTERACTION(R.string.cat_interaction),
+    INFORMATION(R.string.cat_information),
+    MISC(R.string.cat_misc),
+    SYSTEM(R.string.cat_system);
 
-    private final String displayName;
+    private final int nameResId;
 
-    Category(String displayName) {
-      this.displayName = displayName;
+    Category(int nameResId) {
+      this.nameResId = nameResId;
     }
 
     public String getDisplayName() {
-      return displayName;
+      return sResources.getString(nameResId);
     }
   }
 
   public static class CmdInfo {
     private final String command;
-    private final String displayName;
-    private final String description;
+    private final int nameResId;
+    private final int descResId;
     private final int iconResId; // Placeholder for icon resources
     private final Category category;
 
-    public CmdInfo(String command, String displayName, String description, Category category) {
+    public CmdInfo(String command, int nameResId, int descResId, Category category) {
       this.command = command;
-      this.displayName = displayName;
-      this.description = description;
+      this.nameResId = nameResId;
+      this.descResId = descResId;
       this.category = category;
       this.iconResId = 0; // To be populated later
     }
@@ -53,11 +57,11 @@ public class CmdRegistry {
     }
 
     public String getDisplayName() {
-      return displayName;
+      return sResources.getString(nameResId);
     }
 
     public String getDescription() {
-      return description;
+      return sResources.getString(descResId);
     }
 
     public Category getCategory() {
@@ -86,12 +90,12 @@ public class CmdRegistry {
     }
 
     public String getDisplayLabel() {
-      return displayName + " (" + getDisplayCommand() + ")";
+      return getDisplayName() + " (" + getDisplayCommand() + ")";
     }
 
     @Override
     public String toString() {
-      return displayName;
+      return getDisplayName();
     }
   }
 
@@ -107,115 +111,97 @@ public class CmdRegistry {
           new HashSet<>(
               Arrays.asList("y", "k", "u", "h", "l", "b", "j", "n", "S", "#quit", "#version")));
 
-  private static final List<CmdInfo> ALL_SORTED;
-  private static final List<CmdInfo> PALETTE_SORTED;
+  private static Resources sResources;
+  private static List<CmdInfo> sAllSorted = Collections.emptyList();
+  private static List<CmdInfo> sPaletteSorted = Collections.emptyList();
   private static final Map<Category, List<CmdInfo>> BY_CATEGORY;
 
   static {
-    add("y", "Move North-West", "Move one step diagonally NW", Category.MOVEMENT);
-    add("k", "Move North", "Move one step North", Category.MOVEMENT);
-    add("u", "Move North-East", "Move one step diagonally NE", Category.MOVEMENT);
-    add("h", "Move West", "Move one step West", Category.MOVEMENT);
-    add("l", "Move East", "Move one step East", Category.MOVEMENT);
-    add("b", "Move South-West", "Move one step diagonally SW", Category.MOVEMENT);
-    add("j", "Move South", "Move one step South", Category.MOVEMENT);
-    add("n", "Move South-East", "Move one step diagonally SE", Category.MOVEMENT);
-    add(".", "Wait", "Wait one turn", Category.MOVEMENT);
-    add("<", "Up Stairs", "Go up the stairs", Category.MOVEMENT);
-    add(">", "Down Stairs", "Go down the stairs", Category.MOVEMENT);
-    add("_", "Travel", "Travel to a location", Category.MOVEMENT);
-    add("M", "Move Far", "Move far in a direction", Category.MOVEMENT);
+    add("y", R.string.cmd_move_north_west, R.string.cmd_move_north_west_desc, Category.MOVEMENT);
+    add("k", R.string.cmd_move_north, R.string.cmd_move_north_desc, Category.MOVEMENT);
+    add("u", R.string.cmd_move_north_east, R.string.cmd_move_north_east_desc, Category.MOVEMENT);
+    add("h", R.string.cmd_move_west, R.string.cmd_move_west_desc, Category.MOVEMENT);
+    add("l", R.string.cmd_move_east, R.string.cmd_move_east_desc, Category.MOVEMENT);
+    add("b", R.string.cmd_move_south_west, R.string.cmd_move_south_west_desc, Category.MOVEMENT);
+    add("j", R.string.cmd_move_south, R.string.cmd_move_south_desc, Category.MOVEMENT);
+    add("n", R.string.cmd_move_south_east, R.string.cmd_move_south_east_desc, Category.MOVEMENT);
+    add(".", R.string.cmd_wait, R.string.cmd_wait_desc, Category.MOVEMENT);
+    add("<", R.string.cmd_up_stairs, R.string.cmd_up_stairs_desc, Category.MOVEMENT);
+    add(">", R.string.cmd_down_stairs, R.string.cmd_down_stairs_desc, Category.MOVEMENT);
+    add("_", R.string.cmd_travel, R.string.cmd_travel_desc, Category.MOVEMENT);
+    add("M", R.string.cmd_move_far, R.string.cmd_move_far_desc, Category.MOVEMENT);
 
-    add("F", "Force Fight", "Fight a monster even if you don't see it", Category.COMBAT);
+    add("F", R.string.cmd_force_fight, R.string.cmd_force_fight_desc, Category.COMBAT);
     add(
         "m",
-        "Move Without Picking Up",
-        "Move to a square without picking up items",
+        R.string.cmd_move_without_picking_up,
+        R.string.cmd_move_without_picking_up_desc,
         Category.COMBAT);
-    add("t", "Throw", "Throw an item", Category.COMBAT);
-    add("f", "Fire", "Fire from your quiver", Category.COMBAT);
-    add("a", "Apply", "Apply a tool (wands, etc.)", Category.COMBAT);
-    add("z", "Zap Wand", "Zap a wand", Category.COMBAT);
-    add(String.valueOf((char) 4), "Kick", "Kick something", Category.COMBAT);
+    add("t", R.string.cmd_throw, R.string.cmd_throw_desc, Category.COMBAT);
+    add("f", R.string.cmd_fire, R.string.cmd_fire_desc, Category.COMBAT);
+    add("a", R.string.cmd_apply, R.string.cmd_apply_desc, Category.COMBAT);
+    add("z", R.string.cmd_zap_wand, R.string.cmd_zap_wand_desc, Category.COMBAT);
+    add(String.valueOf((char) 4), R.string.cmd_kick, R.string.cmd_kick_desc, Category.COMBAT);
 
-    add("i", "Inventory", "Show your full inventory", Category.INVENTORY);
-    add("d", "Drop Item", "Drop an item from your inventory", Category.INVENTORY);
-    add("D", "Drop Many", "Drop several objects", Category.INVENTORY);
-    add("w", "Wield Weapon", "Wield a weapon", Category.INVENTORY);
-    add("W", "Wear Armor", "Wear a piece of armor", Category.INVENTORY);
-    add("T", "Take Off Armor", "Take off a piece of armor", Category.INVENTORY);
-    add("A", "Take Off Many", "Take off several pieces of armor", Category.INVENTORY);
-    add("P", "Put On Accessory", "Put on a ring or amulet", Category.INVENTORY);
-    add("R", "Remove Accessory", "Remove a ring or amulet", Category.INVENTORY);
-    add("Q", "Quiver", "Ready ammunition for firing", Category.INVENTORY);
-    add("q", "Quaff Potion", "Quaff a potion", Category.INVENTORY);
-    add("e", "Eat Food", "Eat some food", Category.INVENTORY);
-    add("x", "Swap Weapons", "Exchange primary and secondary weapons", Category.INVENTORY);
-    add("(", "Show Tools", "Show tools in inventory", Category.INVENTORY);
-    add(")", "Show Gold", "Show amount of gold carried", Category.INVENTORY);
-    add("[", "Show Armor", "Show armor being worn", Category.INVENTORY);
+    add("i", R.string.cmd_inventory, R.string.cmd_inventory_desc, Category.INVENTORY);
+    add("d", R.string.cmd_drop_item, R.string.cmd_drop_item_desc, Category.INVENTORY);
+    add("D", R.string.cmd_drop_many, R.string.cmd_drop_many_desc, Category.INVENTORY);
+    add("w", R.string.cmd_wield_weapon, R.string.cmd_wield_weapon_desc, Category.INVENTORY);
+    add("W", R.string.cmd_wear_armor, R.string.cmd_wear_armor_desc, Category.INVENTORY);
+    add("T", R.string.cmd_take_off_armor, R.string.cmd_take_off_armor_desc, Category.INVENTORY);
+    add("A", R.string.cmd_take_off_many, R.string.cmd_take_off_many_desc, Category.INVENTORY);
+    add("P", R.string.cmd_put_on_accessory, R.string.cmd_put_on_accessory_desc, Category.INVENTORY);
+    add("R", R.string.cmd_remove_accessory, R.string.cmd_remove_accessory_desc, Category.INVENTORY);
+    add("Q", R.string.cmd_quiver, R.string.cmd_quiver_desc, Category.INVENTORY);
+    add("q", R.string.cmd_quaff_potion, R.string.cmd_quaff_potion_desc, Category.INVENTORY);
+    add("e", R.string.cmd_eat_food, R.string.cmd_eat_food_desc, Category.INVENTORY);
+    add("x", R.string.cmd_swap_weapons, R.string.cmd_swap_weapons_desc, Category.INVENTORY);
+    add("(", R.string.cmd_show_tools, R.string.cmd_show_tools_desc, Category.INVENTORY);
+    add(")", R.string.cmd_show_gold, R.string.cmd_show_gold_desc, Category.INVENTORY);
+    add("[", R.string.cmd_show_armor, R.string.cmd_show_armor_desc, Category.INVENTORY);
 
-    add("o", "Open Door", "Open a closed door", Category.INTERACTION);
-    add("c", "Close Door", "Close an open door", Category.INTERACTION);
-    add(",", "Pick Up", "Pick up items on current square", Category.INTERACTION);
-    add("s", "Search", "Search for secret doors and traps", Category.INTERACTION);
-    add("E", "Engrave", "Engrave on the floor", Category.INTERACTION);
-    add("C", "Call/Name", "Name an object or creature", Category.INTERACTION);
-    add("#dip", "Dip", "Dip an object into something", Category.INTERACTION);
-    add("#loot", "Loot", "Loot a container or altar", Category.INTERACTION);
-    add("#sit", "Sit", "Sit down", Category.INTERACTION);
-    add("#chat", "Chat", "Talk to a monster", Category.INTERACTION);
-    add("#force", "Force", "Force a lock", Category.INTERACTION);
-    add("#ride", "Ride", "Ride or dismount a steed", Category.INTERACTION);
-    add("#tip", "Tip", "Tip over a container", Category.INTERACTION);
-    add("#untrap", "Untrap", "Untrap something", Category.INTERACTION);
+    add("o", R.string.cmd_open_door, R.string.cmd_open_door_desc, Category.INTERACTION);
+    add("c", R.string.cmd_close_door, R.string.cmd_close_door_desc, Category.INTERACTION);
+    add(",", R.string.cmd_pick_up, R.string.cmd_pick_up_desc, Category.INTERACTION);
+    add("s", R.string.cmd_search, R.string.cmd_search_desc, Category.INTERACTION);
+    add("E", R.string.cmd_engrave, R.string.cmd_engrave_desc, Category.INTERACTION);
+    add("C", R.string.cmd_call_name, R.string.cmd_call_name_desc, Category.INTERACTION);
+    add("#dip", R.string.cmd_dip, R.string.cmd_dip_desc, Category.INTERACTION);
+    add("#loot", R.string.cmd_loot, R.string.cmd_loot_desc, Category.INTERACTION);
+    add("#sit", R.string.cmd_sit, R.string.cmd_sit_desc, Category.INTERACTION);
+    add("#chat", R.string.cmd_chat, R.string.cmd_chat_desc, Category.INTERACTION);
+    add("#force", R.string.cmd_force, R.string.cmd_force_desc, Category.INTERACTION);
+    add("#ride", R.string.cmd_ride, R.string.cmd_ride_desc, Category.INTERACTION);
+    add("#tip", R.string.cmd_tip, R.string.cmd_tip_desc, Category.INTERACTION);
+    add("#untrap", R.string.cmd_untrap, R.string.cmd_untrap_desc, Category.INTERACTION);
 
-    add("Z", "Cast Spell", "Cast a spell", Category.MAGIC);
-    add("r", "Read Scroll", "Read a scroll or book", Category.MAGIC);
-    add("#enhance", "Enhance Skills", "Improve your weapon skills", Category.MAGIC);
-    add("#pray", "Pray", "Pray to your god", Category.MAGIC);
-    add("#invoke", "Invoke", "Invoke an artifact's special power", Category.MAGIC);
-    add("#teleport", "Teleport", "Teleport to another location", Category.MAGIC);
+    add("Z", R.string.cmd_cast_spell, R.string.cmd_cast_spell_desc, Category.MAGIC);
+    add("r", R.string.cmd_read_scroll, R.string.cmd_read_scroll_desc, Category.MAGIC);
+    add("#enhance", R.string.cmd_enhance_skills, R.string.cmd_enhance_skills_desc, Category.MAGIC);
+    add("#pray", R.string.cmd_pray, R.string.cmd_pray_desc, Category.MAGIC);
+    add("#invoke", R.string.cmd_invoke, R.string.cmd_invoke_desc, Category.MAGIC);
+    add("#teleport", R.string.cmd_teleport, R.string.cmd_teleport_desc, Category.MAGIC);
 
-    add(";", "Look Around", "Show what is on a map square", Category.INFORMATION);
-    add(":", "Look at Floor", "Show what is on the floor here", Category.INFORMATION);
-    add("\\", "Discoveries", "Show known item types", Category.INFORMATION);
-    add("O", "Options", "View/change game options", Category.INFORMATION);
-    add("^", "Show Traps", "Show known traps on the level", Category.INFORMATION);
-    add("?", "Help", "Show help files", Category.INFORMATION);
-    add("/", "Identify Symbol", "Identify a symbol on the screen", Category.INFORMATION);
-    add("V", "History", "Show long version and history", Category.INFORMATION);
-    add("X", "Attributes", "Show your attributes", Category.INFORMATION);
-    add("#annotate", "Annotate", "Add a note to the current level", Category.INFORMATION);
-    add("#conduct", "Conduct", "Show voluntary challenges", Category.INFORMATION);
-    add("#overview", "Overview", "Show dungeon overview", Category.INFORMATION);
+    add(";", R.string.cmd_look_around, R.string.cmd_look_around_desc, Category.INFORMATION);
+    add(":", R.string.cmd_look_at_floor, R.string.cmd_look_at_floor_desc, Category.INFORMATION);
+    add("\\", R.string.cmd_discoveries, R.string.cmd_discoveries_desc, Category.INFORMATION);
+    add("O", R.string.cmd_options, R.string.cmd_options_desc, Category.INFORMATION);
+    add("^", R.string.cmd_show_traps, R.string.cmd_show_traps_desc, Category.INFORMATION);
+    add("?", R.string.cmd_help, R.string.cmd_help_desc, Category.INFORMATION);
+    add("/", R.string.cmd_identify_symbol, R.string.cmd_identify_symbol_desc, Category.INFORMATION);
+    add("V", R.string.cmd_history, R.string.cmd_history_desc, Category.INFORMATION);
+    add("X", R.string.cmd_attributes, R.string.cmd_attributes_desc, Category.INFORMATION);
+    add("#annotate", R.string.cmd_annotate, R.string.cmd_annotate_desc, Category.INFORMATION);
+    add("#conduct", R.string.cmd_conduct, R.string.cmd_conduct_desc, Category.INFORMATION);
+    add("#overview", R.string.cmd_overview, R.string.cmd_overview_desc, Category.INFORMATION);
 
-    add("#jump", "Jump", "Jump to a location", Category.MOVEMENT);
-    add("#turn", "Turn", "Turn undead", Category.MISC);
-    add("#wipe", "Wipe", "Wipe your face", Category.MISC);
+    add("#jump", R.string.cmd_jump, R.string.cmd_jump_desc, Category.MOVEMENT);
+    add("#turn", R.string.cmd_turn, R.string.cmd_turn_desc, Category.MISC);
+    add("#wipe", R.string.cmd_wipe, R.string.cmd_wipe_desc, Category.MISC);
 
-    add("S", "Save Game", "Save the game and exit", Category.SYSTEM);
-    add("#quit", "Quit", "Quit without saving", Category.SYSTEM);
-    add("#version", "Version", "Show version information", Category.SYSTEM);
-
-    // Precompute immutable views
-    List<CmdInfo> sorted = new ArrayList<>(ALL_COMMANDS);
-    Collections.sort(
-        sorted,
-        (a, b) -> {
-          int catCompare = a.getCategory().compareTo(b.getCategory());
-          if (catCompare != 0) return catCompare;
-          return a.getDisplayName().compareToIgnoreCase(b.getDisplayName());
-        });
-    ALL_SORTED = Collections.unmodifiableList(sorted);
-
-    List<CmdInfo> palette = new ArrayList<>();
-    for (CmdInfo cmd : ALL_SORTED) {
-      if (isPaletteVisible(cmd)) {
-        palette.add(cmd);
-      }
-    }
-    PALETTE_SORTED = Collections.unmodifiableList(palette);
+    add("S", R.string.cmd_save_game, R.string.cmd_save_game_desc, Category.SYSTEM);
+    add("#quit", R.string.cmd_quit, R.string.cmd_quit_desc, Category.SYSTEM);
+    add("#version", R.string.cmd_version, R.string.cmd_version_desc, Category.SYSTEM);
 
     Map<Category, List<CmdInfo>> byCat = new HashMap<>();
     for (CmdInfo cmd : ALL_COMMANDS) {
@@ -229,8 +215,39 @@ public class CmdRegistry {
     BY_CATEGORY = Collections.unmodifiableMap(byCatUnmod);
   }
 
-  private static void add(String command, String name, String desc, Category cat) {
-    CmdInfo info = new CmdInfo(command, name, desc, cat);
+  /**
+   * Loads the command names in the current language. Must be called by every activity that can be
+   * started directly, before any other use of this class.
+   */
+  public static void init(Context context) {
+    sResources = context.getApplicationContext().getResources();
+
+    List<CmdInfo> sorted = new ArrayList<>(ALL_COMMANDS);
+    Collections.sort(
+        sorted,
+        (a, b) -> {
+          int catCompare = a.getCategory().compareTo(b.getCategory());
+          if (catCompare != 0) return catCompare;
+          return compareNames(a, b);
+        });
+    sAllSorted = Collections.unmodifiableList(sorted);
+
+    List<CmdInfo> palette = new ArrayList<>();
+    for (CmdInfo cmd : sorted) {
+      if (isPaletteVisible(cmd)) {
+        palette.add(cmd);
+      }
+    }
+    sPaletteSorted = Collections.unmodifiableList(palette);
+  }
+
+  /** Compares names following the rules of the current language, for accented letters. */
+  public static int compareNames(CmdInfo a, CmdInfo b) {
+    return Collator.getInstance().compare(a.getDisplayName(), b.getDisplayName());
+  }
+
+  private static void add(String command, int nameResId, int descResId, Category cat) {
+    CmdInfo info = new CmdInfo(command, nameResId, descResId, cat);
     COMMANDS.put(command, info);
     ALL_COMMANDS.add(info);
   }
@@ -249,7 +266,7 @@ public class CmdRegistry {
 
   /** Returns commands sorted by category, then alphabetically within each category. */
   public static List<CmdInfo> getAllSorted() {
-    return ALL_SORTED;
+    return sAllSorted;
   }
 
   /**
@@ -263,6 +280,6 @@ public class CmdRegistry {
 
   /** Returns all palette-visible commands sorted by category and name. */
   public static List<CmdInfo> getPaletteSorted() {
-    return PALETTE_SORTED;
+    return sPaletteSorted;
   }
 }

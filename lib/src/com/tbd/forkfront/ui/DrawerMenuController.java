@@ -14,6 +14,7 @@ import com.tbd.forkfront.R;
 import com.tbd.forkfront.gamepad.GamepadDispatcher;
 import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.gamepad.UiContextArbiter;
+import com.tbd.forkfront.settings.WidgetLayout;
 import java.util.Collections;
 
 public class DrawerMenuController {
@@ -42,6 +43,10 @@ public class DrawerMenuController {
     if (menuButton != null) {
       menuButton.setOnClickListener(v -> openDrawer());
       updateMenuButton();
+      WidgetLayout widgets = mActivity.findViewById(R.id.widgetLayout1);
+      // Also called when a widget is moved, and when the screen is rotated
+      widgets.addOnLayoutChangeListener(
+          (v, l, t, r, b, oldL, oldT, oldR, oldB) -> placeMenuButton(menuButton, widgets));
     }
 
     if (mDrawerLayout != null) {
@@ -103,6 +108,44 @@ public class DrawerMenuController {
 
   public void openDrawer() {
     if (mDrawerLayout != null) mDrawerLayout.openDrawer(GravityCompat.END);
+  }
+
+  /**
+   * Keeps the menu button off the widgets: in the top right corner if it is free, otherwise at the
+   * first free place down the left edge. Only its icon counts, not the touch margin around it.
+   */
+  private void placeMenuButton(View button, WidgetLayout widgets) {
+    int size = mActivity.getResources().getDimensionPixelSize(R.dimen.menu_button_size);
+    int cornerX = widgets.getWidth() - size;
+    int x = cornerX;
+    int y = 0;
+    if (!isFreeForIcon(widgets, cornerX, 0, size)) {
+      int bottom =
+          widgets.getHeight()
+              - mActivity.getResources().getDimensionPixelSize(R.dimen.command_palette_peek_height);
+      for (int top = 0; top + size <= bottom; top += size / 8) {
+        if (isFreeForIcon(widgets, 0, top, size)) {
+          x = 0;
+          y = top;
+          break;
+        }
+      }
+    }
+    // Relative to the corner, where the layout puts the button
+    button.setTranslationX(x - cornerX);
+    button.setTranslationY(y);
+  }
+
+  private static boolean isFreeForIcon(WidgetLayout widgets, int x, int y, int size) {
+    int margin = size / 4;
+    return widgets.isAreaFree(x + margin, y + margin, x + size - margin, y + size - margin);
+  }
+
+  /** Closes the drawer if it is open. Returns false if it was not. */
+  public boolean closeDrawerIfOpen() {
+    if (mDrawerLayout == null || !mDrawerLayout.isDrawerOpen(GravityCompat.END)) return false;
+    mDrawerLayout.closeDrawer(GravityCompat.END);
+    return true;
   }
 
   /** Shows or hides the menu button, as chosen in the settings. */

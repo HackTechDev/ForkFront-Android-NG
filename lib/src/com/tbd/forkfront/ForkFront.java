@@ -668,7 +668,9 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
           mBackTracking = false;
         }
       } else if (event.getAction() == KeyEvent.ACTION_UP) {
-        if (mBackTracking && !event.isCanceled()) {
+        if (mBackTracking
+            && !event.isCanceled()
+            && (mDrawerMenuController == null || !mDrawerMenuController.closeDrawerIfOpen())) {
           EnumSet<Modifier> modifiers = Input.modifiersFromKeyEvent(event);
           handleKeyDown(
               event.getKeyCode(), event.getUnicodeChar(), event.getRepeatCount(), modifiers);

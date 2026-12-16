@@ -106,6 +106,20 @@ public class WidgetLayout extends FrameLayout {
     }
   }
 
+  /** Whether no widget is in this area, given in the coordinates of this layout. */
+  public boolean isAreaFree(int left, int top, int right, int bottom) {
+    for (ControlWidget w : mWidgets) {
+      if (w.getVisibility() == VISIBLE
+          && w.getLeft() < right
+          && w.getRight() > left
+          && w.getTop() < bottom
+          && w.getBottom() > top) {
+        return false;
+      }
+    }
+    return true;
+  }
+
   public void addWidget(ControlWidget widget) {
     if (!mWidgets.contains(widget)) {
       mWidgets.add(widget);

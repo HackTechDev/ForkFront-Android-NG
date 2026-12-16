@@ -108,8 +108,8 @@
             <!-- Opens the navigation drawer, for players who don't know the edge swipe -->
             <ImageButton
                 android:id="@+id/btn_menu"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="@dimen/menu_button_size"
+                android:layout_height="@dimen/menu_button_size"
                 android:layout_gravity="top|end"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/ui_open_drawer"

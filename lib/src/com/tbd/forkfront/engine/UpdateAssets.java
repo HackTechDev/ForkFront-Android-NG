@@ -4,6 +4,7 @@ import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.SharedPreferences;
 import android.content.res.AssetManager;
+import android.content.res.Resources;
 import android.os.Build;
 import android.os.Environment;
 import android.os.Handler;
@@ -14,7 +15,6 @@ import com.tbd.forkfront.Log;
 import com.tbd.forkfront.R;
 import java.io.*;
 import java.lang.ref.WeakReference;
-import java.util.Locale;
 import java.util.Scanner;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -39,6 +39,7 @@ public class UpdateAssets {
     INCOMPATIBLE_VERSION,
   }
 
+  private final Resources mRes;
   private AssetManager mAM;
   private SharedPreferences mPrefs;
   private File mDstPath;
@@ -63,7 +64,8 @@ public class UpdateAssets {
     convertFromOldPreferences(activity);
     mActivityRef = new WeakReference<>(activity);
     mPrefs = PreferenceManager.getDefaultSharedPreferences(activity);
-    mAM = activity.getResources().getAssets();
+    mRes = activity.getResources();
+    mAM = mRes.getAssets();
     mRequiredSpace = 0;
     mTotalWritten = 0;
     mListener = listener;
@@ -125,11 +127,8 @@ public class UpdateAssets {
                   if (mDefaultsFileBackedUp) {
                     String symLinkedPath = "/sdcard/Android/data/" + mNamespace + "/";
                     showMessage(
-                        "Your "
-                            + mDefaultsFile
-                            + " file was replaced during the update."
-                            + " A backup is saved in:\n"
-                            + symLinkedPath);
+                        mRes.getString(
+                            R.string.update_defaults_replaced, mDefaultsFile, symLinkedPath));
                   }
                   Log.print("Starting on: " + mDstPath.getAbsolutePath());
                   mListener.onAssetsReady(mDstPath);
@@ -157,10 +156,8 @@ public class UpdateAssets {
 
         if (dstPath == null) {
           mError =
-              String.format(
-                  Locale.getDefault(),
-                  "Not enough space. %.2fMb required",
-                  (float) (mRequiredSpace) / (1024.f * 1024.f));
+              mRes.getString(
+                  R.string.update_no_space, (float) (mRequiredSpace) / (1024.f * 1024.f));
         } else {
 
           long startns = System.nanoTime();
@@ -185,7 +182,7 @@ public class UpdateAssets {
       return dstPath;
     } catch (IOException e) {
       e.printStackTrace();
-      mError = "Unknown error while preparing content";
+      mError = mRes.getString(R.string.update_error);
       return null;
     }
   }
@@ -198,7 +195,7 @@ public class UpdateAssets {
     builder
         .setMessage(mError)
         .setPositiveButton(
-            "Ok",
+            R.string.ok,
             new DialogInterface.OnClickListener() {
               public void onClick(DialogInterface dialog, int id) {
                 AppCompatActivity a = mActivityRef.get();
@@ -224,7 +221,7 @@ public class UpdateAssets {
     builder
         .setMessage(msg)
         .setPositiveButton(
-            "Ok",
+            R.string.ok,
             new DialogInterface.OnClickListener() {
               public void onClick(DialogInterface dialog, int id) {}
             });

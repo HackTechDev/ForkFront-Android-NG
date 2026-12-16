@@ -235,6 +235,130 @@
     <string name="version">Version</string>
     <string name="save_changes">Enregistrer les modifications</string>
 
+    <string name="pref_tileset">Tuiles</string>
+    <string name="pref_tileset_summary">L\'apparence du monde du jeu</string>
+    <string name="pref_pick_tileset">Choisir une image de tuiles</string>
+    <string name="pref_pick_tileset_summary">Choisir une image sur l\'appareil</string>
+    <string name="pref_tile_width">Largeur des tuiles</string>
+    <string name="pref_tile_width_summary">Largeur d\'une tuile en pixels</string>
+    <string name="pref_tile_height">Hauteur des tuiles</string>
+    <string name="pref_tile_height_summary">Hauteur d\'une tuile en pixels</string>
+    <string name="pref_smooth_scaling">Lisser les tuiles</string>
+    <string name="pref_smooth_scaling_summary">Utiliser un filtrage bilinéaire pour des tuiles plus douces sur les écrans modernes</string>
+    <string name="pref_volume_up">Touche volume +</string>
+    <string name="pref_volume_up_summary">L\'action de la touche volume +</string>
+    <string name="pref_volume_down">Touche volume -</string>
+    <string name="pref_volume_down_summary">L\'action de la touche volume -</string>
+    <string name="pref_travel">Commande Voyager</string>
+    <string name="pref_travel_summary">Quand voyager vers la case touchée sur la carte</string>
+    <string name="pref_gamepad">Manette</string>
+    <string name="pref_gamepad_summary">Configurer les boutons de la manette</string>
+    <string name="pref_gamepad_enabled">Activer la manette</string>
+    <string name="pref_gamepad_enabled_summary">Jouer avec une manette connectée</string>
+    <string name="pref_left_stick">Se déplacer avec le stick gauche</string>
+    <string name="pref_left_stick_summary">Utiliser le stick gauche pour aller dans les 8 directions</string>
+    <string name="pref_diagonals">Diagonales avec la croix</string>
+    <string name="pref_diagonals_summary">Tenir deux directions voisines de la croix pour aller en diagonale</string>
+    <string name="pref_configure_bindings">Configurer les boutons…</string>
+    <string name="pref_configure_bindings_summary">Choisir ce que fait chaque bouton</string>
+    <string name="pref_reset_bindings">Rétablir les réglages d\'origine</string>
+    <string name="pref_reset_bindings_summary">Revenir à la disposition d\'origine des boutons</string>
+    <string name="pref_lock_view">Verrouiller la vue</string>
+    <string name="pref_lock_view_summary">Ne pas suivre le personnage quand toute la carte tient à l\'écran</string>
+    <string name="pref_monospace">Police à chasse fixe</string>
+    <string name="pref_monospace_summary">Donner la même largeur à tous les caractères</string>
+    <string name="pref_border_opacity">Opacité du bord de la carte</string>
+    <string name="pref_border_opacity_summary">L\'opacité du bord autour de la carte</string>
+    <string name="pref_border_opacity_message">De invisible (0) à opaque (255)</string>
+    <string name="pref_theme">Thème</string>
+    <string name="pref_advanced">Avancé</string>
+    <string name="pref_hearse">Hearse</string>
+    <string name="pref_hearse_summary">Partager par internet les fichiers d\'ossements entre joueurs</string>
+    <string name="pref_hearse_enable">Activer Hearse</string>
+    <string name="pref_hearse_enable_summary">Partage d\'ossements. N\'utilisez pas Hearse avec des ossements du mode magicien</string>
+    <string name="pref_hearse_mail">E-mail</string>
+    <string name="pref_hearse_mail_summary">Pour que les responsables de Hearse puissent vous joindre</string>
+    <string name="pref_hearse_name">Pseudo</string>
+    <string name="pref_hearse_name_summary">Le nom affiché sur le site de Hearse</string>
+    <string name="pref_hearse_token">Jeton d\'utilisateur</string>
+    <string name="pref_hearse_token_summary">À copier pour garder la même identité sur plusieurs appareils</string>
+    <string name="pref_hearse_keep">Garder mes ossements</string>
+    <string name="pref_hearse_keep_summary">Sinon, ils sont effacés après l\'envoi</string>
+    <string name="pref_hearse_site">Hearse est hébergé par Krollmark. Touchez ici pour ouvrir son site</string>
+    <string name="pref_edit_options">Modifier le fichier d\'options</string>
+    <string name="pref_fallback_renderer">Utiliser l\'affichage de secours</string>
+    <string name="pref_fallback_renderer_summary">À cocher en cas de problème d\'affichage</string>
+    <string name="pref_about">À propos</string>
+    <string name="pref_credits">Crédits</string>
+    <string name="pref_credits_summary">Les contributeurs de ce portage</string>
+    <string name="bindings_title">Configurer les boutons</string>
+    <string name="bindings_empty">Aucun bouton configuré.</string>
+    <string name="bindings_add">Ajouter un bouton</string>
+    <string name="bindings_other">Autres</string>
+    <string name="binding_locked">Verrouillé</string>
+    <string name="binding_reset_done">Bouton d\'origine rétabli</string>
+    <string name="binding_remove">Supprimer le bouton</string>
+    <string name="binding_remove_confirm">Supprimer ce réglage de bouton ?</string>
+    <string name="remove">Supprimer</string>
+    <string name="binding_invalid">Combinaison impossible</string>
+    <string name="binding_conflict">Combinaison déjà utilisée</string>
+    <string name="binding_conflict_confirm">« %1$s » sert déjà à « %2$s ». Remplacer ?</string>
+    <string name="replace">Remplacer</string>
+    <string name="confirm">Confirmer</string>
+    <string name="binding_escape">Annuler / Échap</string>
+    <string name="binding_no_command">(aucune commande)</string>
+    <string name="binding_bind">Bouton pour : %1$s</string>
+    <string name="binding_capture">Choisir un bouton</string>
+    <string name="binding_capture_help">Tenez les boutons de combinaison (L1, R1), appuyez sur le bouton d\'action, puis relâchez tout.</string>
+    <string name="binding_waiting">En attente d\'un bouton...</string>
+    <string name="binding_release">(relâchez pour valider)</string>
+    <string name="binding_already">Sert déjà à : %1$s</string>
+    <string name="ui_open_drawer">Ouvrir le menu latéral</string>
+    <string name="ui_open_settings">Ouvrir les réglages</string>
+    <string name="ui_toggle_keyboard">Afficher ou cacher le clavier</string>
+    <string name="ui_zoom_in">Zoom avant</string>
+    <string name="ui_zoom_out">Zoom arrière</string>
+    <string name="ui_toggle_map_lock">Verrouiller ou libérer la carte</string>
+    <string name="ui_recenter_map">Recentrer la carte</string>
+    <string name="ui_resend">Répéter la dernière commande</string>
+    <string name="pref_reset_bindings_done">Boutons d\'origine de la manette rétablis</string>
+    <string name="pref_edit_options_summary">Écrire soi-même les options dans %1$s</string>
+    <string name="tileset_updated">Image de tuiles mise à jour</string>
+    <string name="tileset_bad_size">Taille de tuile incorrecte (%1$dx%2$d)</string>
+    <string name="tileset_bad_settings">Réglages de tuiles incorrects « %1$s » (%2$dx%3$d)</string>
+    <string name="tileset_custom_error">Impossible de charger l\'image de tuiles</string>
+    <string name="tileset_custom_error_detail">Impossible de charger l\'image de tuiles : %1$s</string>
+    <string name="tileset_error">Impossible de charger les tuiles : %1$s</string>
+    <string name="out_of_memory">mémoire insuffisante</string>
+    <string name="hearse_unreachable">Hearse est injoignable</string>
+    <string name="hearse_needs_email">Hearse demande une adresse e-mail pour s\'inscrire</string>
+    <string name="widget_dpad">Croix directionnelle</string>
+    <string name="widget_button">Bouton d\'action</string>
+    <string name="widget_command_list">Liste de commandes</string>
+    <string name="widget_status">Barre d\'état</string>
+    <string name="widget_message">Messages</string>
+    <string name="widget_minimap">Mini-carte</string>
+    <string name="update_defaults_replaced">Votre fichier %1$s a été remplacé pendant la mise à jour. Une copie est gardée dans :\n%2$s</string>
+    <string name="update_no_space">Espace insuffisant. Il faut %1$.2f Mo</string>
+    <string name="update_error">Erreur inconnue pendant la préparation des fichiers</string>
+    <string name="button_d_up">Croix haut</string>
+    <string name="button_d_down">Croix bas</string>
+    <string name="button_d_left">Croix gauche</string>
+    <string name="button_d_right">Croix droite</string>
+    <string name="button_d_center">Croix centre</string>
+    <string name="button_l2_axis">L2 (axe)</string>
+    <string name="button_r2_axis">R2 (axe)</string>
+    <string name="button_hat_left">HAT gauche</string>
+    <string name="button_hat_right">HAT droite</string>
+    <string name="button_hat_up">HAT haut</string>
+    <string name="button_hat_down">HAT bas</string>
+    <string name="button_ls_w">LS-O</string>
+    <string name="button_ls_nw">LS-NO</string>
+    <string name="button_ls_sw">LS-SO</string>
+    <string name="button_rs_w">RS-O</string>
+    <string name="button_unknown">Bouton(%1$d)</string>
+    <string name="search_commands">Chercher une commande...</string>
+
     <!-- In the order of the BL_MASK_* bits of the engine's botl.h -->
     <string-array name="status_conditions">
         <item>MainsNues</item>
@@ -267,5 +391,27 @@
         <item>KO</item>
         <item>Jambes</item>
         <item>Tient</item>
+    </string-array>
+
+    <string-array name="actionNames">
+        <item>Action du système</item>
+        <item>Zoom avant</item>
+        <item>Zoom arrière</item>
+        <item>Afficher ou cacher le clavier</item>
+        <item>Ctrl</item>
+        <item>Méta</item>
+        <item>Échap</item>
+    </string-array>
+
+    <string-array name="travelNames">
+        <item>Jamais</item>
+        <item>Après un déplacement de la carte</item>
+        <item>Toujours</item>
+    </string-array>
+
+    <string-array name="themeNames">
+        <item>Clair</item>
+        <item>Sombre</item>
+        <item>Comme le système</item>
     </string-array>
 </resources>

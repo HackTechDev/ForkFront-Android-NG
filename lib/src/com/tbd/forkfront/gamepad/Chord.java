@@ -1,5 +1,6 @@
 package com.tbd.forkfront.gamepad;
 
+import android.content.res.Resources;
 import java.util.Collections;
 import java.util.SortedSet;
 import java.util.TreeSet;
@@ -33,6 +34,20 @@ public final class Chord {
     return all.size() == 1;
   }
 
+  public String displayName(Resources res) {
+    StringBuilder sb = new StringBuilder();
+    for (ButtonId b : all) {
+      if (!b.equals(primary)) {
+        if (sb.length() > 0) sb.append(" + ");
+        sb.append(b.displayName(res));
+      }
+    }
+    if (sb.length() > 0) sb.append(" + ");
+    sb.append(primary.displayName(res));
+    return sb.toString();
+  }
+
+  /** English name, for logs. */
   public String displayName() {
     StringBuilder sb = new StringBuilder();
     for (ButtonId b : all) {

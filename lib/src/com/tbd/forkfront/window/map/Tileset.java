@@ -79,7 +79,9 @@ public class Tileset {
 
     if (!TTY && (tileW <= 0 || tileH <= 0)) {
       Toast.makeText(
-              mContext, "Invalid tile dimensions (" + tileW + "x" + tileH + ")", Toast.LENGTH_LONG)
+              mContext,
+              mContext.getString(R.string.tileset_bad_size, tileW, tileH),
+              Toast.LENGTH_LONG)
           .show();
       TTY = true;
     }
@@ -103,7 +105,7 @@ public class Tileset {
       if (mnCols <= 0) {
         Toast.makeText(
                 mContext,
-                "Invalid tileset settings '" + tilesetName + "' (" + mTileW + "x" + mTileH + ")",
+                mContext.getString(R.string.tileset_bad_settings, tilesetName, mTileW, mTileH),
                 Toast.LENGTH_LONG)
             .show();
         TTY = true;
@@ -129,7 +131,7 @@ public class Tileset {
     // Fallback if coming from an old version
     if (mBitmap == null) mBitmap = tryLoadBitmap(tilesetName, true);
     if (mBitmap == null)
-      Toast.makeText(mContext, "Error loading custom tileset", Toast.LENGTH_LONG).show();
+      Toast.makeText(mContext, R.string.tileset_custom_error, Toast.LENGTH_LONG).show();
   }
 
   private Bitmap tryLoadBitmap(String path, boolean logFailure) {
@@ -138,11 +140,19 @@ public class Tileset {
       bitmap = BitmapFactory.decodeFile(path);
     } catch (Exception e) {
       if (logFailure)
-        Toast.makeText(mContext, "Error loading custom tileset: " + e.toString(), Toast.LENGTH_LONG)
+        Toast.makeText(
+                mContext,
+                mContext.getString(R.string.tileset_custom_error_detail, e.toString()),
+                Toast.LENGTH_LONG)
             .show();
     } catch (OutOfMemoryError e) {
       if (logFailure)
-        Toast.makeText(mContext, "Error loading custom tileset: Out of memory", Toast.LENGTH_LONG)
+        Toast.makeText(
+                mContext,
+                mContext.getString(
+                    R.string.tileset_custom_error_detail,
+                    mContext.getString(R.string.out_of_memory)),
+                Toast.LENGTH_LONG)
             .show();
     }
     return bitmap;
@@ -236,7 +246,9 @@ public class Tileset {
       Util.copy(inputStream, outputStream);
       return true;
     } catch (Exception e) {
-      Toast.makeText(context, "Error loading tileset: " + e.getMessage(), Toast.LENGTH_LONG).show();
+      Toast.makeText(
+              context, context.getString(R.string.tileset_error, e.getMessage()), Toast.LENGTH_LONG)
+          .show();
     }
     return false;
   }

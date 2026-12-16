@@ -347,13 +347,13 @@ public class WidgetLayoutController {
 
   public void showAddWidgetDialogForLayout(AppCompatActivity activity, final WidgetLayout layout) {
     String[] options = {
-      "Directional Pad",
-      "Custom Action Button",
-      "Command List",
-      "Command Palette",
-      "Status Window",
-      "Message Window",
-      "Minimap"
+      activity.getString(R.string.widget_dpad),
+      activity.getString(R.string.widget_button),
+      activity.getString(R.string.widget_command_list),
+      activity.getString(R.string.command_palette),
+      activity.getString(R.string.widget_status),
+      activity.getString(R.string.widget_message),
+      activity.getString(R.string.widget_minimap)
     };
     new MaterialAlertDialogBuilder(activity)
         .setTitle(R.string.add_widget)

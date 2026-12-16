@@ -29,8 +29,9 @@ public class EditFilePreference extends Preference implements DialogInterface.On
   public EditFilePreference(Context context, AttributeSet attrs) {
     super(context, attrs);
     setSummary(
-        "Manually specify options in "
-            + getContext().getResources().getString(R.string.defaultsFile));
+        getContext()
+            .getString(
+                R.string.pref_edit_options_summary, getContext().getString(R.string.defaultsFile)));
   }
 
   private void showDialog() {

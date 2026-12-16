@@ -1,5 +1,7 @@
 package com.tbd.forkfront.gamepad;
 
+import android.content.res.Resources;
+
 public final class ButtonId implements Comparable<ButtonId> {
 
   // Pseudo-codes for axis-sourced buttons (above normal Android keycode range)
@@ -47,6 +49,11 @@ public final class ButtonId implements Comparable<ButtonId> {
     return code;
   }
 
+  public String displayName(Resources res) {
+    return ButtonNames.of(res, code);
+  }
+
+  /** English name, for logs. */
   public String displayName() {
     return ButtonNames.of(code);
   }

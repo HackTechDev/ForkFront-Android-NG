@@ -82,7 +82,10 @@ public class BindingCaptureDialogFragment extends DialogFragment {
     mConfirmBtn.setEnabled(false);
 
     mDialog = new Dialog(requireContext(), R.style.NH_Dialog);
-    mDialog.setTitle(label != null ? "Bind: " + label : "Capture Binding");
+    mDialog.setTitle(
+        label != null
+            ? getString(R.string.binding_bind, label)
+            : getString(R.string.binding_capture));
     mDialog.setContentView(content);
 
     // Intercept all key events so we can capture gamepad buttons
@@ -177,17 +180,17 @@ public class BindingCaptureDialogFragment extends DialogFragment {
     if (mPreviewText == null) return;
 
     if (mPressOrder.isEmpty()) {
-      mPreviewText.setText("Waiting for input...");
+      mPreviewText.setText(R.string.binding_waiting);
       return;
     }
 
     StringBuilder sb = new StringBuilder();
     for (int i = 0; i < mPressOrder.size(); i++) {
       if (i > 0) sb.append(" + ");
-      sb.append(ButtonNames.of(mPressOrder.get(i)));
+      sb.append(ButtonNames.of(getResources(), mPressOrder.get(i)));
     }
     if (!mHeld.isEmpty()) {
-      sb.append("  (release to confirm)");
+      sb.append("  ").append(getString(R.string.binding_release));
     }
     mPreviewText.setText(sb.toString());
   }
@@ -197,9 +200,9 @@ public class BindingCaptureDialogFragment extends DialogFragment {
     String conflictName = mConflictChecker.getConflictCommand(chord);
     if (conflictName != null) {
       mWarningRow.setVisibility(View.VISIBLE);
-      mWarningText.setText("Already bound to: " + conflictName);
+      mWarningText.setText(getString(R.string.binding_already, conflictName));
       if (mConfirmBtn != null) {
-        mConfirmBtn.setText("Replace");
+        mConfirmBtn.setText(R.string.replace);
         mConfirmBtn.setTextColor(
             com.google.android.material.color.MaterialColors.getColor(
                 requireContext(), com.google.android.material.R.attr.colorError, 0));
@@ -212,7 +215,7 @@ public class BindingCaptureDialogFragment extends DialogFragment {
   private void clearConflictWarning() {
     if (mWarningRow != null) mWarningRow.setVisibility(View.GONE);
     if (mConfirmBtn != null) {
-      mConfirmBtn.setText("Confirm");
+      mConfirmBtn.setText(R.string.confirm);
       mConfirmBtn.setTextColor(
           com.google.android.material.color.MaterialColors.getColor(
               requireContext(), com.google.android.material.R.attr.colorPrimary, 0));

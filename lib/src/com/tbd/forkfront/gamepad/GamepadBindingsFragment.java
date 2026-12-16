@@ -72,7 +72,7 @@ public class GamepadBindingsFragment extends Fragment
       if (pendingCmd != null) mPendingCmd = CmdRegistry.get(pendingCmd);
     }
 
-    if (getActivity() != null) getActivity().setTitle("Configure Bindings");
+    if (getActivity() != null) getActivity().setTitle(R.string.bindings_title);
 
     mEmptyView = view.findViewById(R.id.bindings_empty);
 
@@ -165,7 +165,7 @@ public class GamepadBindingsFragment extends Fragment
     }
 
     if (!otherIndices.isEmpty()) {
-      mListItems.add(new HeaderItem("Other"));
+      mListItems.add(new HeaderItem(getString(R.string.bindings_other)));
       for (int idx : otherIndices) {
         mListItems.add(
             new BindingItem(idx, mBindings.get(idx), getDefaultBinding(mBindings.get(idx))));
@@ -202,21 +202,21 @@ public class GamepadBindingsFragment extends Fragment
         bindingsIndex, new KeyBinding(def.chord, kb.target, kb.label, kb.locked, kb.sourceCmdKey));
     rebuildAndRefresh();
     saveAndNotify();
-    Toast.makeText(requireContext(), "Reset to default chord", Toast.LENGTH_SHORT).show();
+    Toast.makeText(requireContext(), R.string.binding_reset_done, Toast.LENGTH_SHORT).show();
   }
 
   private void onClearClicked(int bindingsIndex) {
     new AlertDialog.Builder(requireContext())
-        .setTitle("Remove Binding")
-        .setMessage("Remove this binding?")
+        .setTitle(R.string.binding_remove)
+        .setMessage(R.string.binding_remove_confirm)
         .setPositiveButton(
-            "Remove",
+            R.string.remove,
             (d, w) -> {
               mBindings.remove(bindingsIndex);
               rebuildAndRefresh();
               saveAndNotify();
             })
-        .setNegativeButton("Cancel", null)
+        .setNegativeButton(R.string.cancel, null)
         .show();
   }
 
@@ -250,7 +250,7 @@ public class GamepadBindingsFragment extends Fragment
     try {
       chord = new Chord(all, primary);
     } catch (Exception e) {
-      Toast.makeText(requireContext(), "Invalid chord", Toast.LENGTH_SHORT).show();
+      Toast.makeText(requireContext(), R.string.binding_invalid, Toast.LENGTH_SHORT).show();
       return;
     }
 
@@ -260,15 +260,14 @@ public class GamepadBindingsFragment extends Fragment
       KeyBinding existing = mBindings.get(conflictIdx);
       String existingName = getDisplayName(existing);
       new AlertDialog.Builder(requireContext())
-          .setTitle("Chord Conflict")
+          .setTitle(R.string.binding_conflict)
           .setMessage(
-              "\""
-                  + chord.displayName()
-                  + "\" is already bound to \""
-                  + existingName
-                  + "\". Replace it?")
-          .setPositiveButton("Replace", (d, w) -> applyChord(chord, conflictIdx))
-          .setNegativeButton("Cancel", null)
+              getString(
+                  R.string.binding_conflict_confirm,
+                  chord.displayName(getResources()),
+                  existingName))
+          .setPositiveButton(R.string.replace, (d, w) -> applyChord(chord, conflictIdx))
+          .setNegativeButton(R.string.cancel, null)
           .show();
     } else {
       applyChord(chord, -1);
@@ -328,36 +327,36 @@ public class GamepadBindingsFragment extends Fragment
       if (kb.target instanceof BindingTarget.UiAction) {
         return formatUiActionName(((BindingTarget.UiAction) kb.target).id);
       }
-      if ("ESC".equals(kb.sourceCmdKey)) return "Cancel / ESC";
+      if ("ESC".equals(kb.sourceCmdKey)) return getString(R.string.binding_escape);
       return kb.sourceCmdKey;
     }
     if (kb.target instanceof BindingTarget.NhKey) {
       char ch = ((BindingTarget.NhKey) kb.target).ch;
-      if (ch == '\033') return "Cancel / ESC";
+      if (ch == '\033') return getString(R.string.binding_escape);
     }
-    return "(no command)";
+    return getString(R.string.binding_no_command);
   }
 
   private String formatUiActionName(UiActionId id) {
     switch (id) {
       case OPEN_DRAWER:
-        return "Open Drawer";
+        return getString(R.string.ui_open_drawer);
       case OPEN_COMMAND_PALETTE:
-        return "Command Palette";
+        return getString(R.string.command_palette);
       case OPEN_SETTINGS:
-        return "Open Settings";
+        return getString(R.string.ui_open_settings);
       case TOGGLE_KEYBOARD:
-        return "Toggle Keyboard";
+        return getString(R.string.ui_toggle_keyboard);
       case ZOOM_IN:
-        return "Zoom In";
+        return getString(R.string.ui_zoom_in);
       case ZOOM_OUT:
-        return "Zoom Out";
+        return getString(R.string.ui_zoom_out);
       case TOGGLE_MAP_LOCK:
-        return "Toggle Map Lock";
+        return getString(R.string.ui_toggle_map_lock);
       case RECENTER_MAP:
-        return "Recenter Map";
+        return getString(R.string.ui_recenter_map);
       case RESEND_LAST_CMD:
-        return "Resend Last Command";
+        return getString(R.string.ui_resend);
       default:
         return id.name();
     }
@@ -480,10 +479,11 @@ public class GamepadBindingsFragment extends Fragment
       if (kb.chord != null) {
         SortedSet<ButtonId> modifiers = kb.chord.modifiers();
         for (ButtonId mod : modifiers) {
-          Chip chip = createChip(chipGroup, mod.displayName(), false);
+          Chip chip = createChip(chipGroup, mod.displayName(getResources()), false);
           chipGroup.addView(chip);
         }
-        Chip primaryChip = createChip(chipGroup, kb.chord.primary.displayName(), true);
+        Chip primaryChip =
+            createChip(chipGroup, kb.chord.primary.displayName(getResources()), true);
         chipGroup.addView(primaryChip);
       }
 

@@ -45,8 +45,7 @@ public class SettingsFragment extends PreferenceFragmentCompat
                       getPreferenceManager().getSharedPreferences().edit();
                   editor.putBoolean("customTiles", true);
                   editor.apply();
-                  Toast.makeText(getContext(), "Custom tileset image updated", Toast.LENGTH_SHORT)
-                      .show();
+                  Toast.makeText(getContext(), R.string.tileset_updated, Toast.LENGTH_SHORT).show();
                 }
               }
             });
@@ -98,7 +97,7 @@ public class SettingsFragment extends PreferenceFragmentCompat
               KeyBindingStore.clear(prefs);
               // Also clear the "defaults applied" tracker so all defaults re-apply cleanly
               prefs.edit().remove("gamepad_defaults_applied_v1").apply();
-              Toast.makeText(getContext(), "Gamepad bindings reset to defaults", Toast.LENGTH_SHORT)
+              Toast.makeText(getContext(), R.string.pref_reset_bindings_done, Toast.LENGTH_SHORT)
                   .show();
             }
             return true;

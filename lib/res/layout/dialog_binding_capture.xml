@@ -17,7 +17,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Hold modifier buttons (L1, R1), then press the action button, then release all."
+            android:text="@string/binding_capture_help"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="?attr/colorOnSurface" />
 
@@ -29,7 +29,7 @@
             android:layout_marginBottom="8dp"
             android:minHeight="48dp"
             android:gravity="center"
-            android:text="Waiting for input..."
+            android:text="@string/binding_waiting"
             android:textAppearance="?attr/textAppearanceTitleLarge"
             android:textColor="?attr/colorPrimary"
             android:fontFamily="monospace" />
@@ -70,7 +70,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Cancel"
+                android:text="@string/cancel"
                 style="@style/ButtonText" />
 
             <com.google.android.material.button.MaterialButton
@@ -78,7 +78,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Confirm"
+                android:text="@string/confirm"
                 style="@style/ButtonText" />
         </LinearLayout>
 

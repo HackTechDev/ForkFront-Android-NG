@@ -1,10 +1,13 @@
 package com.tbd.forkfront.gamepad;
 
+import android.content.res.Resources;
 import android.view.KeyEvent;
+import com.tbd.forkfront.R;
 
 public final class ButtonNames {
   private ButtonNames() {}
 
+  /** English name, for logs. */
   public static String of(int code) {
     switch (code) {
       case KeyEvent.KEYCODE_BUTTON_A:
@@ -79,6 +82,45 @@ public final class ButtonNames {
         return "RS-E";
       default:
         return "Button(" + code + ")";
+    }
+  }
+
+  /** Name in the current language; buttons without a translatable name use {@link #of(int)}. */
+  public static String of(Resources res, int code) {
+    switch (code) {
+      case KeyEvent.KEYCODE_DPAD_UP:
+        return res.getString(R.string.button_d_up);
+      case KeyEvent.KEYCODE_DPAD_DOWN:
+        return res.getString(R.string.button_d_down);
+      case KeyEvent.KEYCODE_DPAD_LEFT:
+        return res.getString(R.string.button_d_left);
+      case KeyEvent.KEYCODE_DPAD_RIGHT:
+        return res.getString(R.string.button_d_right);
+      case KeyEvent.KEYCODE_DPAD_CENTER:
+        return res.getString(R.string.button_d_center);
+      case ButtonId.AXIS_LTRIGGER_PSEUDO:
+        return res.getString(R.string.button_l2_axis);
+      case ButtonId.AXIS_RTRIGGER_PSEUDO:
+        return res.getString(R.string.button_r2_axis);
+      case ButtonId.AXIS_HAT_LEFT_PSEUDO:
+        return res.getString(R.string.button_hat_left);
+      case ButtonId.AXIS_HAT_RIGHT_PSEUDO:
+        return res.getString(R.string.button_hat_right);
+      case ButtonId.AXIS_HAT_UP_PSEUDO:
+        return res.getString(R.string.button_hat_up);
+      case ButtonId.AXIS_HAT_DOWN_PSEUDO:
+        return res.getString(R.string.button_hat_down);
+      case ButtonId.LSTICK_LEFT_PSEUDO:
+        return res.getString(R.string.button_ls_w);
+      case ButtonId.LSTICK_UL_PSEUDO:
+        return res.getString(R.string.button_ls_nw);
+      case ButtonId.LSTICK_DL_PSEUDO:
+        return res.getString(R.string.button_ls_sw);
+      case ButtonId.RSTICK_LEFT_PSEUDO:
+        return res.getString(R.string.button_rs_w);
+      default:
+        String name = of(code);
+        return name.startsWith("Button(") ? res.getString(R.string.button_unknown, code) : name;
     }
   }
 }

@@ -3,15 +3,15 @@
 	xmlns:android="http://schemas.android.com/apk/res/android"
 	xmlns:forkfront="http://schemas.android.com/apk/res-auto">
 	<androidx.preference.PreferenceCategory
-		android:title="Settings"
+		android:title="@string/settings"
 		android:key="settings">
 		<androidx.preference.PreferenceScreen
-			android:title="Tileset"
+			android:title="@string/pref_tileset"
 			android:key="tileset_screen"
-			android:summary="The visual style of the game world">
+			android:summary="@string/pref_tileset_summary">
 
 			<androidx.preference.ListPreference
-				android:title="Tileset"
+				android:title="@string/pref_tileset"
 				android:key="tileset"
 				android:summary="%s"
 				android:entries="@array/tileNames"
@@ -19,27 +19,27 @@
 				android:defaultValue="default_32" />
 
 			<androidx.preference.Preference
-				android:title="Select custom tileset image"
+				android:title="@string/pref_pick_tileset"
 				android:key="pick_custom_tileset"
-				android:summary="Choose an image file from your device" />
+				android:summary="@string/pref_pick_tileset_summary" />
 
 			<androidx.preference.EditTextPreference
-				android:title="Custom tile width"
+				android:title="@string/pref_tile_width"
 				android:key="customTileW"
 				android:defaultValue="32"
 				android:inputType="number"
-				android:summary="Width of a single tile in pixels" />
+				android:summary="@string/pref_tile_width_summary" />
 
 			<androidx.preference.EditTextPreference
-				android:title="Custom tile height"
+				android:title="@string/pref_tile_height"
 				android:key="customTileH"
 				android:defaultValue="32"
 				android:inputType="number"
-				android:summary="Height of a single tile in pixels" />
+				android:summary="@string/pref_tile_height_summary" />
 
 			<androidx.preference.CheckBoxPreference
-				android:title="Smooth tile scaling"
-				android:summary="Use bilinear filtering for smoother tile graphics on modern displays"
+				android:title="@string/pref_smooth_scaling"
+				android:summary="@string/pref_smooth_scaling_summary"
 				android:persistent="true"
 				android:defaultValue="true"
 				android:key="fallbackRenderer"/>
@@ -47,8 +47,8 @@
 		</androidx.preference.PreferenceScreen>
 
 		<androidx.preference.ListPreference
-			android:title="Volume up action"
-			android:summary="The action performed when pressing the volume up key"
+			android:title="@string/pref_volume_up"
+			android:summary="@string/pref_volume_up_summary"
 			android:persistent="true"
 			android:key="volup"
 			android:defaultValue="0"
@@ -56,8 +56,8 @@
 			android:entryValues="@array/actionValues"/>
 			
 		<androidx.preference.ListPreference
-			android:title="Volume down action"
-			android:summary="The action performed when pressing the volume down key"
+			android:title="@string/pref_volume_down"
+			android:summary="@string/pref_volume_down_summary"
 			android:persistent="true"
 			android:key="voldown"
 			android:defaultValue="0"
@@ -65,8 +65,8 @@
 			android:entryValues="@array/actionValues"/>
 
 		<androidx.preference.ListPreference
-			android:title="Travel command"
-			android:summary="When to invoke the Travel command if a position is clicked"
+			android:title="@string/pref_travel"
+			android:summary="@string/pref_travel_summary"
 			android:persistent="true"
 			android:key="travelOnClick"
 			android:defaultValue="1"
@@ -74,71 +74,71 @@
 			android:entryValues="@array/travelValues"/>
 
 		<androidx.preference.PreferenceScreen
-			android:title="Gamepad"
+			android:title="@string/pref_gamepad"
 			android:key="gamepad_screen"
-			android:summary="Configure controller buttons">
+			android:summary="@string/pref_gamepad_summary">
 
 			<androidx.preference.SwitchPreferenceCompat
-				android:title="Enable gamepad"
+				android:title="@string/pref_gamepad_enabled"
 				android:key="gamepad_enabled"
 				android:defaultValue="true"
-				android:summary="Use a connected controller for input"/>
+				android:summary="@string/pref_gamepad_enabled_summary"/>
 
 			<androidx.preference.SwitchPreferenceCompat
-				android:title="Left stick movement"
+				android:title="@string/pref_left_stick"
 				android:key="gamepad_leftstick_movement"
 				android:defaultValue="true"
 				android:dependency="gamepad_enabled"
-				android:summary="Use the left stick for 8-directional movement"/>
+				android:summary="@string/pref_left_stick_summary"/>
 
 			<androidx.preference.SwitchPreferenceCompat
-				android:title="Synthesize diagonals from D-pad"
+				android:title="@string/pref_diagonals"
 				android:key="gamepad_synth_diagonals"
 				android:defaultValue="true"
 				android:dependency="gamepad_enabled"
-				android:summary="Hold two adjacent D-pad directions for diagonal movement"/>
+				android:summary="@string/pref_diagonals_summary"/>
 
 			<androidx.preference.Preference
-				android:title="Configure bindings…"
+				android:title="@string/pref_configure_bindings"
 				android:key="gamepad_configure"
 				android:fragment="com.tbd.forkfront.gamepad.GamepadBindingsFragment"
 				android:dependency="gamepad_enabled"
-				android:summary="Edit which buttons do what"/>
+				android:summary="@string/pref_configure_bindings_summary"/>
 
 			<androidx.preference.Preference
-				android:title="Reset to defaults"
+				android:title="@string/pref_reset_bindings"
 				android:key="gamepad_reset_defaults"
 				android:dependency="gamepad_enabled"
-				android:summary="Restore the factory button layout"/>
+				android:summary="@string/pref_reset_bindings_summary"/>
 
 		</androidx.preference.PreferenceScreen>
 
         <androidx.preference.CheckBoxPreference
-                android:title="Lock view"
-                android:summary="Do not move the view with the character when the entire map can fit the screen"
+                android:title="@string/pref_lock_view"
+                android:summary="@string/pref_lock_view_summary"
                 android:persistent="true"
                 android:defaultValue="true"
                 android:key="lockView"/>
 
 		<androidx.preference.CheckBoxPreference
-			android:title="Monospace mode"
-			android:summary="Use a monospace font for nicer typography"
+			android:title="@string/pref_monospace"
+			android:summary="@string/pref_monospace_summary"
 			android:persistent="true"
 			android:defaultValue="false"
 			android:key="monospace"/>
 
 		<com.tbd.forkfront.settings.SliderPreference
-			android:title="Map border opacity"
-			android:summary="The opacity of the border around the map"
+			android:title="@string/pref_border_opacity"
+			android:summary="@string/pref_border_opacity_summary"
 			android:persistent="true"
 			android:key="borderOpacity"
-			android:dialogMessage="The opacity between invisible (0) and opaque (255)"
+			android:dialogMessage="@string/pref_border_opacity_message"
 			android:defaultValue="50"
 			android:text=""
 			android:max="255"/>
 
 		<androidx.preference.ListPreference
-			android:title="Theme"
+			android:title="@string/pref_theme"
 			android:summary="%s"
 			android:persistent="true"
 			android:key="theme_mode"
@@ -149,32 +149,32 @@
 	</androidx.preference.PreferenceCategory>
 
 	<androidx.preference.PreferenceCategory
-		android:title="Advanced"
+		android:title="@string/pref_advanced"
 		android:key="advanced">
 
 		<androidx.preference.PreferenceScreen
-			android:title="Hearse"
+			android:title="@string/pref_hearse"
 			android:key="hearse"
-			android:summary="Allow players to share bones files over the internet">
+			android:summary="@string/pref_hearse_summary">
 
 			<androidx.preference.CheckBoxPreference
-				android:title="Enable Hearse"
-				android:summary="Bones sharing. Don't use Hearse with Wizard Mode bones"
+				android:title="@string/pref_hearse_enable"
+				android:summary="@string/pref_hearse_enable_summary"
 				android:persistent="true"
 				android:key="hearseEnable"
 				android:defaultValue="false"/>
 
 			<androidx.preference.EditTextPreference
-				android:title="Email"
-				android:summary="How Hearse admins can contact you if needed"
+				android:title="@string/pref_hearse_mail"
+				android:summary="@string/pref_hearse_mail_summary"
 				android:persistent="true"
 				android:defaultValue=""
 				android:maxLines="1"
 				android:key="hearseMail"/>
 
 			<androidx.preference.EditTextPreference
-				android:title="Nickname"
-				android:summary="The name displayed on Hearse website"
+				android:title="@string/pref_hearse_name"
+				android:summary="@string/pref_hearse_name_summary"
 				android:persistent="true"
 				android:defaultValue=""
 				android:maxLines="1"
@@ -182,22 +182,22 @@
 				android:key="hearseName"/>
 
 			<androidx.preference.EditTextPreference
-				android:title="User token"
-				android:summary="You can copy this to keep your identity across multiple devices"
+				android:title="@string/pref_hearse_token"
+				android:summary="@string/pref_hearse_token_summary"
 				android:persistent="true"
 				android:defaultValue=""
 				android:maxLines="1"
 				android:key="hearseID"/>
 
 			<androidx.preference.CheckBoxPreference
-				android:title="Keep my bones"
-				android:summary="Default is to delete bones after upload"
+				android:title="@string/pref_hearse_keep"
+				android:summary="@string/pref_hearse_keep_summary"
 				android:persistent="true"
 				android:defaultValue="false"
 				android:key="hearseKeepUploaded"/>
 
 			<androidx.preference.Preference
-				android:summary="Hearse is hosted by Krollmark. Click here to visit the Hearse website">
+				android:summary="@string/pref_hearse_site">
 
 				<intent
 					android:action="android.intent.action.VIEW"
@@ -208,12 +208,12 @@
 		</androidx.preference.PreferenceScreen>
 
 		<com.tbd.forkfront.settings.EditFilePreference
-			android:title="Edit options file"
+			android:title="@string/pref_edit_options"
 			android:summary=""/>
 	
 		<androidx.preference.CheckBoxPreference
-			android:title="Use fallback renderer"
-			android:summary="Check this if you experience rendering problems"
+			android:title="@string/pref_fallback_renderer"
+			android:summary="@string/pref_fallback_renderer_summary"
 			android:persistent="true"
 			android:defaultValue="false"
 			android:key="fallbackRenderer"/>
@@ -221,16 +221,16 @@
 	</androidx.preference.PreferenceCategory>
 
 	<androidx.preference.PreferenceCategory
-		android:title="About">
+		android:title="@string/pref_about">
 
 		<androidx.preference.PreferenceScreen
-			android:title="Credits"
+			android:title="@string/pref_credits"
 			android:key="credits_screen"
-			android:summary="Contributors of this port">
+			android:summary="@string/pref_credits_summary">
 
 			<com.tbd.forkfront.settings.CreditsPreference
-				android:title="Credits"
-				android:summary="Contributors of this port"/>
+				android:title="@string/pref_credits"
+				android:summary="@string/pref_credits_summary"/>
 
 		</androidx.preference.PreferenceScreen>
 	</androidx.preference.PreferenceCategory>

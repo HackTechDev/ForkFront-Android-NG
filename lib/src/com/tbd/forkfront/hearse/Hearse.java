@@ -273,7 +273,7 @@ public class Hearse {
               }
             }
           } catch (Exception e) {
-            showToast("Hearse not reachable");
+            showToast(context.getString(R.string.hearse_unreachable));
             e.printStackTrace();
           }
         }
@@ -289,7 +289,7 @@ public class Hearse {
   }
 
   private void showEmailRequired() {
-    showToast("Hearse requires an Email address to register");
+    showToast(context.getString(R.string.hearse_needs_email));
   }
 
   private void showToast(final String message) {

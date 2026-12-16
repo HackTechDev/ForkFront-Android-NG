@@ -95,12 +95,14 @@ public class Settings extends AppCompatActivity
 
   @Override
   protected void attachBaseContext(Context newBase) {
+    // Before super, which builds the theme into the context: set later, it is lost when the
+    // screen turns upside down
+    ThemeUtils.applyThemeMode(newBase);
     super.attachBaseContext(GameLanguage.wrap(newBase));
   }
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
-    ThemeUtils.applyThemeMode(this);
     CmdRegistry.init(this);
     super.onCreate(savedInstanceState);
     if (savedInstanceState == null) {

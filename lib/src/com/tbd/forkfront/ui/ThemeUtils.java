@@ -14,7 +14,7 @@ import com.tbd.forkfront.R;
 public final class ThemeUtils {
   private ThemeUtils() {}
 
-  /** Applies the theme chosen in the settings. Call it before super.onCreate(). */
+  /** Applies the theme chosen in the settings. Call it before super.attachBaseContext(). */
   public static void applyThemeMode(Context context) {
     String mode =
         PreferenceManager.getDefaultSharedPreferences(context)

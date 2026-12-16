@@ -145,14 +145,14 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
 
   @Override
   protected void attachBaseContext(Context newBase) {
+    // Before super, which builds the theme into the context: set later, it is lost when the
+    // screen turns upside down
+    ThemeUtils.applyThemeMode(newBase);
     super.attachBaseContext(GameLanguage.wrap(newBase));
   }
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
-    // Apply theme mode before super.onCreate
-    ThemeUtils.applyThemeMode(this);
-
     CmdRegistry.init(this);
     super.onCreate(savedInstanceState);
 

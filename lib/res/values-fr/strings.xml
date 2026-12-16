@@ -360,6 +360,8 @@
     <string name="search_commands">Chercher une commande...</string>
     <string name="pref_menu_button">Bouton de menu</string>
     <string name="pref_menu_button_summary">Afficher le bouton qui ouvre le menu latéral. Glisser depuis le bord droit marche toujours</string>
+    <string name="pref_health_bar">Jauge de PV</string>
+    <string name="pref_health_bar_summary">Afficher les points de vie sous forme de jauge, au-dessus de la barre d\'état</string>
 
     <!-- In the order of the BL_MASK_* bits of the engine's botl.h -->
     <string-array name="status_conditions">

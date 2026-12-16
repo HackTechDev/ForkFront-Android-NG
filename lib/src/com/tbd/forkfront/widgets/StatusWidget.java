@@ -5,6 +5,7 @@ import android.graphics.Color;
 import android.text.SpannableStringBuilder;
 import android.widget.LinearLayout;
 import androidx.core.content.ContextCompat;
+import androidx.preference.PreferenceManager;
 import com.tbd.forkfront.R;
 import com.tbd.forkfront.ui.AutoFitTextView;
 import com.tbd.forkfront.ui.ThemeUtils;
@@ -19,6 +20,7 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
 
   private NHW_Status mStatusWindow;
   private AutoFitTextView[] mViews;
+  private HealthBarView mHealthBar;
   private SpannableStringBuilder[] mRows;
   private Map<Integer, NHW_Status.StatusField> mFieldCache;
   private long mConditionMask;
@@ -39,9 +41,12 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     // Initialize view references directly
     mViews = new AutoFitTextView[ROW_COUNT];
     LinearLayout container = (LinearLayout) getContentView();
+    mHealthBar = (HealthBarView) container.getChildAt(0);
     for (int i = 0; i < ROW_COUNT; i++) {
-      mViews[i] = (AutoFitTextView) container.getChildAt(i);
+      mViews[i] = (AutoFitTextView) container.getChildAt(i + 1);
     }
+    // Keep the background behind the text only, to show more of the map
+    container.getLayoutParams().height = LayoutParams.WRAP_CONTENT;
     android.util.Log.d(
         "StatusWidget", "Views initialized: view0=" + mViews[0] + ", view1=" + mViews[1]);
 
@@ -56,6 +61,11 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     container.setLayoutParams(
         new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
+
+    // First, so that it stays visible if the widget is too small for all its rows
+    HealthBarView healthBar = new HealthBarView(context);
+    healthBar.setVisibility(GONE);
+    container.addView(healthBar);
 
     int color = ThemeUtils.resolveColor(context, R.attr.colorOnSurface, R.color.md_theme_onSurface);
 
@@ -137,11 +147,43 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     buildRow1();
     buildRow2();
     buildRow3();
+    updateHealthBar();
 
     for (int i = 0; i < ROW_COUNT; i++) {
       mViews[i].setText(mRows[i]);
       mViews[i].requestLayout();
     }
+  }
+
+  private void updateHealthBar() {
+    NHW_Status.StatusField hp = mFieldCache.get(NHW_Status.BL_HP);
+    NHW_Status.StatusField hpmax = mFieldCache.get(NHW_Status.BL_HPMAX);
+    boolean show =
+        hp != null
+            && hp.enabled
+            && hpmax != null
+            && hpmax.enabled
+            && PreferenceManager.getDefaultSharedPreferences(getContext())
+                .getBoolean("healthBar", true);
+    if (show) {
+      try {
+        // Same color as the hit points in the text, set by the hilite_status options
+        mHealthBar.setHealth(
+            Integer.parseInt(hp.value.trim()),
+            Integer.parseInt(hpmax.value.trim()),
+            nhColorToRGB(hp.color & 0xFF));
+      } catch (NumberFormatException e) {
+        show = false;
+      }
+    }
+    mHealthBar.setVisibility(show ? VISIBLE : GONE);
+  }
+
+  @Override
+  public void onWindowFocusChanged(boolean hasFocus) {
+    super.onWindowFocusChanged(hasFocus);
+    // The setting may have changed
+    if (hasFocus) updateHealthBar();
   }
 
   private void buildRow1() {

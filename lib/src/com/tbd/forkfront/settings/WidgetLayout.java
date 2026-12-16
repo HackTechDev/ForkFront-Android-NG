@@ -420,13 +420,13 @@ public class WidgetLayout extends FrameLayout {
     } else if ("status".equals(data.type)) {
       if (mController != null && mController.getStatusWindow() != null) {
         ControlWidget w = new StatusWidget(getContext(), mController.getStatusWindow());
-        w.setPlaceholderText("Status Window");
+        w.setPlaceholderText(getContext().getString(R.string.widget_status));
         return w;
       }
     } else if ("message".equals(data.type)) {
       if (mController != null && mController.getMessageWindow() != null) {
         ControlWidget w = new MessageWidget(getContext(), mController.getMessageWindow());
-        w.setPlaceholderText("Message Window");
+        w.setPlaceholderText(getContext().getString(R.string.widget_message));
         return w;
       }
     } else if ("minimap".equals(data.type)) {
@@ -435,7 +435,7 @@ public class WidgetLayout extends FrameLayout {
           && mController.getTileset() != null) {
         ControlWidget w =
             new MinimapWidget(getContext(), mController.getMapWindow(), mController.getTileset());
-        w.setPlaceholderText("Minimap");
+        w.setPlaceholderText(getContext().getString(R.string.widget_minimap));
         return w;
       }
     } else if ("command_palette".equals(data.type)) {
@@ -459,7 +459,7 @@ public class WidgetLayout extends FrameLayout {
                 data.horizontal,
                 data.contextualOnly,
                 data.pinnedCommands);
-        w.setPlaceholderText("Command Palette");
+        w.setPlaceholderText(getContext().getString(R.string.command_palette));
         return w;
       }
     }

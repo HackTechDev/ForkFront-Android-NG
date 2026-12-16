@@ -27,6 +27,10 @@ public class MessageWidget extends ControlWidget implements NHW_Message.MessageU
     mMessageView = (NH_TextView) container.getChildAt(0);
     mMoreView = (NH_TextView) container.getChildAt(1);
 
+    // Keep the background behind the text only, to show more of the map
+    container.getLayoutParams().height = LayoutParams.WRAP_CONTENT;
+    mMessageView.setVisibility(GONE);
+
     // Register as listener
     messageWindow.addListener(this);
   }
@@ -117,6 +121,7 @@ public class MessageWidget extends ControlWidget implements NHW_Message.MessageU
       }
     }
     mMessageView.setText(sb.toString());
+    mMessageView.setVisibility(sb.length() > 0 ? VISIBLE : GONE);
     updateMoreButton();
   }
 

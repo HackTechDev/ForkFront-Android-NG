@@ -40,6 +40,7 @@ public class CommandPaletteWidget extends ControlWidget implements GameContextLi
   private int mActiveTouchCount = 0;
   private boolean mPendingPopulate = false;
   private List<CmdRegistry.CmdInfo> mLastCommands;
+  private int mButtonFontSize = 12;
 
   public CommandPaletteWidget(
       Context context,
@@ -112,6 +113,13 @@ public class CommandPaletteWidget extends ControlWidget implements GameContextLi
       }
     }
     return true;
+  }
+
+  @Override
+  public void setFontSize(int size) {
+    super.setFontSize(size);
+    // Buttons are created again whenever the list of commands changes
+    mButtonFontSize = size;
   }
 
   private void populateCommands() {
@@ -244,7 +252,7 @@ public class CommandPaletteWidget extends ControlWidget implements GameContextLi
     float density = getContext().getResources().getDisplayMetrics().density;
     int padding = (int) (2 * density); // Minimal padding
     btn.setPadding(padding, padding, padding, padding);
-    btn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 12); // Smaller text
+    btn.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, mButtonFontSize);
     btn.setInsetTop(0);
     btn.setInsetBottom(0);
 

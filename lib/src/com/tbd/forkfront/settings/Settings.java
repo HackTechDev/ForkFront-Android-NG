@@ -1,5 +1,6 @@
 package com.tbd.forkfront.settings;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.KeyEvent;
@@ -90,6 +91,11 @@ public class Settings extends AppCompatActivity
       gd.setSyntheticDispatcher(null);
     }
     super.onPause();
+  }
+
+  @Override
+  protected void attachBaseContext(Context newBase) {
+    super.attachBaseContext(GameLanguage.wrap(newBase));
   }
 
   @Override

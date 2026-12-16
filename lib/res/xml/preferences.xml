@@ -5,6 +5,14 @@
 	<androidx.preference.PreferenceCategory
 		android:title="@string/settings"
 		android:key="settings">
+		<androidx.preference.ListPreference
+			android:title="@string/pref_language"
+			android:persistent="true"
+			android:key="game_language"
+			android:defaultValue=""
+			android:entries="@array/languageNames"
+			android:entryValues="@array/languageValues"/>
+
 		<androidx.preference.PreferenceScreen
 			android:title="@string/pref_tileset"
 			android:key="tileset_screen"

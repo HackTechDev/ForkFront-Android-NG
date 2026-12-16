@@ -15,6 +15,7 @@
  */
 package com.tbd.forkfront;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.content.res.Configuration;
@@ -49,6 +50,7 @@ import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.gamepad.UiContextArbiter;
 import com.tbd.forkfront.input.Input;
 import com.tbd.forkfront.input.Input.Modifier;
+import com.tbd.forkfront.settings.GameLanguage;
 import com.tbd.forkfront.settings.Settings;
 import com.tbd.forkfront.ui.CommandPaletteController;
 import com.tbd.forkfront.ui.DrawerMenuController;
@@ -140,6 +142,11 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
               finish();
             }
           });
+
+  @Override
+  protected void attachBaseContext(Context newBase) {
+    super.attachBaseContext(GameLanguage.wrap(newBase));
+  }
 
   @Override
   public void onCreate(Bundle savedInstanceState) {

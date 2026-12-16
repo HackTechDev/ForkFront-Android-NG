@@ -362,6 +362,8 @@
     <string name="pref_menu_button_summary">Show the button that opens the side menu. Swiping from the right edge always works</string>
     <string name="pref_health_bar">Health bar</string>
     <string name="pref_health_bar_summary">Show the hit points as a bar above the status</string>
+    <string name="pref_language">Language</string>
+    <string name="pref_language_summary">%1$s\nApplies the next time the game starts</string>
 
     <!-- In the order of the BL_MASK_* bits of the engine's botl.h -->
     <string-array name="status_conditions">

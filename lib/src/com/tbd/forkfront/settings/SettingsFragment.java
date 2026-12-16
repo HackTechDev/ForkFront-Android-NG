@@ -10,6 +10,7 @@ import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.preference.EditTextPreference;
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
 import androidx.preference.PreferenceFragmentCompat;
@@ -58,6 +59,16 @@ public class SettingsFragment extends PreferenceFragmentCompat
     setupGamepadPreferences();
     setupHearsePreferences();
     setupUiPreferences();
+    setupLanguagePreference();
+  }
+
+  private void setupLanguagePreference() {
+    ListPreference pref = findPreference(GameLanguage.PREF_KEY);
+    if (pref == null) return;
+    // Only for apps whose engine has several languages
+    pref.setVisible(pref.getEntryValues().length > 0);
+    pref.setSummaryProvider(
+        p -> getString(R.string.pref_language_summary, ((ListPreference) p).getEntry()));
   }
 
   private void setupTilesetPreferences() {

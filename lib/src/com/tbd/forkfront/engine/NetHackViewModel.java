@@ -4,6 +4,7 @@ import android.app.Application;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModel;
 import com.tbd.forkfront.NH_State;
+import com.tbd.forkfront.settings.GameLanguage;
 import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
@@ -44,6 +45,7 @@ public class NetHackViewModel extends ViewModel {
       android.util.Log.d(TAG, "Initializing NetHackViewModel with Application context");
 
       // Create NetHackIO with null handler initially
+      GameLanguage.applyToEngine(app);
       mNetHackIO = new NetHackIO(app, null, decoder);
 
       // Create NH_State which creates the handler

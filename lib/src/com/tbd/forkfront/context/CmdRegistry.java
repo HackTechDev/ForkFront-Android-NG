@@ -3,6 +3,7 @@ package com.tbd.forkfront.context;
 import android.content.Context;
 import android.content.res.Resources;
 import com.tbd.forkfront.R;
+import com.tbd.forkfront.settings.GameLanguage;
 import java.text.Collator;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -220,7 +221,7 @@ public class CmdRegistry {
    * started directly, before any other use of this class.
    */
   public static void init(Context context) {
-    sResources = context.getApplicationContext().getResources();
+    sResources = GameLanguage.wrap(context.getApplicationContext()).getResources();
 
     List<CmdInfo> sorted = new ArrayList<>(ALL_COMMANDS);
     Collections.sort(

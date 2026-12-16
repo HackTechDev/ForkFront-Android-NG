@@ -13,4 +13,9 @@
 	<bool name="hearseLittleEndian">false</bool>
 	<!-- theme_mode when the player has not chosen: 1 light, 2 dark, -1 system -->
 	<string name="default_theme_mode" translatable="false">-1</string>
+	<!-- Value of the engine's "language" option when the player has not chosen, if it has one -->
+	<string name="default_language" translatable="false"></string>
+	<!-- Languages offered in the settings; the setting is hidden when empty -->
+	<string-array name="languageNames" />
+	<string-array name="languageValues" />
 </resources>

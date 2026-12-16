@@ -3,6 +3,7 @@ package com.tbd.forkfront.window.map;
 import android.content.SharedPreferences;
 import android.graphics.Canvas;
 import android.graphics.SurfaceTexture;
+import android.os.SystemClock;
 import android.view.MotionEvent;
 import android.view.TextureView;
 import android.view.View;
@@ -24,6 +25,8 @@ class MapView extends TextureView implements TextureView.SurfaceTextureListener 
   private Thread mRenderingThread;
   private volatile boolean mIsRendering;
   private volatile boolean mNeedsRedraw;
+  private volatile int mSurfaceWidth;
+  private volatile int mSurfaceHeight;
   private final Object mRenderLock = new Object();
 
   public MapView(NHW_Map map) {
@@ -66,7 +69,7 @@ class MapView extends TextureView implements TextureView.SurfaceTextureListener 
           mMap.updateViewBounds();
 
           // Request a redraw with new bounds
-          mNeedsRedraw = true;
+          requestRedraw();
 
           return insets;
         });
@@ -76,6 +79,8 @@ class MapView extends TextureView implements TextureView.SurfaceTextureListener 
 
   @Override
   public void onSurfaceTextureAvailable(SurfaceTexture surface, int width, int height) {
+    mSurfaceWidth = width;
+    mSurfaceHeight = height;
     mIsRendering = true;
     mNeedsRedraw = true;
 
@@ -95,8 +100,9 @@ class MapView extends TextureView implements TextureView.SurfaceTextureListener 
 
   @Override
   public void onSurfaceTextureSizeChanged(SurfaceTexture surface, int width, int height) {
-    // Trigger a redraw when surface dimensions change
-    mNeedsRedraw = true;
+    mSurfaceWidth = width;
+    mSurfaceHeight = height;
+    requestRedraw();
   }
 
   @Override
@@ -135,19 +141,31 @@ class MapView extends TextureView implements TextureView.SurfaceTextureListener 
         // Only render if we need to redraw
         if (mNeedsRedraw) {
           Canvas canvas = null;
+          boolean isOldSize = false;
           try {
             canvas = lockCanvas();
             if (canvas != null) {
+              // Before drawing, to keep the requests made in the meantime
+              mNeedsRedraw = false;
+
               // Clear the canvas before drawing
               canvas.drawColor(mMap.mGameBackgroundColor);
 
               mRenderer.draw(canvas, mMap.isTTY());
-              mNeedsRedraw = false;
+
+              // Just after a rotation, the canvas may still have the old size. That frame is
+              // stretched to the new size, which moves the map off the screen: draw another one.
+              isOldSize =
+                  canvas.getWidth() != mSurfaceWidth || canvas.getHeight() != mSurfaceHeight;
             }
           } finally {
             if (canvas != null) {
               unlockCanvasAndPost(canvas);
             }
+          }
+          if (isOldSize) {
+            mNeedsRedraw = true;
+            SystemClock.sleep(16); // About one frame
           }
         } else {
           // Wait until notified instead of busy-waiting
@@ -174,7 +192,7 @@ class MapView extends TextureView implements TextureView.SurfaceTextureListener 
 
   public void showInternal() {
     setVisibility(View.VISIBLE);
-    mNeedsRedraw = true;
+    requestRedraw();
   }
 
   public void hideInternal() {

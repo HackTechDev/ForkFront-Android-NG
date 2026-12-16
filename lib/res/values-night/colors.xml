@@ -53,4 +53,24 @@
 
     <!-- Game viewport background (dark: true-black retro viewport) -->
     <color name="nh_game_background">#000000</color>
+
+    <!-- Colors of the game text and ASCII map, indexed by NetHack color (CLR_*) -->
+    <array name="nh_palette">
+        <item>#FF2E3436</item> <!-- CLR_BLACK -->
+        <item>#FFCC0000</item> <!-- CLR_RED -->
+        <item>#FF4E9A06</item> <!-- CLR_GREEN -->
+        <item>#FF8F5902</item> <!-- CLR_BROWN -->
+        <item>#FF3465A4</item> <!-- CLR_BLUE -->
+        <item>#FF75507B</item> <!-- CLR_MAGENTA -->
+        <item>#FF06989A</item> <!-- CLR_CYAN -->
+        <item>#FFA3A7AF</item> <!-- CLR_GRAY -->
+        <item>#FFEEEEEC</item> <!-- NO_COLOR -->
+        <item>#FFF57900</item> <!-- CLR_ORANGE -->
+        <item>#FF8AE234</item> <!-- CLR_BRIGHT_GREEN -->
+        <item>#FFFCE94F</item> <!-- CLR_YELLOW -->
+        <item>#FF729FCF</item> <!-- CLR_BRIGHT_BLUE -->
+        <item>#FFAD7FA8</item> <!-- CLR_BRIGHT_MAGENTA -->
+        <item>#FF34E2E2</item> <!-- CLR_BRIGHT_CYAN -->
+        <item>#FFFFFFFF</item> <!-- CLR_WHITE -->
+    </array>
 </resources>

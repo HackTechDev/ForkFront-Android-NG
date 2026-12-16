@@ -2,6 +2,7 @@ package com.tbd.forkfront.window.text;
 
 import android.content.Context;
 import android.content.res.Configuration;
+import android.content.res.Resources;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.text.Spannable;
@@ -15,6 +16,9 @@ import com.tbd.forkfront.R;
 import com.tbd.forkfront.ui.ThemeUtils;
 
 public class TextAttr {
+  /** Index of NO_COLOR in the palette. */
+  public static final int NO_COLOR = 8;
+
   public static final int ATTR_NONE = (1 << 0);
   public static final int ATTR_BOLD = (1 << 1);
   public static final int ATTR_DIM = (1 << 2);
@@ -23,43 +27,8 @@ public class TextAttr {
   public static final int ATTR_INVERSE = (1 << 7);
   public static final int ATTR_UNDEFINED = (1 << 8);
 
-  private static final int[] TANGO_DARK = {
-    0xFF2E3436, // CLR_BLACK (0) - Aluminum 6
-    0xFFCC0000, // CLR_RED (1) - Scarlet Red 2
-    0xFF4E9A06, // CLR_GREEN (2) - Chameleon 3
-    0xFF8F5902, // CLR_BROWN (3) - Chocolate 2
-    0xFF3465A4, // CLR_BLUE (4) - Sky Blue 3
-    0xFF75507B, // CLR_MAGENTA (5) - Plum 3
-    0xFF06989A, // CLR_CYAN (6) - Teal 2
-    0xFFA3A7AF, // CLR_GRAY (7) - Aluminum 2
-    0xFFEEEEEC, // NO_COLOR (8) - Aluminum 1 (Default white)
-    0xFFF57900, // CLR_ORANGE (9) - Orange 2
-    0xFF8AE234, // CLR_BRIGHT_GREEN (10) - Chameleon 1
-    0xFFFCE94F, // CLR_YELLOW (11) - Butter 1
-    0xFF729FCF, // CLR_BRIGHT_BLUE (12) - Sky Blue 1
-    0xFFAD7FA8, // CLR_BRIGHT_MAGENTA (13) - Plum 1
-    0xFF34E2E2, // CLR_BRIGHT_CYAN (14) - Teal 1
-    0xFFFFFFFF // CLR_WHITE (15) - Aluminum 1
-  };
-
-  private static final int[] TANGO_LIGHT = {
-    0xFF2E3436, // CLR_BLACK (0) - Aluminum 6
-    0xFFCC0000, // CLR_RED (1) - Scarlet Red 2
-    0xFF4E9A06, // CLR_GREEN (2) - Chameleon 3
-    0xFF8F5902, // CLR_BROWN (3) - Chocolate 2
-    0xFF204A87, // CLR_BLUE (4) - Sky Blue 3 (Darker)
-    0xFF5C3566, // CLR_MAGENTA (5) - Plum 3 (Darker)
-    0xFF06989A, // CLR_CYAN (6) - Teal 2
-    0xFF555753, // CLR_GRAY (7) - Aluminum 4 (Darker for light bg)
-    0xFF000000, // NO_COLOR (8) - Black
-    0xFFCE5C00, // CLR_ORANGE (9) - Orange 3
-    0xFF4E9A06, // CLR_BRIGHT_GREEN (10) - Chameleon 3 (Darker)
-    0xFFC4A000, // CLR_YELLOW (11) - Butter 3 (Darker for readability)
-    0xFF204A87, // CLR_BRIGHT_BLUE (12) - Sky Blue 3 (Darker)
-    0xFF5C3566, // CLR_BRIGHT_MAGENTA (13) - Plum 3 (Darker)
-    0xFF06989A, // CLR_BRIGHT_CYAN (14) - Teal 2 (Darker)
-    0xFF000000 // CLR_WHITE (15) - Black
-  };
+  private static int[] sDarkPalette;
+  private static int[] sLightPalette;
 
   public static Spanned style(String str, int attr) {
     return style(str, attr, (Context) null);
@@ -127,14 +96,19 @@ public class TextAttr {
     return span;
   }
 
+  /** The 16 NetHack colors, for the dark or light theme; index 8 is the default text color. */
   public static int[] getPalette(Context context) {
-    boolean isDark = true;
-    if (context != null) {
-      int nightModeFlags =
-          context.getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
-      isDark = (nightModeFlags == Configuration.UI_MODE_NIGHT_YES);
-    }
+    Resources res = context.getResources();
+    int nightModeFlags = res.getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
+    boolean isDark = nightModeFlags == Configuration.UI_MODE_NIGHT_YES;
 
-    return isDark ? TANGO_DARK : TANGO_LIGHT;
+    // Called for each map tile in ASCII mode, so read the resources only once
+    int[] palette = isDark ? sDarkPalette : sLightPalette;
+    if (palette == null) {
+      palette = res.getIntArray(R.array.nh_palette);
+      if (isDark) sDarkPalette = palette;
+      else sLightPalette = palette;
+    }
+    return palette;
   }
 }

@@ -11,6 +11,7 @@ import androidx.preference.PreferenceScreen;
 import com.tbd.forkfront.context.CmdRegistry;
 import com.tbd.forkfront.gamepad.GamepadDispatcher;
 import com.tbd.forkfront.gamepad.UiContext;
+import com.tbd.forkfront.ui.ThemeUtils;
 
 public class Settings extends AppCompatActivity
     implements PreferenceFragmentCompat.OnPreferenceStartScreenCallback,
@@ -93,6 +94,7 @@ public class Settings extends AppCompatActivity
 
   @Override
   protected void onCreate(Bundle savedInstanceState) {
+    ThemeUtils.applyThemeMode(this);
     CmdRegistry.init(this);
     super.onCreate(savedInstanceState);
     if (savedInstanceState == null) {

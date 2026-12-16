@@ -53,4 +53,35 @@
 
     <!-- Game viewport background (light: near-white, matches TANGO_LIGHT) -->
     <color name="nh_game_background">#FAFAFA</color>
+
+    <!-- System bar above the settings -->
+    <color name="nh_system_bar">@color/md_theme_primary</color>
+
+    <!-- Command buttons -->
+    <color name="nh_button_text">@color/md_theme_onSurface</color>
+    <color name="nh_button_stroke">@color/md_theme_onSurface</color>
+
+    <!-- Status bar: name and field labels. Transparent: same color as the value. -->
+    <color name="nh_status_title">@android:color/transparent</color>
+    <color name="nh_status_label">@android:color/transparent</color>
+
+    <!-- Colors of the game text and ASCII map, indexed by NetHack color (CLR_*) -->
+    <array name="nh_palette">
+        <item>#FF2E3436</item> <!-- CLR_BLACK -->
+        <item>#FFCC0000</item> <!-- CLR_RED -->
+        <item>#FF4E9A06</item> <!-- CLR_GREEN -->
+        <item>#FF8F5902</item> <!-- CLR_BROWN -->
+        <item>#FF204A87</item> <!-- CLR_BLUE -->
+        <item>#FF5C3566</item> <!-- CLR_MAGENTA -->
+        <item>#FF06989A</item> <!-- CLR_CYAN -->
+        <item>#FF555753</item> <!-- CLR_GRAY -->
+        <item>#FF000000</item> <!-- NO_COLOR -->
+        <item>#FFCE5C00</item> <!-- CLR_ORANGE -->
+        <item>#FF4E9A06</item> <!-- CLR_BRIGHT_GREEN -->
+        <item>#FFC4A000</item> <!-- CLR_YELLOW -->
+        <item>#FF204A87</item> <!-- CLR_BRIGHT_BLUE -->
+        <item>#FF5C3566</item> <!-- CLR_BRIGHT_MAGENTA -->
+        <item>#FF06989A</item> <!-- CLR_BRIGHT_CYAN -->
+        <item>#FF000000</item> <!-- CLR_WHITE -->
+    </array>
 </resources>

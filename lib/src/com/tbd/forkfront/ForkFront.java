@@ -28,7 +28,6 @@ import android.widget.TextView;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -54,6 +53,7 @@ import com.tbd.forkfront.settings.Settings;
 import com.tbd.forkfront.ui.CommandPaletteController;
 import com.tbd.forkfront.ui.DrawerMenuController;
 import com.tbd.forkfront.ui.SecondaryDisplayController;
+import com.tbd.forkfront.ui.ThemeUtils;
 import java.io.File;
 import java.util.EnumSet;
 import java.util.Locale;
@@ -144,9 +144,7 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
   @Override
   public void onCreate(Bundle savedInstanceState) {
     // Apply theme mode before super.onCreate
-    String themeMode =
-        PreferenceManager.getDefaultSharedPreferences(this).getString("theme_mode", "-1");
-    AppCompatDelegate.setDefaultNightMode(Integer.parseInt(themeMode));
+    ThemeUtils.applyThemeMode(this);
 
     CmdRegistry.init(this);
     super.onCreate(savedInstanceState);

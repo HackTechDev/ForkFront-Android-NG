@@ -11,4 +11,6 @@
 	<string name="hearseNethackVersion"></string>
 	<string name="hearseRoles"></string>
 	<bool name="hearseLittleEndian">false</bool>
+	<!-- theme_mode when the player has not chosen: 1 light, 2 dark, -1 system -->
+	<string name="default_theme_mode" translatable="false">-1</string>
 </resources>

@@ -45,6 +45,7 @@
         <item name="colorGameBackground">@color/nh_game_background</item>
 
         <item name="android:defaultFocusHighlightEnabled">false</item>
+        <item name="android:statusBarColor">@color/nh_system_bar</item>
         <!-- Material 3 shape theming -->
         <item name="shapeAppearanceSmallComponent">@style/ShapeAppearance.ForkFront.SmallComponent</item>
         <item name="shapeAppearanceMediumComponent">@style/ShapeAppearance.ForkFront.MediumComponent</item>

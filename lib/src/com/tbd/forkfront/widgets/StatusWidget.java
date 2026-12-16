@@ -1,8 +1,10 @@
 package com.tbd.forkfront.widgets;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.text.SpannableStringBuilder;
 import android.widget.LinearLayout;
+import androidx.core.content.ContextCompat;
 import com.tbd.forkfront.R;
 import com.tbd.forkfront.ui.AutoFitTextView;
 import com.tbd.forkfront.ui.ThemeUtils;
@@ -145,7 +147,7 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
   private void buildRow1() {
     NHW_Status.StatusField title = mFieldCache.get(NHW_Status.BL_TITLE);
     if (title != null && title.enabled && !title.value.isEmpty()) {
-      appendField(0, title.value + " ", title.color);
+      appendTitle(title);
     }
 
     NHW_Status.StatusField align = mFieldCache.get(NHW_Status.BL_ALIGN);
@@ -155,7 +157,7 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
 
     NHW_Status.StatusField score = mFieldCache.get(NHW_Status.BL_SCORE);
     if (score != null && score.enabled && !score.value.isEmpty()) {
-      appendField(0, label(R.string.status_score) + score.value, score.color);
+      appendLabeled(0, label(R.string.status_score), score.value, score.color);
     }
   }
 
@@ -176,41 +178,41 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
 
     NHW_Status.StatusField gold = mFieldCache.get(NHW_Status.BL_GOLD);
     if (gold != null && gold.enabled && !gold.value.isEmpty()) {
-      appendField(2, "$:" + gold.value + " ", gold.color);
+      appendLabeled(2, "$:", gold.value + " ", gold.color);
     }
 
     NHW_Status.StatusField hp = mFieldCache.get(NHW_Status.BL_HP);
     NHW_Status.StatusField hpmax = mFieldCache.get(NHW_Status.BL_HPMAX);
     if (hp != null && hp.enabled && hpmax != null && hpmax.enabled) {
-      appendField(2, label(R.string.status_hp) + hp.value + "(" + hpmax.value + ") ", hp.color);
+      appendLabeled(2, label(R.string.status_hp), hp.value + "(" + hpmax.value + ") ", hp.color);
     }
 
     NHW_Status.StatusField ene = mFieldCache.get(NHW_Status.BL_ENE);
     NHW_Status.StatusField enemax = mFieldCache.get(NHW_Status.BL_ENEMAX);
     if (ene != null && ene.enabled && enemax != null && enemax.enabled) {
-      appendField(2, label(R.string.status_pw) + ene.value + "(" + enemax.value + ") ", ene.color);
+      appendLabeled(2, label(R.string.status_pw), ene.value + "(" + enemax.value + ") ", ene.color);
     }
 
     NHW_Status.StatusField ac = mFieldCache.get(NHW_Status.BL_AC);
     if (ac != null && ac.enabled) {
-      appendField(2, label(R.string.status_ac) + ac.value + " ", ac.color);
+      appendLabeled(2, label(R.string.status_ac), ac.value + " ", ac.color);
     }
 
     NHW_Status.StatusField xp = mFieldCache.get(NHW_Status.BL_XP);
     if (xp != null && xp.enabled) {
-      String xpText = label(R.string.status_xp) + xp.value;
+      String xpText = xp.value;
 
       NHW_Status.StatusField exp = mFieldCache.get(NHW_Status.BL_EXP);
       if (exp != null && exp.enabled && !exp.value.isEmpty()) {
         xpText += "/" + exp.value;
       }
 
-      appendField(2, xpText + " ", xp.color);
+      appendLabeled(2, label(R.string.status_xp), xpText + " ", xp.color);
     }
 
     NHW_Status.StatusField time = mFieldCache.get(NHW_Status.BL_TIME);
     if (time != null && time.enabled && !time.value.isEmpty()) {
-      appendField(2, label(R.string.status_time) + time.value + " ", time.color);
+      appendLabeled(2, label(R.string.status_time), time.value + " ", time.color);
     }
 
     NHW_Status.StatusField hunger = mFieldCache.get(NHW_Status.BL_HUNGER);
@@ -229,7 +231,27 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
   private void appendStat(int row, int fieldIdx, String prefix) {
     NHW_Status.StatusField field = mFieldCache.get(fieldIdx);
     if (field != null && field.enabled && !field.value.isEmpty()) {
-      appendField(row, prefix + field.value + " ", field.color);
+      appendLabeled(row, prefix, field.value + " ", field.color);
+    }
+  }
+
+  private void appendTitle(NHW_Status.StatusField title) {
+    int color = ContextCompat.getColor(getContext(), R.color.nh_status_title);
+    // Keep the color chosen by the player's hilite_status options, if any
+    if (Color.alpha(color) == 0 || (title.color & 0xFF) != TextAttr.NO_COLOR) {
+      appendField(0, title.value + " ", title.color);
+    } else {
+      mRows[0].append(TextAttr.style(title.value + " ", (title.color >> 8) & 0xFF, color));
+    }
+  }
+
+  private void appendLabeled(int row, String label, String value, int color) {
+    int labelColor = ContextCompat.getColor(getContext(), R.color.nh_status_label);
+    if (Color.alpha(labelColor) == 0) {
+      appendField(row, label + value, color);
+    } else {
+      mRows[row].append(TextAttr.style(label, TextAttr.ATTR_NONE, labelColor));
+      appendField(row, value, color);
     }
   }
 
@@ -259,7 +281,7 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
         return i;
       }
     }
-    return 0; // Default: no special color
+    return TextAttr.NO_COLOR;
   }
 
   private int nhColorToRGB(int nhColor) {

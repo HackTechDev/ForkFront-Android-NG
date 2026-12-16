@@ -9,7 +9,6 @@ import android.view.View;
 import android.widget.Toast;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AppCompatDelegate;
 import androidx.preference.EditTextPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
@@ -19,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.tbd.forkfront.R;
 import com.tbd.forkfront.gamepad.GamepadDeviceWatcher;
 import com.tbd.forkfront.gamepad.KeyBindingStore;
+import com.tbd.forkfront.ui.ThemeUtils;
 import com.tbd.forkfront.window.map.Tileset;
 
 public class SettingsFragment extends PreferenceFragmentCompat
@@ -178,8 +178,7 @@ public class SettingsFragment extends PreferenceFragmentCompat
     } else if ("tileset".equals(key)) {
       handleTilesetChanged(sharedPreferences);
     } else if ("theme_mode".equals(key)) {
-      String themeMode = sharedPreferences.getString("theme_mode", "-1");
-      AppCompatDelegate.setDefaultNightMode(Integer.parseInt(themeMode));
+      ThemeUtils.applyThemeMode(requireContext());
     }
   }
 

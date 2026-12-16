@@ -5,12 +5,22 @@ import android.util.TypedValue;
 import androidx.annotation.AttrRes;
 import androidx.annotation.ColorInt;
 import androidx.annotation.ColorRes;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.content.ContextCompat;
+import androidx.preference.PreferenceManager;
 import com.google.android.material.button.MaterialButton;
 import com.tbd.forkfront.R;
 
 public final class ThemeUtils {
   private ThemeUtils() {}
+
+  /** Applies the theme chosen in the settings. Call it before super.onCreate(). */
+  public static void applyThemeMode(Context context) {
+    String mode =
+        PreferenceManager.getDefaultSharedPreferences(context)
+            .getString("theme_mode", context.getString(R.string.default_theme_mode));
+    AppCompatDelegate.setDefaultNightMode(Integer.parseInt(mode));
+  }
 
   public static MaterialButton createButtonText(Context context) {
     MaterialButton btn =
@@ -29,10 +39,8 @@ public final class ThemeUtils {
     int surfaceColor = resolveColor(context, R.attr.colorSurface, R.color.md_theme_surface);
     btn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(surfaceColor));
 
-    // Use high-contrast on-surface color for text and outline
-    int onSurfaceColor = resolveColor(context, R.attr.colorOnSurface, R.color.md_theme_onSurface);
-    btn.setTextColor(onSurfaceColor);
-    btn.setStrokeColor(android.content.res.ColorStateList.valueOf(onSurfaceColor));
+    btn.setTextColor(ContextCompat.getColor(context, R.color.nh_button_text));
+    btn.setStrokeColor(ContextCompat.getColorStateList(context, R.color.nh_button_stroke));
 
     return btn;
   }

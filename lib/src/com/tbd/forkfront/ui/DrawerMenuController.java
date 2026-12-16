@@ -4,7 +4,9 @@ import android.graphics.Rect;
 import android.os.Build;
 import android.view.View;
 import androidx.annotation.NonNull;
+import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
+import androidx.preference.PreferenceManager;
 import com.google.android.material.navigation.NavigationView;
 import com.tbd.forkfront.ForkFront;
 import com.tbd.forkfront.NH_State;
@@ -34,6 +36,12 @@ public class DrawerMenuController {
             if (mDrawerLayout != null) mDrawerLayout.closeDrawers();
             return true;
           });
+    }
+
+    View menuButton = mActivity.findViewById(R.id.btn_menu);
+    if (menuButton != null) {
+      menuButton.setOnClickListener(v -> openDrawer());
+      updateMenuButton();
     }
 
     if (mDrawerLayout != null) {
@@ -91,6 +99,19 @@ public class DrawerMenuController {
             v.setSystemGestureExclusionRects(Collections.singletonList(rect));
           });
     }
+  }
+
+  public void openDrawer() {
+    if (mDrawerLayout != null) mDrawerLayout.openDrawer(GravityCompat.END);
+  }
+
+  /** Shows or hides the menu button, as chosen in the settings. */
+  public void updateMenuButton() {
+    View button = mActivity.findViewById(R.id.btn_menu);
+    if (button == null) return;
+    boolean show =
+        PreferenceManager.getDefaultSharedPreferences(mActivity).getBoolean("menuButton", true);
+    button.setVisibility(show ? View.VISIBLE : View.GONE);
   }
 
   public DrawerLayout getDrawerLayout() {

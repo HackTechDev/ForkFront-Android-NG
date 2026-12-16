@@ -105,6 +105,16 @@
 
             </com.tbd.forkfront.settings.WidgetLayout>
 
+            <!-- Opens the navigation drawer, for players who don't know the edge swipe -->
+            <ImageButton
+                android:id="@+id/btn_menu"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="top|end"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/ui_open_drawer"
+                android:src="@drawable/ic_menu" />
+
             <!-- Command palette bottom sheet -->
             <FrameLayout
                 android:id="@+id/command_palette_sheet"

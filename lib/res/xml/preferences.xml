@@ -114,6 +114,13 @@
 		</androidx.preference.PreferenceScreen>
 
         <androidx.preference.CheckBoxPreference
+                android:title="@string/pref_menu_button"
+                android:summary="@string/pref_menu_button_summary"
+                android:persistent="true"
+                android:defaultValue="true"
+                android:key="menuButton"/>
+
+        <androidx.preference.CheckBoxPreference
                 android:title="@string/pref_lock_view"
                 android:summary="@string/pref_lock_view_summary"
                 android:persistent="true"

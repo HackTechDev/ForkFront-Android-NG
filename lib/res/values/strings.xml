@@ -358,6 +358,8 @@
     <string name="button_rs_w">RS-W</string>
     <string name="button_unknown">Button(%1$d)</string>
     <string name="search_commands">Search commands...</string>
+    <string name="pref_menu_button">Menu button</string>
+    <string name="pref_menu_button_summary">Show the button that opens the side menu. Swiping from the right edge always works</string>
 
     <!-- In the order of the BL_MASK_* bits of the engine's botl.h -->
     <string-array name="status_conditions">

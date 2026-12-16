@@ -431,6 +431,7 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
       mGamepadDispatcher.setSyntheticDispatcher(mSyntheticDispatcher);
     }
     super.onResume();
+    if (mDrawerMenuController != null) mDrawerMenuController.updateMenuButton();
   }
 
   @Override
@@ -534,8 +535,7 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
   private void handleUiAction(UiActionId id) {
     switch (id) {
       case OPEN_DRAWER:
-        if (mDrawerMenuController != null && mDrawerMenuController.getDrawerLayout() != null)
-          mDrawerMenuController.getDrawerLayout().openDrawer(androidx.core.view.GravityCompat.END);
+        if (mDrawerMenuController != null) mDrawerMenuController.openDrawer();
         break;
       case OPEN_SETTINGS:
         launchSettings();

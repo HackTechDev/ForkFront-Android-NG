@@ -18,10 +18,6 @@
             android:icon="@android:drawable/ic_lock_power_off"
             android:title="@string/save_and_quit" />
         <item
-            android:id="@+id/nav_quit_no_save"
-            android:icon="@android:drawable/ic_delete"
-            android:title="@string/quit_no_save" />
-        <item
             android:id="@+id/nav_help"
             android:icon="@android:drawable/ic_menu_help"
             android:title="@string/help" />
@@ -29,5 +25,12 @@
             android:id="@+id/nav_version"
             android:icon="@android:drawable/ic_menu_info_details"
             android:title="@string/version" />
+    </group>
+    <!-- In its own group, away from "Save and Quit": it ends the game for good -->
+    <group android:id="@+id/nav_group_danger" android:checkableBehavior="none">
+        <item
+            android:id="@+id/nav_quit_no_save"
+            android:icon="@android:drawable/ic_delete"
+            android:title="@string/quit_no_save" />
     </group>
 </menu>

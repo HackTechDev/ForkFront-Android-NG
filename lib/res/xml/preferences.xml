@@ -42,7 +42,7 @@
 				android:summary="@string/pref_smooth_scaling_summary"
 				android:persistent="true"
 				android:defaultValue="true"
-				android:key="fallbackRenderer"/>
+				android:key="smoothTileScaling"/>
 
 		</androidx.preference.PreferenceScreen>
 

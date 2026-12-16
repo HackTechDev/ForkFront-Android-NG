@@ -229,7 +229,7 @@ public class SettingsFragment extends PreferenceFragmentCompat
     Preference pickPref = findPreference("pick_custom_tileset");
     Preference wPref = findPreference("customTileW");
     Preference hPref = findPreference("customTileH");
-    Preference smoothScalingPref = findPreference("fallbackRenderer");
+    Preference smoothScalingPref = findPreference("smoothTileScaling");
 
     if (pickPref != null) pickPref.setVisible(isCustom);
     if (wPref != null) wPref.setVisible(isCustom);

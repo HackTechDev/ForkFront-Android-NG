@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ListView;
+import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
@@ -47,6 +48,13 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
     } else {
       mRoot = inflater.inflate(R.layout.dialog_menu1, container, false);
     }
+
+    TextView titleView = mRoot.findViewById(R.id.title);
+    String title = mController.getTitle();
+    boolean hasTitle = title != null && !title.trim().isEmpty();
+    if (hasTitle) titleView.setText(title.trim());
+    // in the other layout, the title keeps the close button on the right
+    else if (how == MenuSelectMode.PickMany) titleView.setVisibility(View.GONE);
 
     mListView = mRoot.findViewById(R.id.menu_list);
     mSelectAllBtn = mRoot.findViewById(R.id.btn_all);

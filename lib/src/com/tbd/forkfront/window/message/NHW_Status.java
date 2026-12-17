@@ -10,6 +10,7 @@ import com.tbd.forkfront.input.Input;
 import com.tbd.forkfront.input.KeyEventResult;
 import com.tbd.forkfront.ui.AutoFitTextView;
 import com.tbd.forkfront.ui.ThemeUtils;
+import com.tbd.forkfront.widgets.LowHealthView;
 import com.tbd.forkfront.window.NH_Window;
 import com.tbd.forkfront.window.text.TextAttr;
 import java.util.ArrayList;
@@ -139,6 +140,7 @@ public class NHW_Status implements NH_Window {
     mUI = new UI(context);
     if (mIsVisible) mUI.showInternal();
     else mUI.hideInternal();
+    mUI.updateLowHealth();
   }
 
   @Override
@@ -175,6 +177,7 @@ public class NHW_Status implements NH_Window {
     mFields.clear();
     mConditionMask = 0;
     mUI.hideInternal();
+    mUI.updateLowHealth();
   }
 
   // Field-based status methods (called from JNI)
@@ -283,6 +286,7 @@ public class NHW_Status implements NH_Window {
 
   public void statusFinish() {
     mFields.clear();
+    mUI.updateLowHealth();
   }
 
   // Legacy NH_Window interface - not used in field-based mode
@@ -330,6 +334,7 @@ public class NHW_Status implements NH_Window {
   private class UI {
     private AutoFitTextView[] mViews;
     private SpannableStringBuilder[] mRows;
+    private final LowHealthView mLowHealth;
 
     public UI(AppCompatActivity context) {
       mViews = new AutoFitTextView[2];
@@ -338,6 +343,7 @@ public class NHW_Status implements NH_Window {
       mRows = new SpannableStringBuilder[2];
       mRows[0] = new SpannableStringBuilder();
       mRows[1] = new SpannableStringBuilder();
+      mLowHealth = context.findViewById(R.id.low_health);
 
       // Set text color theme-aware
       int color =
@@ -368,6 +374,23 @@ public class NHW_Status implements NH_Window {
 
       mViews[0].requestLayout();
       mViews[1].requestLayout();
+
+      updateLowHealth();
+    }
+
+    void updateLowHealth() {
+      StatusField hp = mFields.get(BL_HP);
+      StatusField hpmax = mFields.get(BL_HPMAX);
+      if (hp != null && hp.enabled && hpmax != null && hpmax.enabled) {
+        try {
+          mLowHealth.setHealth(
+              Integer.parseInt(hp.value.trim()), Integer.parseInt(hpmax.value.trim()));
+          return;
+        } catch (NumberFormatException e) {
+          // Not received yet
+        }
+      }
+      mLowHealth.reset();
     }
 
     private void buildRow1() {

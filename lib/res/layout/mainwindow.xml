@@ -105,6 +105,12 @@
 
             </com.tbd.forkfront.settings.WidgetLayout>
 
+            <com.tbd.forkfront.widgets.LowHealthView
+                android:id="@+id/low_health"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no" />
+
             <!-- Opens the navigation drawer, for players who don't know the edge swipe -->
             <ImageButton
                 android:id="@+id/btn_menu"

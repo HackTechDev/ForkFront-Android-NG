@@ -362,6 +362,8 @@
     <string name="pref_menu_button_summary">Afficher le bouton qui ouvre le menu latéral. Glisser depuis le bord droit marche toujours</string>
     <string name="pref_health_bar">Jauge de PV</string>
     <string name="pref_health_bar_summary">Afficher les points de vie sous forme de jauge, au-dessus de la barre d\'état</string>
+    <string name="pref_low_health">Alerte de PV bas</string>
+    <string name="pref_low_health_summary">Bord rouge et vibration quand il reste moins de 30 % des points de vie</string>
     <string name="pref_language">Langue</string>
     <string name="pref_language_summary">%1$s\nS\'applique au prochain démarrage du jeu</string>
     <string name="pref_saves">Sauvegardes</string>

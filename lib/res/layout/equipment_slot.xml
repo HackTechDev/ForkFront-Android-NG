@@ -6,6 +6,7 @@
     android:layout_margin="4dp"
     android:layout_weight="1"
     android:background="@drawable/equipment_slot"
+    android:foreground="@drawable/gamepad_focus_selector"
     android:gravity="center_horizontal"
     android:minHeight="112dp"
     android:orientation="vertical"

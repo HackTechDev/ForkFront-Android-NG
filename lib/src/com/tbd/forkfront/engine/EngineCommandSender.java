@@ -49,7 +49,10 @@ public interface EngineCommandSender {
   void waitReady();
 
   @AnyThread
-  void requestEquipment(Consumer<String[]> receiver);
+  void requestEquipment(Consumer<String[][]> receiver);
+
+  @AnyThread
+  void equip(int slot, char letter, Runnable refused);
 
   @AnyThread
   Handler getHandler();

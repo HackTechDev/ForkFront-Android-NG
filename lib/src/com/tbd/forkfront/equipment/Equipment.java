@@ -3,13 +3,15 @@ package com.tbd.forkfront.equipment;
 import androidx.annotation.Nullable;
 import androidx.annotation.StringRes;
 import com.tbd.forkfront.R;
+import java.util.ArrayList;
 import java.util.EnumMap;
+import java.util.List;
 import java.util.Map;
 
-/** What the hero wears and wields. */
+/** What the hero wears and wields, and what could be instead. */
 class Equipment {
   /**
-   * Same order as in GetEquipment() of winandroid.c. Also the order on the page, three by line: as
+   * Same order as enum equip_slots in winandroid.c. Also the order on the page, three by line: as
    * facing the hero, whose right hand is on the left.
    */
   enum Slot {
@@ -49,24 +51,42 @@ class Equipment {
       this.letter = letter;
       this.name = name;
     }
+
+    String getLabel() {
+      return letter == ' ' ? name : letter + " - " + name;
+    }
   }
 
   private final Map<Slot, Item> mItems = new EnumMap<>(Slot.class);
+  private final Map<Slot, List<Item>> mChoices = new EnumMap<>(Slot.class);
 
   /**
-   * @param slots "tile, tab, letter, tab, name" for each slot, or null for an empty one
+   * @param slots for each slot, what is there (or null) then what could be put there, as "tile,
+   *     tab, letter, tab, name"
    */
-  Equipment(String[] slots) {
+  Equipment(String[][] slots) {
     for (Slot slot : Slot.values()) {
-      String text = slot.ordinal() < slots.length ? slots[slot.ordinal()] : null;
-      if (text == null) continue;
-      String[] fields = text.split("\t", 3);
-      mItems.put(slot, new Item(Integer.parseInt(fields[0]), fields[1].charAt(0), fields[2]));
+      String[] items = slots[slot.ordinal()];
+      if (items[0] != null) mItems.put(slot, parse(items[0]));
+      List<Item> choices = new ArrayList<>();
+      for (int i = 1; i < items.length; i++) choices.add(parse(items[i]));
+      mChoices.put(slot, choices);
     }
+  }
+
+  private static Item parse(String text) {
+    String[] fields = text.split("\t", 3);
+    return new Item(Integer.parseInt(fields[0]), fields[1].charAt(0), fields[2]);
   }
 
   @Nullable
   Item get(Slot slot) {
     return mItems.get(slot);
+  }
+
+  /** Objects of the inventory to propose: none if the slot has to be emptied first. */
+  List<Item> getChoices(Slot slot) {
+    boolean replace = slot == Slot.WEAPON || slot == Slot.QUIVER;
+    return mItems.containsKey(slot) && !replace ? new ArrayList<>() : mChoices.get(slot);
   }
 }

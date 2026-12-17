@@ -33,6 +33,9 @@ public class NetHackIO implements EngineCommandSender {
   private volatile CountDownLatch mSaveStateLatch;
   private String mDataDir;
 
+  /** Key that runs the command prepared by an EquipCmd, or 0. Only for the engine thread. */
+  private int mEquipKey;
+
   // TODO make responses explicit on requests instead of queuing them up
   enum CmdType {
     KEY,
@@ -41,6 +44,7 @@ public class NetHackIO implements EngineCommandSender {
     SELECT,
     SAVE_STATE,
     EQUIPMENT,
+    EQUIP,
     ABORT;
   }
 
@@ -63,15 +67,32 @@ public class NetHackIO implements EngineCommandSender {
   }
 
   private static class EquipmentCmd implements Cmd {
-    private final Consumer<String[]> receiver;
+    private final Consumer<String[][]> receiver;
 
-    EquipmentCmd(Consumer<String[]> receiver) {
+    EquipmentCmd(Consumer<String[][]> receiver) {
       this.receiver = receiver;
     }
 
     @Override
     public CmdType type() {
       return CmdType.EQUIPMENT;
+    }
+  }
+
+  private static class EquipCmd implements Cmd {
+    private final int slot;
+    private final char letter;
+    private final Runnable refused;
+
+    EquipCmd(int slot, char letter, Runnable refused) {
+      this.slot = slot;
+      this.letter = letter;
+      this.refused = refused;
+    }
+
+    @Override
+    public CmdType type() {
+      return CmdType.EQUIP;
     }
   }
 
@@ -205,8 +226,18 @@ public class NetHackIO implements EngineCommandSender {
    * engine answers while it waits for input, without using a turn. The receiver is called on the UI
    * thread, with null if there is no game.
    */
-  public void requestEquipment(Consumer<String[]> receiver) {
+  public void requestEquipment(Consumer<String[][]> receiver) {
     mCmdQue.add(new EquipmentCmd(receiver));
+  }
+
+  /**
+   * Puts the object with this inventory letter in a slot of the equipment, or empties the slot for
+   * '-'. Runs the usual command of the game, with its rules and its messages.
+   *
+   * @param refused called on the UI thread if the game is not waiting for a command
+   */
+  public void equip(int slot, char letter, Runnable refused) {
+    mCmdQue.add(new EquipCmd(slot, letter, refused));
   }
 
   public synchronized void saveState() {
@@ -339,8 +370,13 @@ public class NetHackIO implements EngineCommandSender {
         }
         break;
       case EQUIPMENT:
-        String[] equipment = GetEquipment();
+        String[][] equipment = GetEquipment();
         mHandler.post(() -> ((EquipmentCmd) cmd).receiver.accept(equipment));
+        break;
+      case EQUIP:
+        EquipCmd equip = (EquipCmd) cmd;
+        mEquipKey = PrepareEquip(equip.slot, equip.letter);
+        if (mEquipKey == 0) mHandler.post(equip.refused);
         break;
     }
   }
@@ -359,7 +395,10 @@ public class NetHackIO implements EngineCommandSender {
     do {
       cmd = removeFromQue();
       handleSpecialCmds(cmd);
-    } while (cmd.type() != cmd0 && cmd.type() != cmd1 && cmd.type() != CmdType.ABORT);
+    } while (mEquipKey == 0
+        && cmd.type() != cmd0
+        && cmd.type() != cmd1
+        && cmd.type() != CmdType.ABORT);
     return cmd;
   }
 
@@ -407,6 +446,9 @@ public class NetHackIO implements EngineCommandSender {
 
     if (cmd.type() == CmdType.KEY) {
       key = ((KeyCmd) cmd).key;
+    } else if (cmd.type() == CmdType.EQUIP) {
+      key = mEquipKey;
+      mEquipKey = 0;
     } else if (cmd.type() == CmdType.POS) {
       key = ((PosCmd) cmd).key;
       pos[0] = ((PosCmd) cmd).x;
@@ -869,7 +911,9 @@ public class NetHackIO implements EngineCommandSender {
 
   private native void SaveNetHackState();
 
-  private native String[] GetEquipment();
+  private native String[][] GetEquipment();
+
+  private native int PrepareEquip(int slot, int letter);
 
   public native void pushInput(String str);
 }

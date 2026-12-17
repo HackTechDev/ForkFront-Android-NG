@@ -465,6 +465,12 @@
     <string name="equipment">Equipment</string>
     <string name="equipment_none">There is no game in progress</string>
     <string name="equipment_empty">empty</string>
+    <string name="equipment_busy">The game is waiting for another answer</string>
+    <string name="equipment_no_choice">Nothing in your inventory goes here</string>
+    <string name="equipment_take_off">Take off</string>
+    <string name="equipment_hold_nothing">Hold nothing</string>
+    <string name="equipment_ready_nothing">Ready nothing</string>
+    <string name="equipment_swap">Swap with the weapon</string>
     <string name="slot_eyes">Eyes</string>
     <string name="slot_head">Head</string>
     <string name="slot_neck">Neck</string>

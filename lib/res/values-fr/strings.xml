@@ -487,6 +487,12 @@
     <string name="equipment">Équipement</string>
     <string name="equipment_none">Aucune partie en cours</string>
     <string name="equipment_empty">vide</string>
+    <string name="equipment_busy">Le jeu attend une autre réponse</string>
+    <string name="equipment_no_choice">Rien dans votre inventaire ne va ici</string>
+    <string name="equipment_take_off">Ôter</string>
+    <string name="equipment_hold_nothing">Ne rien tenir</string>
+    <string name="equipment_ready_nothing">Ne rien préparer</string>
+    <string name="equipment_swap">Échanger avec l\'arme</string>
     <string name="slot_eyes">Yeux</string>
     <string name="slot_head">Tête</string>
     <string name="slot_neck">Cou</string>

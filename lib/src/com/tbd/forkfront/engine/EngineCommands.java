@@ -68,8 +68,12 @@ public final class EngineCommands {
     mIO.saveState();
   }
 
-  public void requestEquipment(Consumer<String[]> receiver) {
+  public void requestEquipment(Consumer<String[][]> receiver) {
     mIO.requestEquipment(receiver);
+  }
+
+  public void equip(int slot, char letter, Runnable refused) {
+    mIO.equip(slot, letter, refused);
   }
 
   public void waitReady() {

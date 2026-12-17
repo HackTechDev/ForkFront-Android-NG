@@ -31,6 +31,16 @@ public final class GameLanguage {
     return sChoice;
   }
 
+  /**
+   * The language of the engine, as far as known here, or "" for English. Without a choice, the
+   * engine follows defaults.nh, which is expected to keep the app's own language.
+   */
+  public static String getEngineLanguage(Context context) {
+    String language = getChoice(context);
+    if (language.isEmpty()) language = context.getString(R.string.default_language);
+    return language.equals("en") ? "" : language;
+  }
+
   /** Returns a context whose resources are in the chosen language. */
   public static Context wrap(Context context) {
     String language = getChoice(context);

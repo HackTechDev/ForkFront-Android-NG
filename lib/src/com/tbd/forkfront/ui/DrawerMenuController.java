@@ -1,7 +1,9 @@
 package com.tbd.forkfront.ui;
 
+import android.content.Intent;
 import android.graphics.Rect;
 import android.os.Build;
+import android.view.MenuItem;
 import android.view.View;
 import androidx.annotation.NonNull;
 import androidx.core.view.GravityCompat;
@@ -14,6 +16,7 @@ import com.tbd.forkfront.R;
 import com.tbd.forkfront.gamepad.GamepadDispatcher;
 import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.gamepad.UiContextArbiter;
+import com.tbd.forkfront.mapeditor.MapEditorActivity;
 import com.tbd.forkfront.settings.WidgetLayout;
 import java.util.Collections;
 
@@ -38,6 +41,8 @@ public class DrawerMenuController {
             return true;
           });
     }
+
+    updateMapEditorItem(navigationView);
 
     View menuButton = mActivity.findViewById(R.id.btn_menu);
     if (menuButton != null) {
@@ -166,6 +171,13 @@ public class DrawerMenuController {
     if (navigationView == null) return;
     navigationView.getMenu().clear();
     navigationView.inflateMenu(editMode ? R.menu.drawer_menu_edit : R.menu.drawer_menu);
+    updateMapEditorItem(navigationView);
+  }
+
+  private void updateMapEditorItem(NavigationView navigationView) {
+    if (navigationView == null) return;
+    MenuItem item = navigationView.getMenu().findItem(R.id.nav_map_editor);
+    if (item != null) item.setVisible(MapEditorActivity.isAvailable(mActivity));
   }
 
   private void handleNavigationItemSelected(int itemId) {
@@ -176,6 +188,8 @@ public class DrawerMenuController {
       mActivity.launchSettings();
     } else if (itemId == R.id.nav_edit_overlay) {
       state.getWidgets().setEditMode(true);
+    } else if (itemId == R.id.nav_map_editor) {
+      mActivity.startActivity(new Intent(mActivity, MapEditorActivity.class));
     } else if (itemId == R.id.nav_save_game) {
       state.getCommands().sendKeyCmd('S');
     } else if (itemId == R.id.nav_quit) {

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/map_undo"
+        android:icon="@drawable/ic_undo"
+        android:title="@string/map_undo"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/map_try"
+        android:title="@string/map_try"
+        app:showAsAction="always" />
+    <item android:id="@+id/map_new" android:title="@string/map_new" />
+    <item android:id="@+id/map_open" android:title="@string/map_open" />
+    <item android:id="@+id/map_save" android:title="@string/map_save" />
+    <item android:id="@+id/map_save_as" android:title="@string/map_save_as" />
+    <item
+        android:id="@+id/map_lit"
+        android:checkable="true"
+        android:title="@string/map_lit" />
+    <item android:id="@+id/map_delete" android:title="@string/map_delete" />
+</menu>

@@ -15,6 +15,7 @@ import com.tbd.forkfront.NH_State;
 import com.tbd.forkfront.R;
 import com.tbd.forkfront.commands.CharacterAdapter;
 import com.tbd.forkfront.engine.NetHackIO;
+import com.tbd.forkfront.engine.TryLevel;
 import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.ui.Util;
 import java.io.File;
@@ -189,7 +190,9 @@ public class NH_CharacterPicker {
       mErrorText.setVisibility(View.VISIBLE);
       return false;
     }
-    for (String s : mSaves) {
+    List<String> taken = new ArrayList<>(mSaves);
+    taken.add(TryLevel.CHARACTER);
+    for (String s : taken) {
       if (s.equalsIgnoreCase(name)) {
         mErrorText.setText(R.string.name_exists);
         mErrorText.setVisibility(View.VISIBLE);

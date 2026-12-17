@@ -10,6 +10,10 @@
             android:icon="@android:drawable/ic_menu_edit"
             android:title="@string/edit_overlay" />
         <item
+            android:id="@+id/nav_map_editor"
+            android:icon="@android:drawable/ic_menu_mapmode"
+            android:title="@string/map_editor" />
+        <item
             android:id="@+id/nav_save_game"
             android:icon="@android:drawable/ic_menu_save"
             android:title="@string/save_game" />

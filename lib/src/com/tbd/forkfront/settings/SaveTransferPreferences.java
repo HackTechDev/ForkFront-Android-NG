@@ -3,7 +3,6 @@ package com.tbd.forkfront.settings;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.content.Intent;
 import android.net.Uri;
 import android.os.Handler;
 import android.os.Looper;
@@ -17,6 +16,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.tbd.forkfront.Log;
 import com.tbd.forkfront.R;
 import com.tbd.forkfront.engine.SaveTransfer;
+import com.tbd.forkfront.ui.Util;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -159,23 +159,13 @@ class SaveTransferPreferences {
             (d, which) -> {
               try {
                 SaveTransfer.confirmImport(app);
-                restart(activity);
+                Util.restartApp(activity);
               } catch (IOException e) {
                 Log.print("Import failed: " + e);
                 show(app, R.string.import_bad_file);
               }
             })
         .show();
-  }
-
-  /** Ends the process, and the engine with it, then starts the app again to apply the import. */
-  private static void restart(Activity activity) {
-    Intent launch =
-        activity.getPackageManager().getLaunchIntentForPackage(activity.getPackageName());
-    if (launch != null) {
-      activity.startActivity(Intent.makeRestartActivityTask(launch.getComponent()));
-    }
-    Runtime.getRuntime().exit(0);
   }
 
   private void show(Context context, int message) {

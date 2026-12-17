@@ -46,6 +46,7 @@ public class NetHackViewModel extends ViewModel {
 
       // Create NetHackIO with null handler initially
       GameLanguage.applyToEngine(app);
+      TryLevel.applyToEngine(app);
       mNetHackIO = new NetHackIO(app, null, decoder);
 
       // Create NH_State which creates the handler

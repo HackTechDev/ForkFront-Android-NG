@@ -1,6 +1,8 @@
 package com.tbd.forkfront.ui;
 
+import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.Configuration;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -79,5 +81,15 @@ public class Util {
     byte[] buf = new byte[10240];
     int read;
     while ((read = is.read(buf)) != -1) os.write(buf, 0, read);
+  }
+
+  /** Ends the process, and the engine with it, then starts the app again. */
+  public static void restartApp(Activity activity) {
+    Intent launch =
+        activity.getPackageManager().getLaunchIntentForPackage(activity.getPackageName());
+    if (launch != null) {
+      activity.startActivity(Intent.makeRestartActivityTask(launch.getComponent()));
+    }
+    Runtime.getRuntime().exit(0);
   }
 }

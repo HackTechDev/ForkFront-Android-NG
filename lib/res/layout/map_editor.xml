@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/map_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/map_editor"
+        app:navigationContentDescription="@string/map_close"
+        app:navigationIcon="@drawable/ic_close" />
+
+    <com.tbd.forkfront.mapeditor.MapEditorView
+        android:id="@+id/map_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:contentDescription="@string/map_editor" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/padding_medium"
+        android:paddingEnd="@dimen/padding_medium">
+
+        <LinearLayout
+            android:id="@+id/map_brush_button"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <com.tbd.forkfront.mapeditor.TileView
+                android:id="@+id/map_current_tile"
+                android:layout_width="32dp"
+                android:layout_height="32dp" />
+
+            <TextView
+                android:id="@+id/map_current_label"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/padding_medium"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textAppearance="?attr/textAppearanceBodyMedium"
+                android:textColor="?attr/colorOnSurface" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/map_tools"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:checkedButton="@id/map_tool_pencil"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <Button
+                android:id="@+id/map_tool_pencil"
+                style="@style/MapToolButton"
+                android:contentDescription="@string/map_pencil"
+                android:tooltipText="@string/map_pencil"
+                app:icon="@drawable/ic_edit" />
+
+            <Button
+                android:id="@+id/map_tool_room"
+                style="@style/MapToolButton"
+                android:contentDescription="@string/map_room"
+                android:tooltipText="@string/map_room"
+                app:icon="@drawable/ic_room" />
+
+            <Button
+                android:id="@+id/map_tool_eraser"
+                style="@style/MapToolButton"
+                android:contentDescription="@string/map_eraser"
+                android:tooltipText="@string/map_eraser"
+                app:icon="@drawable/ic_eraser" />
+
+            <Button
+                android:id="@+id/map_tool_hand"
+                style="@style/MapToolButton"
+                android:contentDescription="@string/map_hand"
+                android:tooltipText="@string/map_hand"
+                app:icon="@drawable/ic_move" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+    </LinearLayout>
+</LinearLayout>

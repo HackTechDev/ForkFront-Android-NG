@@ -33,6 +33,10 @@ public class WidgetLayout extends FrameLayout {
   private static final String DRAFT_PREFIX = "draft_layouts/";
 
   private boolean mEditMode = false;
+
+  /** Where the widgets come from: right after a rotation, not yet the new orientation. */
+  private String mLoadedKey;
+
   private final List<ControlWidget> mWidgets = new ArrayList<>();
   private WidgetLayoutController mController;
   private EngineCommands mCommands;
@@ -179,7 +183,7 @@ public class WidgetLayout extends FrameLayout {
   }
 
   private void saveLayoutToPrefs(String basePrefix) {
-    String layoutKey = getLayoutKey();
+    String layoutKey = mLoadedKey != null ? mLoadedKey : getLayoutKey();
     android.content.SharedPreferences prefs = getPrefs();
     android.content.SharedPreferences.Editor editor = prefs.edit();
 
@@ -210,12 +214,13 @@ public class WidgetLayout extends FrameLayout {
 
   public void loadLayout() {
     String layoutKey = getLayoutKey();
+    mLoadedKey = layoutKey;
     android.content.SharedPreferences prefs = getPrefs();
 
     // In edit mode, prefer draft if it exists
     if (mEditMode) {
       String draftKey = buildPrefix(DRAFT_PREFIX, layoutKey) + "widget_count";
-      if (prefs.contains(draftKey)) {
+      if (prefs.getInt(draftKey, 0) > 0) {
         loadUserLayout(layoutKey, prefs, DRAFT_PREFIX);
         return;
       }
@@ -232,6 +237,7 @@ public class WidgetLayout extends FrameLayout {
 
   public void loadCommittedLayout() {
     String layoutKey = getLayoutKey();
+    mLoadedKey = layoutKey;
     android.content.SharedPreferences prefs = getPrefs();
 
     String userLayoutKey = buildPrefix(COMMITTED_PREFIX, layoutKey) + "widget_count";
@@ -248,13 +254,15 @@ public class WidgetLayout extends FrameLayout {
     android.content.SharedPreferences prefs = getPrefs();
 
     String draftCountKey = buildPrefix(DRAFT_PREFIX, layoutKey) + "widget_count";
-    if (prefs.contains(draftCountKey)) {
+    if (prefs.getInt(draftCountKey, 0) > 0) {
       // Draft already exists from a previous edit session; preserve it
       return;
     }
 
     // No draft yet: snapshot committed layout into draft
     String committedPrefix = buildPrefix(COMMITTED_PREFIX, layoutKey);
+    // The stock layout isn't in the preferences: a draft of it would be empty
+    if (!prefs.contains(committedPrefix + "widget_count")) return;
     String draftPrefix = buildPrefix(DRAFT_PREFIX, layoutKey);
     int count = prefs.getInt(committedPrefix + "widget_count", 0);
 
@@ -267,6 +275,8 @@ public class WidgetLayout extends FrameLayout {
   }
 
   public void commitDraftToLayout() {
+    // A widget that was added but not moved since isn't in the draft yet
+    saveDraftLayout();
     String layoutKey = getLayoutKey();
     android.content.SharedPreferences prefs = getPrefs();
 

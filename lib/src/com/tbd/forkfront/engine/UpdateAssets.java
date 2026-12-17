@@ -179,6 +179,11 @@ public class UpdateAssets {
       if (saveDir.exists() && !saveDir.isDirectory()) saveDir.delete();
       if (!saveDir.exists()) saveDir.mkdir();
 
+      AppCompatActivity activity = mActivityRef.get();
+      if (activity != null) {
+        SaveTransfer.applyPendingImport(activity.getApplicationContext(), dstPath);
+      }
+
       return dstPath;
     } catch (IOException e) {
       e.printStackTrace();

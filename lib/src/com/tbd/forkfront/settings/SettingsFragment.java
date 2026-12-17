@@ -30,10 +30,14 @@ public class SettingsFragment extends PreferenceFragmentCompat
 
   private ActivityResultLauncher<String> mImagePickerLauncher;
   private InputManager mInputManager;
+  private SaveTransferPreferences mSaveTransfer;
 
   @Override
   public void onCreate(Bundle savedInstanceState) {
     super.onCreate(savedInstanceState);
+
+    mSaveTransfer = new SaveTransferPreferences(this);
+    mSaveTransfer.setup();
 
     // Register ActivityResultLauncher for image picking
     mImagePickerLauncher =
@@ -50,6 +54,12 @@ public class SettingsFragment extends PreferenceFragmentCompat
                 }
               }
             });
+  }
+
+  @Override
+  public void onDestroy() {
+    mSaveTransfer.destroy();
+    super.onDestroy();
   }
 
   @Override

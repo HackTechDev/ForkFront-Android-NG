@@ -364,6 +364,22 @@
     <string name="pref_health_bar_summary">Show the hit points as a bar above the status</string>
     <string name="pref_language">Language</string>
     <string name="pref_language_summary">%1$s\nApplies the next time the game starts</string>
+    <string name="pref_saves">Saved games</string>
+    <string name="pref_export_saves">Export games</string>
+    <string name="pref_export_saves_summary">Copy your games, scores and logs to a file</string>
+    <string name="pref_import_saves">Import games</string>
+    <string name="pref_import_saves_summary">Replace your games with those of an exported file</string>
+    <string name="pref_undo_import">Undo the last import</string>
+    <string name="pref_undo_import_summary">Go back to the games set aside by the import</string>
+    <string name="export_done">Games exported</string>
+    <string name="export_failed">The games could not be exported</string>
+    <string name="import_bad_file">This file is not a valid export of this game</string>
+    <string name="import_no_character">none</string>
+    <string name="import_title">Replace your games?</string>
+    <string name="import_confirm">File from %1$s\nCharacters: %2$s\n\nIt replaces all your games and scores. They are set aside: you can go back to them with \"Undo the last import\". The game restarts.</string>
+    <string name="undo_import_confirm">Games set aside on %1$s\nCharacters: %2$s\n\nThey replace all your games and scores, which are set aside in turn. The game restarts.</string>
+    <string name="import_replace">Replace</string>
+    <string name="saves_no_file_manager">No app can open files on this device</string>
 
     <!-- In the order of the BL_MASK_* bits of the engine's botl.h -->
     <string-array name="status_conditions">

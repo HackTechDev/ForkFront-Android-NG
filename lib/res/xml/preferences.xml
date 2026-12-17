@@ -171,6 +171,27 @@
 	</androidx.preference.PreferenceCategory>
 
 	<androidx.preference.PreferenceCategory
+		android:title="@string/pref_saves"
+		android:key="saves">
+
+		<androidx.preference.Preference
+			android:title="@string/pref_export_saves"
+			android:summary="@string/pref_export_saves_summary"
+			android:key="export_saves"/>
+
+		<androidx.preference.Preference
+			android:title="@string/pref_import_saves"
+			android:summary="@string/pref_import_saves_summary"
+			android:key="import_saves"/>
+
+		<androidx.preference.Preference
+			android:title="@string/pref_undo_import"
+			android:summary="@string/pref_undo_import_summary"
+			android:key="undo_import"/>
+
+	</androidx.preference.PreferenceCategory>
+
+	<androidx.preference.PreferenceCategory
 		android:title="@string/pref_advanced"
 		android:key="advanced">
 

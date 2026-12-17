@@ -486,4 +486,28 @@
     <string name="slot_second_weapon">Second weapon</string>
     <string name="slot_chained">Chained</string>
     <string name="slot_quiver">Ready to fire</string>
+
+    <!-- Help page -->
+    <string name="help_page">Getting started</string>
+    <string name="help_done">Play</string>
+    <string name="help_gestures">On the map</string>
+    <string name="help_controls">Around the map</string>
+    <string name="help_words">Words of this world</string>
+    <string-array name="help_gestures">
+        <item><b>Touch beside your character</b>\nTake one step that way, or attack what is there</item>
+        <item><b>Touch your character</b>\nAct on the spot: pick up, open a chest, take the stairs, drink from a fountain, or wait</item>
+        <item><b>Press and hold</b>\nRun that way until something interesting turns up</item>
+        <item><b>Slide one finger</b>\nLook around the map</item>
+        <item><b>Slide, then touch a distant place</b>\nTravel there</item>
+        <item><b>Pinch with two fingers</b>\nZoom in or out</item>
+        <item><b>When the game asks for a direction</b>\nTouch a place on that side of your character, or your character for “here”</item>
+    </string-array>
+    <string-array name="help_controls">
+        <item><b>Menu button, or swipe from the right edge</b>\nEquipment, settings, save, and this help</item>
+        <item><b>Swipe up from the bottom edge</b>\nAll the commands, with a search</item>
+        <item><b>Edit Overlay, in the menu</b>\nMove, resize, add or remove the buttons. They work again after Save</item>
+        <item><b>Gamepad</b>\nStart opens the menu. The other buttons are chosen in the settings</item>
+    </string-array>
+    <!-- Filled by the apps whose theme has its own words -->
+    <string-array name="help_words" />
 </resources>

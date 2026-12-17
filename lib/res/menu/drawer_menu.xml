@@ -26,6 +26,10 @@
             android:icon="@android:drawable/ic_lock_power_off"
             android:title="@string/save_and_quit" />
         <item
+            android:id="@+id/nav_help_page"
+            android:icon="@drawable/ic_gesture"
+            android:title="@string/help_page" />
+        <item
             android:id="@+id/nav_help"
             android:icon="@android:drawable/ic_menu_help"
             android:title="@string/help" />

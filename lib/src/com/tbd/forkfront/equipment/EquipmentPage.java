@@ -5,8 +5,6 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.Window;
-import android.view.WindowManager;
 import android.widget.ArrayAdapter;
 import android.widget.LinearLayout;
 import android.widget.ListAdapter;
@@ -15,15 +13,11 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.StringRes;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.core.view.WindowInsetsControllerCompat;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.tbd.forkfront.NH_State;
 import com.tbd.forkfront.R;
+import com.tbd.forkfront.ui.FullScreenPage;
 import com.tbd.forkfront.window.map.TileView;
 import com.tbd.forkfront.window.map.Tileset;
 import java.util.List;
@@ -82,7 +76,7 @@ public class EquipmentPage {
       fill(cell, slot);
       row.addView(cell);
     }
-    goFullScreen(mDialog.getWindow(), mDialog.findViewById(R.id.equipment_page));
+    FullScreenPage.apply(mDialog.getWindow(), mDialog.findViewById(R.id.equipment_page));
     mDialog.show();
   }
 
@@ -160,27 +154,6 @@ public class EquipmentPage {
                         Toast.LENGTH_SHORT)
                     .show());
     mDialog.dismiss();
-  }
-
-  /** Like the game: no system bars, and the background goes on around the camera. */
-  private static void goFullScreen(Window window, View page) {
-    WindowCompat.setDecorFitsSystemWindows(window, false);
-    window.getAttributes().layoutInDisplayCutoutMode =
-        WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
-    ViewCompat.setOnApplyWindowInsetsListener(
-        page,
-        (v, insets) -> {
-          Insets margins =
-              insets.getInsets(
-                  WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
-          v.setPadding(margins.left, margins.top, margins.right, margins.bottom);
-          return insets;
-        });
-    WindowInsetsControllerCompat controller =
-        WindowCompat.getInsetsController(window, window.getDecorView());
-    controller.hide(WindowInsetsCompat.Type.systemBars());
-    controller.setSystemBarsBehavior(
-        WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
   }
 
   private static class ChoiceAdapter extends ArrayAdapter<Equipment.Item> {

@@ -105,6 +105,15 @@
 
             </com.tbd.forkfront.settings.WidgetLayout>
 
+            <!-- In the middle, where there are the fewest widgets -->
+            <include
+                android:id="@+id/edit_bar"
+                layout="@layout/edit_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:visibility="gone" />
+
             <!-- Command palette bottom sheet -->
             <FrameLayout
                 android:id="@+id/command_palette_sheet"

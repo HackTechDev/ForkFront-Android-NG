@@ -74,6 +74,7 @@ public class WidgetLayoutController {
       mPrimaryWidgetLayout.setDependencies(this, mCommands, mMapInput);
       mPrimaryWidgetLayout.loadLayout();
       mPrimaryWidgetLayout.setEditMode(isEditMode());
+      wireButtons(mPrimaryWidgetLayout, (View) mPrimaryWidgetLayout.getParent());
     }
   }
 
@@ -182,16 +183,19 @@ public class WidgetLayoutController {
     widget.applyOpacity();
   }
 
-  public void setLayoutEditMode(WidgetLayout layout, boolean enabled, boolean showEditBar) {
+  private void setLayoutEditMode(WidgetLayout layout, boolean enabled) {
     if (layout == null) return;
     if (enabled) {
       layout.enterEditMode();
+      // Before loading, which then takes the draft of the last time if there is one
+      layout.setEditMode(true);
       layout.loadLayout();
+    } else {
+      layout.setEditMode(false);
     }
-    layout.setEditMode(enabled);
 
-    if (showEditBar && layout.getParent() instanceof View) {
-      View bar = ((View) layout.getParent()).findViewById(R.id.secondary_edit_bar);
+    if (layout.getParent() instanceof View) {
+      View bar = ((View) layout.getParent()).findViewById(R.id.edit_bar);
       if (bar != null) {
         bar.setVisibility(enabled ? View.VISIBLE : View.GONE);
       }
@@ -448,8 +452,8 @@ public class WidgetLayoutController {
   }
 
   public void setEditMode(boolean enabled) {
-    setLayoutEditMode(mPrimaryWidgetLayout, enabled, false);
-    setLayoutEditMode(mSecondaryWidgetLayout, enabled, true);
+    setLayoutEditMode(mPrimaryWidgetLayout, enabled);
+    setLayoutEditMode(mSecondaryWidgetLayout, enabled);
 
     mHost.setDrawerEditMode(enabled);
     if (!enabled) {

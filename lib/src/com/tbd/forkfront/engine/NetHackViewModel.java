@@ -159,13 +159,15 @@ public class NetHackViewModel extends ViewModel {
 
   /**
    * Called when the ViewModel is being cleared (Activity is truly finished, not just rotated).
-   * Saves the game and performs cleanup.
+   *
+   * <p>Android may end the process at any time from here, so this only writes a checkpoint: a full
+   * save deletes the level files as it goes, and would lose the game if interrupted.
    */
   @Override
   protected void onCleared() {
-    android.util.Log.d(TAG, "NetHackViewModel cleared - saving and quitting");
+    android.util.Log.d(TAG, "NetHackViewModel cleared - saving the state");
     if (mNHState != null) {
-      mNHState.getCommands().saveAndQuit();
+      mNHState.getCommands().saveState();
     }
     super.onCleared();
   }

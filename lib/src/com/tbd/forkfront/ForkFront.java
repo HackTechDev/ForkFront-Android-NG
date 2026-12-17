@@ -478,7 +478,7 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
     if (mGamepadDispatcher != null) mGamepadDispatcher.destroy();
     if (mSecondaryDisplayController != null) mSecondaryDisplayController.onDestroy();
 
-    // ViewModel's onCleared() will handle saveAndQuit() when Activity is truly finished
+    // ViewModel's onCleared() will save the state when Activity is truly finished
     // (not just being recreated for configuration change)
     super.onDestroy();
   }

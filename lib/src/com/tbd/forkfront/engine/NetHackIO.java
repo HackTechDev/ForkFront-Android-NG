@@ -196,18 +196,13 @@ public class NetHackIO implements EngineCommandSender {
     }
   }
 
+  /**
+   * Asks the engine to save the game and end the process. The first aborts cancel the questions
+   * being asked, the engine saves at the one received while it waits for a command.
+   */
   public void saveAndQuit() {
     for (int i = 0; i < 4; i++) {
       sendAbortCmd();
-    }
-    sleepQuietly(150);
-  }
-
-  private static void sleepQuietly(long millis) {
-    try {
-      Thread.sleep(millis);
-    } catch (InterruptedException ignored) {
-      Thread.currentThread().interrupt();
     }
   }
 

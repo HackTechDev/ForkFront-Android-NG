@@ -7,13 +7,24 @@
         android:title="@string/map_undo"
         app:showAsAction="always" />
     <item
+        android:id="@+id/map_open"
+        android:icon="@drawable/ic_folder"
+        android:title="@string/map_open"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/map_save"
+        android:icon="@drawable/ic_save"
+        android:title="@string/map_save"
+        app:showAsAction="always" />
+    <item
         android:id="@+id/map_try"
+        android:icon="@drawable/ic_play"
         android:title="@string/map_try"
         app:showAsAction="always" />
     <item android:id="@+id/map_new" android:title="@string/map_new" />
-    <item android:id="@+id/map_open" android:title="@string/map_open" />
-    <item android:id="@+id/map_save" android:title="@string/map_save" />
     <item android:id="@+id/map_save_as" android:title="@string/map_save_as" />
+    <item android:id="@+id/map_export" android:title="@string/map_export" />
+    <item android:id="@+id/map_import" android:title="@string/map_import" />
     <item
         android:id="@+id/map_lit"
         android:checkable="true"

@@ -389,6 +389,11 @@
     <string name="map_open">Open</string>
     <string name="map_save">Save</string>
     <string name="map_save_as">Save as</string>
+    <string name="map_export">Save to a file</string>
+    <string name="map_import">Load from a file</string>
+    <string name="map_exported">Map saved to the file</string>
+    <string name="map_export_failed">The file could not be written</string>
+    <string name="map_import_failed">This file is not a map of this editor</string>
     <string name="map_lit">Lit level</string>
     <string name="map_delete">Delete this map</string>
     <string name="map_pencil">Pencil</string>

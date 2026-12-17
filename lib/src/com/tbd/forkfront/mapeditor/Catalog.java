@@ -145,6 +145,18 @@ final class Catalog {
     return tile == null ? -1 : tile;
   }
 
+  /** Whether the engine knows everything on the map, which may come from anywhere. */
+  boolean knows(LevelMap map) {
+    for (int y = 0; y < LevelMap.HEIGHT; y++) {
+      for (int x = 0; x < LevelMap.WIDTH; x++) {
+        Cell cell = map.get(x, y);
+        if (cell.monster != null && getMonsterTile(cell.monster) < 0) return false;
+        if (cell.object != null && getObjectTile(cell.objectClass, cell.object) < 0) return false;
+      }
+    }
+    return true;
+  }
+
   int getMonsterTile(String name) {
     Brush brush = mMonsters.get(name);
     return brush == null ? -1 : brush.tile;

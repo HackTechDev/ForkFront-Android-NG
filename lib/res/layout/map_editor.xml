@@ -13,7 +13,9 @@
         android:layout_height="wrap_content"
         app:menu="@menu/map_editor"
         app:navigationContentDescription="@string/map_close"
-        app:navigationIcon="@drawable/ic_close" />
+        app:contentInsetStartWithNavigation="0dp"
+        app:navigationIcon="@drawable/ic_close"
+        app:titleTextAppearance="?attr/textAppearanceTitleMedium" />
 
     <com.tbd.forkfront.mapeditor.MapEditorView
         android:id="@+id/map_view"

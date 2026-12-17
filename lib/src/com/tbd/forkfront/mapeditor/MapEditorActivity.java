@@ -1,7 +1,11 @@
 package com.tbd.forkfront.mapeditor;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.database.Cursor;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.OpenableColumns;
 import android.text.InputFilter;
 import android.view.KeyEvent;
 import android.view.LayoutInflater;
@@ -10,6 +14,8 @@ import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -24,18 +30,31 @@ import com.tbd.forkfront.engine.TryLevel;
 import com.tbd.forkfront.settings.GameLanguage;
 import com.tbd.forkfront.ui.ThemeUtils;
 import com.tbd.forkfront.window.map.Tileset;
+import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /** Draws levels, and starts the game on them to try them. */
 public class MapEditorActivity extends AppCompatActivity {
-  private static final int MAX_NAME_LENGTH = 40;
+  private static final String MIME_TYPE = "application/json";
 
   /** Buttons of the tools, in the order of MapEditorView.Tool. */
   private static final int[] TOOL_BUTTONS = {
     R.id.map_tool_pencil, R.id.map_tool_room, R.id.map_tool_eraser, R.id.map_tool_hand
   };
 
+  private final ExecutorService mExecutor = Executors.newSingleThreadExecutor();
+  private final ActivityResultLauncher<String> mExportLauncher =
+      registerForActivityResult(
+          new ActivityResultContracts.CreateDocument(MIME_TYPE), this::exportTo);
+  private final ActivityResultLauncher<String[]> mImportLauncher =
+      registerForActivityResult(new ActivityResultContracts.OpenDocument(), this::importFrom);
+
+  private Catalog mCatalog;
   private MapStore mStore;
   private MapStore.Draft mDraft;
   private Tileset mTileset;
@@ -65,8 +84,8 @@ public class MapEditorActivity extends AppCompatActivity {
 
     mTileset = new Tileset(this);
     mTileset.updateTileset(PreferenceManager.getDefaultSharedPreferences(this), getResources());
-    Catalog catalog = new Catalog(this);
-    mPicker = new BrushPicker(catalog, mTileset, this::setBrush);
+    mCatalog = new Catalog(this);
+    mPicker = new BrushPicker(mCatalog, mTileset, this::setBrush);
 
     mToolbar = findViewById(R.id.map_toolbar);
     mToolbar.setNavigationOnClickListener(v -> finish());
@@ -77,7 +96,7 @@ public class MapEditorActivity extends AppCompatActivity {
     findViewById(R.id.map_brush_button).setOnClickListener(v -> mPicker.show(this));
 
     mView = findViewById(R.id.map_view);
-    mView.setup(mTileset, catalog, this::onMapChanged);
+    mView.setup(mTileset, mCatalog, this::onMapChanged);
     mTools = findViewById(R.id.map_tools);
     mTools.addOnButtonCheckedListener(
         (group, id, checked) -> {
@@ -85,7 +104,7 @@ public class MapEditorActivity extends AppCompatActivity {
         });
 
     mStore = new MapStore(this);
-    setBrush(catalog.getBrushes(0).get(0));
+    setBrush(mCatalog.getBrushes(0).get(0));
     showDraft(mStore.loadDraft());
     mView.requestFocus();
   }
@@ -94,6 +113,12 @@ public class MapEditorActivity extends AppCompatActivity {
   protected void onPause() {
     mStore.saveDraft(mDraft);
     super.onPause();
+  }
+
+  @Override
+  protected void onDestroy() {
+    mExecutor.shutdown();
+    super.onDestroy();
   }
 
   @Override
@@ -186,6 +211,17 @@ public class MapEditorActivity extends AppCompatActivity {
       else save(mDraft.name);
     } else if (id == R.id.map_save_as) {
       askName();
+    } else if (id == R.id.map_export) {
+      String name = mDraft.name == null ? getString(R.string.map_unnamed) : mDraft.name;
+      launch(() -> mExportLauncher.launch(name + MapStore.SUFFIX));
+    } else if (id == R.id.map_import) {
+      // Some file managers don't know the type of these files
+      ifChangesCanGo(
+          () ->
+              launch(
+                  () ->
+                      mImportLauncher.launch(
+                          new String[] {MIME_TYPE, "text/plain", "application/octet-stream"})));
     } else if (id == R.id.map_lit) {
       mDraft.map.setLit(!mDraft.map.isLit());
       onMapChanged();
@@ -245,10 +281,75 @@ public class MapEditorActivity extends AppCompatActivity {
     }
   }
 
+  private void launch(Runnable filePicker) {
+    try {
+      filePicker.run();
+    } catch (ActivityNotFoundException e) {
+      toast(R.string.saves_no_file_manager);
+    }
+  }
+
+  private void exportTo(Uri uri) {
+    if (uri == null) return;
+    LevelMap map = mDraft.map;
+    mExecutor.execute(
+        () -> {
+          int message = R.string.map_exported;
+          // "wt": replace the whole content if the file exists
+          try (OutputStream out = getContentResolver().openOutputStream(uri, "wt")) {
+            if (out == null) throw new FileNotFoundException(uri.toString());
+            MapStore.write(out, map);
+          } catch (IOException | RuntimeException e) {
+            Log.print("Cannot export the map: " + e);
+            message = R.string.map_export_failed;
+          }
+          int result = message;
+          runOnUiThread(() -> toast(result));
+        });
+  }
+
+  private void importFrom(Uri uri) {
+    if (uri == null) return;
+    mExecutor.execute(
+        () -> {
+          try (InputStream in = getContentResolver().openInputStream(uri)) {
+            if (in == null) throw new FileNotFoundException(uri.toString());
+            LevelMap map = MapStore.read(in);
+            if (!mCatalog.knows(map)) throw new IOException("unknown monster or object");
+            String name = getFileName(uri);
+            runOnUiThread(() -> keepImported(map, name));
+          } catch (IOException | RuntimeException e) {
+            Log.print("Cannot import the map: " + e);
+            runOnUiThread(() -> toast(R.string.map_import_failed));
+          }
+        });
+  }
+
+  /** The map joins the others, under the name of its file. */
+  private void keepImported(LevelMap map, String fileName) {
+    if (isDestroyed()) return;
+    MapStore.Draft draft = new MapStore.Draft();
+    draft.map = map;
+    showDraft(draft);
+    save(mStore.findFreeName(fileName));
+  }
+
+  private String getFileName(Uri uri) {
+    String name = null;
+    String[] columns = {OpenableColumns.DISPLAY_NAME};
+    try (Cursor cursor = getContentResolver().query(uri, columns, null, null, null)) {
+      if (cursor != null && cursor.moveToFirst()) name = cursor.getString(0);
+    }
+    if (name != null && name.endsWith(MapStore.SUFFIX)) {
+      name = name.substring(0, name.length() - MapStore.SUFFIX.length());
+    }
+    return name == null || name.trim().isEmpty() ? getString(R.string.map_unnamed) : name;
+  }
+
   private void askName() {
     View view = LayoutInflater.from(this).inflate(R.layout.map_name, null);
     EditText input = view.findViewById(R.id.map_name);
-    input.setFilters(new InputFilter[] {new InputFilter.LengthFilter(MAX_NAME_LENGTH)});
+    input.setFilters(new InputFilter[] {new InputFilter.LengthFilter(MapStore.MAX_NAME_LENGTH)});
     input.setText(mDraft.name);
     new MaterialAlertDialogBuilder(this)
         .setTitle(R.string.map_name)

@@ -5,6 +5,8 @@ import android.net.Uri;
 import com.tbd.forkfront.Log;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
@@ -20,7 +22,11 @@ import org.json.JSONObject;
  * nothing is lost when the editor closes.
  */
 final class MapStore {
-  private static final String SUFFIX = ".json";
+  static final String SUFFIX = ".json";
+  static final int MAX_NAME_LENGTH = 40;
+
+  /** Far more than a full map needs. */
+  private static final int MAX_FILE_SIZE = 1 << 20;
 
   static final class Draft {
     LevelMap map = new LevelMap();
@@ -75,6 +81,38 @@ final class MapStore {
     } catch (JSONException e) {
       throw new IOException(e);
     }
+  }
+
+  static void write(OutputStream out, LevelMap map) throws IOException {
+    try {
+      out.write(toJson(map).toString().getBytes(StandardCharsets.UTF_8));
+    } catch (JSONException e) {
+      throw new IOException(e);
+    }
+  }
+
+  /** Reads a map from a file that may be anything. */
+  static LevelMap read(InputStream in) throws IOException {
+    byte[] data = in.readNBytes(MAX_FILE_SIZE + 1);
+    if (data.length > MAX_FILE_SIZE) throw new IOException("too large for a map");
+    try {
+      return fromJson(new JSONObject(new String(data, StandardCharsets.UTF_8)));
+    } catch (JSONException | RuntimeException e) {
+      throw new IOException(e);
+    }
+  }
+
+  /** Returns the name itself or, if a map already has it, the name with a number. */
+  String findFreeName(String name) {
+    String base = name.trim();
+    if (base.length() > MAX_NAME_LENGTH) base = base.substring(0, MAX_NAME_LENGTH).trim();
+    String free = base;
+    for (int i = 2; exists(free); i++) {
+      String end = " (" + i + ")";
+      int length = Math.min(base.length(), MAX_NAME_LENGTH - end.length());
+      free = base.substring(0, length) + end;
+    }
+    return free;
   }
 
   void delete(String name) throws IOException {

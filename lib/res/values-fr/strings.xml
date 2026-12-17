@@ -389,6 +389,11 @@
     <string name="map_open">Ouvrir</string>
     <string name="map_save">Enregistrer</string>
     <string name="map_save_as">Enregistrer sous</string>
+    <string name="map_export">Enregistrer dans un fichier</string>
+    <string name="map_import">Charger depuis un fichier</string>
+    <string name="map_exported">Carte enregistrée dans le fichier</string>
+    <string name="map_export_failed">Le fichier n\'a pas pu être écrit</string>
+    <string name="map_import_failed">Ce fichier n\'est pas une carte de cet éditeur</string>
     <string name="map_lit">Niveau éclairé</string>
     <string name="map_delete">Supprimer cette carte</string>
     <string name="map_pencil">Crayon</string>

@@ -4,6 +4,7 @@ import android.os.Handler;
 import androidx.annotation.AnyThread;
 import com.tbd.forkfront.window.menu.MenuItem;
 import java.util.ArrayList;
+import java.util.function.Consumer;
 
 /**
  * Interface for sending commands to the NetHack engine. Decouples UI components from the concrete
@@ -46,6 +47,9 @@ public interface EngineCommandSender {
 
   @AnyThread
   void waitReady();
+
+  @AnyThread
+  void requestEquipment(Consumer<String[]> receiver);
 
   @AnyThread
   Handler getHandler();

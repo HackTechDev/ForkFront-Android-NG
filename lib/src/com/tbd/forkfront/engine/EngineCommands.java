@@ -3,6 +3,7 @@ package com.tbd.forkfront.engine;
 import android.os.Handler;
 import com.tbd.forkfront.context.CmdRegistry;
 import com.tbd.forkfront.window.map.MapInputCoordinator;
+import java.util.function.Consumer;
 
 /** Handles outbound command sending to the NetHack engine. */
 public final class EngineCommands {
@@ -65,6 +66,10 @@ public final class EngineCommands {
 
   public void saveState() {
     mIO.saveState();
+  }
+
+  public void requestEquipment(Consumer<String[]> receiver) {
+    mIO.requestEquipment(receiver);
   }
 
   public void waitReady() {

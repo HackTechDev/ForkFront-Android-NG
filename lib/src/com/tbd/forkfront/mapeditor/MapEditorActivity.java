@@ -29,6 +29,7 @@ import com.tbd.forkfront.R;
 import com.tbd.forkfront.engine.TryLevel;
 import com.tbd.forkfront.settings.GameLanguage;
 import com.tbd.forkfront.ui.ThemeUtils;
+import com.tbd.forkfront.window.map.TileView;
 import com.tbd.forkfront.window.map.Tileset;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -170,7 +171,7 @@ public class MapEditorActivity extends AppCompatActivity {
 
   private void setBrush(Brush brush) {
     mView.setBrush(brush);
-    mBrushTile.show(mTileset, brush);
+    mBrushTile.show(mTileset, brush.tile, brush.letter);
     mBrushLabel.setText(brush.label);
     mTools.check(R.id.map_tool_pencil);
   }

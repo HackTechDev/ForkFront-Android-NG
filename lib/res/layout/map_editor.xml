@@ -43,7 +43,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <com.tbd.forkfront.mapeditor.TileView
+            <com.tbd.forkfront.window.map.TileView
                 android:id="@+id/map_current_tile"
                 android:layout_width="32dp"
                 android:layout_height="32dp" />

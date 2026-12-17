@@ -482,4 +482,24 @@
         <item>Sombre</item>
         <item>Comme le système</item>
     </string-array>
+
+    <!-- Equipment page -->
+    <string name="equipment">Équipement</string>
+    <string name="equipment_none">Aucune partie en cours</string>
+    <string name="equipment_empty">vide</string>
+    <string name="slot_eyes">Yeux</string>
+    <string name="slot_head">Tête</string>
+    <string name="slot_neck">Cou</string>
+    <string name="slot_cloak">Par-dessus l\'armure</string>
+    <string name="slot_body">Corps</string>
+    <string name="slot_shirt">Sous l\'armure</string>
+    <string name="slot_weapon">Arme</string>
+    <string name="slot_hands">Mains</string>
+    <string name="slot_shield">Bouclier</string>
+    <string name="slot_ring_right">Annulaire droit</string>
+    <string name="slot_feet">Pieds</string>
+    <string name="slot_ring_left">Annulaire gauche</string>
+    <string name="slot_second_weapon">Arme secondaire</string>
+    <string name="slot_chained">Boulet</string>
+    <string name="slot_quiver">Prêt à tirer</string>
 </resources>

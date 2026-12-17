@@ -13,6 +13,7 @@ import java.util.List;
 import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
 
 /**
  * NetHackIO is responsible for JNI communication. It ensures that every JNI callback is posted to
@@ -39,6 +40,7 @@ public class NetHackIO implements EngineCommandSender {
     LINE,
     SELECT,
     SAVE_STATE,
+    EQUIPMENT,
     ABORT;
   }
 
@@ -57,6 +59,19 @@ public class NetHackIO implements EngineCommandSender {
     @Override
     public CmdType type() {
       return CmdType.SAVE_STATE;
+    }
+  }
+
+  private static class EquipmentCmd implements Cmd {
+    private final Consumer<String[]> receiver;
+
+    EquipmentCmd(Consumer<String[]> receiver) {
+      this.receiver = receiver;
+    }
+
+    @Override
+    public CmdType type() {
+      return CmdType.EQUIPMENT;
     }
   }
 
@@ -183,6 +198,15 @@ public class NetHackIO implements EngineCommandSender {
   public void start(String path) {
     mDataDir = path;
     mThread.start();
+  }
+
+  /**
+   * Asks what the hero wears and wields, see {@link com.tbd.forkfront.equipment.Equipment}. The
+   * engine answers while it waits for input, without using a turn. The receiver is called on the UI
+   * thread, with null if there is no game.
+   */
+  public void requestEquipment(Consumer<String[]> receiver) {
+    mCmdQue.add(new EquipmentCmd(receiver));
   }
 
   public synchronized void saveState() {
@@ -313,6 +337,10 @@ public class NetHackIO implements EngineCommandSender {
         if (latch != null) {
           latch.countDown();
         }
+        break;
+      case EQUIPMENT:
+        String[] equipment = GetEquipment();
+        mHandler.post(() -> ((EquipmentCmd) cmd).receiver.accept(equipment));
         break;
     }
   }
@@ -840,6 +868,8 @@ public class NetHackIO implements EngineCommandSender {
   private native void RunNetHack(String path);
 
   private native void SaveNetHackState();
+
+  private native String[] GetEquipment();
 
   public native void pushInput(String str);
 }

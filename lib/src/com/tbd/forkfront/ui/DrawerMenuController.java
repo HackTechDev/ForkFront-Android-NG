@@ -13,6 +13,7 @@ import com.google.android.material.navigation.NavigationView;
 import com.tbd.forkfront.ForkFront;
 import com.tbd.forkfront.NH_State;
 import com.tbd.forkfront.R;
+import com.tbd.forkfront.equipment.EquipmentPage;
 import com.tbd.forkfront.gamepad.GamepadDispatcher;
 import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.gamepad.UiContextArbiter;
@@ -188,6 +189,8 @@ public class DrawerMenuController {
       mActivity.launchSettings();
     } else if (itemId == R.id.nav_edit_overlay) {
       state.getWidgets().setEditMode(true);
+    } else if (itemId == R.id.nav_equipment) {
+      EquipmentPage.open(mActivity, state);
     } else if (itemId == R.id.nav_map_editor) {
       mActivity.startActivity(new Intent(mActivity, MapEditorActivity.class));
     } else if (itemId == R.id.nav_save_game) {

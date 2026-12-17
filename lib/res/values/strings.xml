@@ -460,4 +460,24 @@
         <item>WLegs</item>
         <item>UHold</item>
     </string-array>
+
+    <!-- Equipment page -->
+    <string name="equipment">Equipment</string>
+    <string name="equipment_none">There is no game in progress</string>
+    <string name="equipment_empty">empty</string>
+    <string name="slot_eyes">Eyes</string>
+    <string name="slot_head">Head</string>
+    <string name="slot_neck">Neck</string>
+    <string name="slot_cloak">Over the armor</string>
+    <string name="slot_body">Body</string>
+    <string name="slot_shirt">Under the armor</string>
+    <string name="slot_weapon">Weapon</string>
+    <string name="slot_hands">Hands</string>
+    <string name="slot_shield">Shield</string>
+    <string name="slot_ring_right">Right ring finger</string>
+    <string name="slot_feet">Feet</string>
+    <string name="slot_ring_left">Left ring finger</string>
+    <string name="slot_second_weapon">Second weapon</string>
+    <string name="slot_chained">Chained</string>
+    <string name="slot_quiver">Ready to fire</string>
 </resources>

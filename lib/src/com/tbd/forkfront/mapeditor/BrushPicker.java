@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.tabs.TabLayout;
 import com.tbd.forkfront.R;
+import com.tbd.forkfront.window.map.TileView;
 import com.tbd.forkfront.window.map.Tileset;
 import java.text.Normalizer;
 import java.util.ArrayList;
@@ -117,7 +118,7 @@ final class BrushPicker {
     @Override
     public void onBindViewHolder(@NonNull Holder holder, int position) {
       Brush brush = mBrushes.get(position);
-      holder.tile.show(mTileset, brush);
+      holder.tile.show(mTileset, brush.tile, brush.letter);
       holder.label.setText(brush.label);
       holder.detail.setText(brush.detail);
       holder.detail.setVisibility(brush.detail == null ? View.GONE : View.VISIBLE);

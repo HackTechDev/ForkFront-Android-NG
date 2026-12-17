@@ -1,4 +1,4 @@
-package com.tbd.forkfront.Hearse;
+package com.tbd.forkfront.hearse;
 
 import static org.junit.Assert.*;
 import static org.mockito.Mockito.*;
@@ -6,8 +6,8 @@ import static org.mockito.Mockito.*;
 import android.content.SharedPreferences;
 import android.content.res.Resources;
 import androidx.appcompat.app.AppCompatActivity;
-import com.tbd.forkfront.Hearse.Hearse.HearseHeader;
-import com.tbd.forkfront.Hearse.Hearse.HearseResponse;
+import com.tbd.forkfront.hearse.Hearse.HearseHeader;
+import com.tbd.forkfront.hearse.Hearse.HearseResponse;
 import java.util.ArrayList;
 import java.util.List;
 import okhttp3.mockwebserver.MockResponse;

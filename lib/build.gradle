@@ -23,6 +23,11 @@ android {
     targetCompatibility JavaVersion.VERSION_17
   }
 
+  testOptions {
+    // Calls to Android do nothing in unit tests, instead of failing
+    unitTests.returnDefaultValues = true
+  }
+
   sourceSets {
     main {
       manifest.srcFile 'AndroidManifest.xml'

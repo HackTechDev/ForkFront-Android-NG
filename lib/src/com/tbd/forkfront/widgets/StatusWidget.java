@@ -17,10 +17,12 @@ import java.util.Map;
 
 public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpdateListener {
   private static final int ROW_COUNT = 3;
+  private static final int BAR_COUNT = 2;
 
   private NHW_Status mStatusWindow;
   private AutoFitTextView[] mViews;
-  private HealthBarView mHealthBar;
+  private StatBarView mHealthBar;
+  private StatBarView mPowerBar;
   private SpannableStringBuilder[] mRows;
   private Map<Integer, NHW_Status.StatusField> mFieldCache;
   private long mConditionMask;
@@ -41,9 +43,10 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     // Initialize view references directly
     mViews = new AutoFitTextView[ROW_COUNT];
     LinearLayout container = (LinearLayout) getContentView();
-    mHealthBar = (HealthBarView) container.getChildAt(0);
+    mHealthBar = (StatBarView) container.getChildAt(0);
+    mPowerBar = (StatBarView) container.getChildAt(1);
     for (int i = 0; i < ROW_COUNT; i++) {
-      mViews[i] = (AutoFitTextView) container.getChildAt(i + 1);
+      mViews[i] = (AutoFitTextView) container.getChildAt(i + BAR_COUNT);
     }
     // Keep the background behind the text only, to show more of the map
     container.getLayoutParams().height = LayoutParams.WRAP_CONTENT;
@@ -62,10 +65,18 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
         new LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
 
-    // First, so that it stays visible if the widget is too small for all its rows
-    HealthBarView healthBar = new HealthBarView(context);
+    // First, so that they stay visible if the widget is too small for all its rows
+    StatBarView healthBar = new StatBarView(context, 5);
     healthBar.setVisibility(GONE);
     container.addView(healthBar);
+
+    StatBarView powerBar = new StatBarView(context, 3);
+    powerBar.setVisibility(GONE);
+    LinearLayout.LayoutParams powerParams =
+        new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+    powerParams.topMargin = Math.round(2 * context.getResources().getDisplayMetrics().density);
+    container.addView(powerBar, powerParams);
 
     int color = ThemeUtils.resolveColor(context, R.attr.colorOnSurface, R.color.md_theme_onSurface);
 
@@ -147,7 +158,7 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     buildRow1();
     buildRow2();
     buildRow3();
-    updateHealthBar();
+    updateBars();
 
     for (int i = 0; i < ROW_COUNT; i++) {
       mViews[i].setText(mRows[i]);
@@ -155,35 +166,41 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     }
   }
 
-  private void updateHealthBar() {
+  private void updateBars() {
     NHW_Status.StatusField hp = mFieldCache.get(NHW_Status.BL_HP);
-    NHW_Status.StatusField hpmax = mFieldCache.get(NHW_Status.BL_HPMAX);
+    // Same color as the hit points in the text, set by the hilite_status options
+    int hpColor = hp != null ? nhColorToRGB(hp.color & 0xFF) : 0;
+    updateBar(mHealthBar, "healthBar", NHW_Status.BL_HP, NHW_Status.BL_HPMAX, hpColor);
+    int powerColor = ContextCompat.getColor(getContext(), R.color.nh_power_bar);
+    updateBar(mPowerBar, "powerBar", NHW_Status.BL_ENE, NHW_Status.BL_ENEMAX, powerColor);
+  }
+
+  private void updateBar(StatBarView bar, String prefKey, int field, int maxField, int color) {
+    NHW_Status.StatusField value = mFieldCache.get(field);
+    NHW_Status.StatusField max = mFieldCache.get(maxField);
     boolean show =
-        hp != null
-            && hp.enabled
-            && hpmax != null
-            && hpmax.enabled
+        value != null
+            && value.enabled
+            && max != null
+            && max.enabled
             && PreferenceManager.getDefaultSharedPreferences(getContext())
-                .getBoolean("healthBar", true);
+                .getBoolean(prefKey, true);
     if (show) {
       try {
-        // Same color as the hit points in the text, set by the hilite_status options
-        mHealthBar.setHealth(
-            Integer.parseInt(hp.value.trim()),
-            Integer.parseInt(hpmax.value.trim()),
-            nhColorToRGB(hp.color & 0xFF));
+        bar.setValue(
+            Integer.parseInt(value.value.trim()), Integer.parseInt(max.value.trim()), color);
       } catch (NumberFormatException e) {
         show = false;
       }
     }
-    mHealthBar.setVisibility(show ? VISIBLE : GONE);
+    bar.setVisibility(show ? VISIBLE : GONE);
   }
 
   @Override
   public void onWindowFocusChanged(boolean hasFocus) {
     super.onWindowFocusChanged(hasFocus);
-    // The setting may have changed
-    if (hasFocus) updateHealthBar();
+    // The settings may have changed
+    if (hasFocus) updateBars();
   }
 
   private void buildRow1() {

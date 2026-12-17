@@ -65,6 +65,9 @@
     <color name="nh_status_title">@android:color/transparent</color>
     <color name="nh_status_label">@android:color/transparent</color>
 
+    <!-- Bar of the magic power, under the one of the hit points -->
+    <color name="nh_power_bar">#4F6BED</color>
+
     <!-- Colors of the game text and ASCII map, indexed by NetHack color (CLR_*) -->
     <array name="nh_palette">
         <item>#FF2E3436</item> <!-- CLR_BLACK -->

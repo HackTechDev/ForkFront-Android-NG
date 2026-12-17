@@ -362,6 +362,8 @@
     <string name="pref_menu_button_summary">Show the button that opens the side menu. Swiping from the right edge always works</string>
     <string name="pref_health_bar">Health bar</string>
     <string name="pref_health_bar_summary">Show the hit points as a bar above the status</string>
+    <string name="pref_power_bar">Power bar</string>
+    <string name="pref_power_bar_summary">Show the magic power as a thin bar under the health bar</string>
     <string name="pref_low_health">Low health alert</string>
     <string name="pref_low_health_summary">Red edge and vibration when less than 30% of the hit points are left</string>
     <string name="pref_language">Language</string>

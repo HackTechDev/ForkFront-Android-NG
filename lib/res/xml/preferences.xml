@@ -136,6 +136,13 @@
                 android:key="healthBar"/>
 
         <androidx.preference.CheckBoxPreference
+                android:title="@string/pref_power_bar"
+                android:summary="@string/pref_power_bar_summary"
+                android:persistent="true"
+                android:defaultValue="true"
+                android:key="powerBar"/>
+
+        <androidx.preference.CheckBoxPreference
                 android:title="@string/pref_low_health"
                 android:summary="@string/pref_low_health_summary"
                 android:persistent="true"

@@ -88,6 +88,7 @@
     <string name="cmd_pick_up_desc">Ramasser les objets de cette case</string>
     <string name="cmd_search">Fouiller</string>
     <string name="cmd_search_desc">Chercher portes secrètes et pièges</string>
+    <string name="cmd_count_times">%1$d fois</string>
     <string name="cmd_engrave">Graver</string>
     <string name="cmd_engrave_desc">Graver sur le sol</string>
     <string name="cmd_call_name">Nommer</string>
@@ -552,6 +553,7 @@
     <string-array name="help_controls">
         <item><b>Bouton de menu, ou glisser depuis le bord droit</b>\nÉquipement, réglages, sauvegarde et cette aide</item>
         <item><b>Toucher les messages</b>\nRelire les derniers, aussi depuis le menu</item>
+        <item><b>Appui long sur Fouiller ou Attendre</b>\nLe faire 5, 10 ou 20 fois de suite</item>
         <item><b>Glisser vers le haut depuis le bas de l\'écran</b>\nToutes les commandes, avec une recherche</item>
         <item><b>Modifier l\'affichage, dans le menu</b>\nDéplacer, agrandir, ajouter ou ôter les boutons. Ils marchent de nouveau après Enregistrer</item>
         <item><b>Touche Retour d\'Android</b>\nSauvegarder et quitter la partie, après confirmation</item>

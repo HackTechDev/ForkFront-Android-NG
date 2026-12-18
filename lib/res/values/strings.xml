@@ -88,6 +88,7 @@
     <string name="cmd_pick_up_desc">Pick up items on current square</string>
     <string name="cmd_search">Search</string>
     <string name="cmd_search_desc">Search for secret doors and traps</string>
+    <string name="cmd_count_times">%1$d times</string>
     <string name="cmd_engrave">Engrave</string>
     <string name="cmd_engrave_desc">Engrave on the floor</string>
     <string name="cmd_call_name">Call/Name</string>
@@ -530,6 +531,7 @@
     <string-array name="help_controls">
         <item><b>Menu button, or swipe from the right edge</b>\nEquipment, settings, save, and this help</item>
         <item><b>Touch the messages</b>\nRead the last ones again, also from the menu</item>
+        <item><b>Long press on Search or Wait</b>\nDo it 5, 10 or 20 times in a row</item>
         <item><b>Swipe up from the bottom edge</b>\nAll the commands, with a search</item>
         <item><b>Edit Overlay, in the menu</b>\nMove, resize, add or remove the buttons. They work again after Save</item>
         <item><b>Back key of Android</b>\nSave and quit the game, once you have said yes</item>

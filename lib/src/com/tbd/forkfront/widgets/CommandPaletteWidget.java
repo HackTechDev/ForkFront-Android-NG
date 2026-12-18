@@ -7,8 +7,10 @@ import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 import android.widget.GridLayout;
 import android.widget.HorizontalScrollView;
+import android.widget.PopupMenu;
 import android.widget.ScrollView;
 import com.google.android.material.button.MaterialButton;
+import com.tbd.forkfront.R;
 import com.tbd.forkfront.context.CmdRegistry;
 import com.tbd.forkfront.context.ContextualActionsEngine;
 import com.tbd.forkfront.context.GameContextListener;
@@ -271,6 +273,8 @@ public class CommandPaletteWidget extends ControlWidget implements GameContextLi
         };
 
     final TouchRepeatHelper repeatHelper = new TouchRepeatHelper();
+    // Search and Wait: a long press offers a count instead of repeating
+    final boolean countable = cmd.getCommand().equals("s") || cmd.getCommand().equals(".");
 
     btn.addOnAttachStateChangeListener(
         new View.OnAttachStateChangeListener() {
@@ -329,6 +333,11 @@ public class CommandPaletteWidget extends ControlWidget implements GameContextLi
                       public void run() {
                         if (mTracking && !mFired) {
                           mFired = true;
+                          if (countable) {
+                            v.setPressed(false);
+                            showCountMenu(btn, cmd.getCommand().charAt(0));
+                            return;
+                          }
                           fireCommand.run();
                           repeatHelper.startRepeat(fireCommand);
                         }
@@ -390,6 +399,27 @@ public class CommandPaletteWidget extends ControlWidget implements GameContextLi
         });
 
     return btn;
+  }
+
+  // Same value in winandroid.c: the count and the command follow
+  private static final int COUNT_PREFIX = 0x83;
+  private static final int[] COUNTS = {5, 10, 20};
+
+  private void showCountMenu(View anchor, char command) {
+    if (mCommands == null || isEditMode()) return;
+    PopupMenu popup = new PopupMenu(getContext(), anchor);
+    for (int i = 0; i < COUNTS.length; i++) {
+      popup.getMenu().add(0, i, i, getContext().getString(R.string.cmd_count_times, COUNTS[i]));
+    }
+    popup.setOnMenuItemClickListener(
+        item -> {
+          if (mCommands == null) return false;
+          mCommands.sendKeyCmd(COUNT_PREFIX);
+          mCommands.sendKeyCmd(COUNTS[item.getItemId()]);
+          mCommands.sendKeyCmd(command);
+          return true;
+        });
+    popup.show();
   }
 
   public void setConfiguration(

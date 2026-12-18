@@ -3,6 +3,7 @@ package com.tbd.forkfront.engine;
 import android.app.Application;
 import androidx.annotation.MainThread;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.preference.PreferenceManager;
 import com.tbd.forkfront.Log;
 import com.tbd.forkfront.dialog.NH_CharacterPicker;
 import com.tbd.forkfront.dialog.NH_GetLine;
@@ -199,6 +200,10 @@ public final class NhEngineCallbacks implements NH_Handler {
   @MainThread
   @Override
   public void playSound(String filename, int volume) {
+    if (filename.startsWith(SoundPlayer.THEME_PREFIX)) {
+      mSoundPlayer.playTheme(mApp, filename, volume);
+      return;
+    }
     mSoundPlayer.play(filename, volume);
   }
 
@@ -372,6 +377,8 @@ public final class NhEngineCallbacks implements NH_Handler {
   @Override
   public void onGameStarted() {
     mScope.runOnActivity(mWidgets::offerDraft);
+    if (PreferenceManager.getDefaultSharedPreferences(mApp)
+        .getBoolean(SoundPlayer.PREF_THEME_SOUNDS, false)) mSoundPlayer.loadTheme(mApp);
   }
 
   @MainThread

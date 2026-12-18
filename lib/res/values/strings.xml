@@ -375,6 +375,8 @@
     <string name="pref_power_bar_summary">Show the magic power as a thin bar under the health bar</string>
     <string name="pref_low_health">Low health alert</string>
     <string name="pref_low_health_summary">Red edge and vibration when less than 30% of the hit points are left</string>
+    <string name="pref_theme_sounds">Sounds of the theme</string>
+    <string name="pref_theme_sounds_summary">Electronic sounds for doors, defeated enemies, a new level and lost hit points</string>
     <string name="pref_crt_effect">Old screen effect</string>
     <string name="pref_crt_effect_summary">Thin lines, a glow and darker corners, like a cathode ray screen</string>
     <string name="pref_language">Language</string>

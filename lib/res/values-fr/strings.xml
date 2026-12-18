@@ -375,6 +375,8 @@
     <string name="pref_power_bar_summary">Afficher les Pm sous forme de jauge fine, sous celle des PV</string>
     <string name="pref_low_health">Alerte de PV bas</string>
     <string name="pref_low_health_summary">Bord rouge et vibration quand il reste moins de 30 % des points de vie</string>
+    <string name="pref_theme_sounds">Sons du thème</string>
+    <string name="pref_theme_sounds_summary">Sons électroniques pour les portes, les ennemis vaincus, un nouveau niveau et les PV perdus</string>
     <string name="pref_crt_effect">Effet d\'écran cathodique</string>
     <string name="pref_crt_effect_summary">Lignes fines, halo et coins assombris, comme un vieil écran</string>
     <string name="pref_language">Langue</string>

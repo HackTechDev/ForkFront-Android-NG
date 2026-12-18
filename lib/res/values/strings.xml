@@ -507,6 +507,7 @@
         <item><b>Menu button, or swipe from the right edge</b>\nEquipment, settings, save, and this help</item>
         <item><b>Swipe up from the bottom edge</b>\nAll the commands, with a search</item>
         <item><b>Edit Overlay, in the menu</b>\nMove, resize, add or remove the buttons. They work again after Save</item>
+        <item><b>Back key of Android</b>\nSave and quit the game, once you have said yes</item>
         <item><b>Gamepad</b>\nStart opens the menu. The other buttons are chosen in the settings</item>
     </string-array>
     <!-- Filled by the apps whose theme has its own words -->

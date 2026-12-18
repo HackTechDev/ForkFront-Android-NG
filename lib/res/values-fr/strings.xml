@@ -529,6 +529,7 @@
         <item><b>Bouton de menu, ou glisser depuis le bord droit</b>\nÉquipement, réglages, sauvegarde et cette aide</item>
         <item><b>Glisser vers le haut depuis le bas de l\'écran</b>\nToutes les commandes, avec une recherche</item>
         <item><b>Modifier l\'affichage, dans le menu</b>\nDéplacer, agrandir, ajouter ou ôter les boutons. Ils marchent de nouveau après Enregistrer</item>
+        <item><b>Touche Retour d\'Android</b>\nSauvegarder et quitter la partie, après confirmation</item>
         <item><b>Manette</b>\nStart ouvre le menu. Les autres boutons se choisissent dans les réglages</item>
     </string-array>
 </resources>

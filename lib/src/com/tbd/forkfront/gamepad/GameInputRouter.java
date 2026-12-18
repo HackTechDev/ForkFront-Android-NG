@@ -21,6 +21,9 @@ import java.util.function.Supplier;
 
 /** Routes keyboard and gamepad input to the appropriate UI components. */
 public final class GameInputRouter {
+  /** The Back key with nothing open (ASK_SAVE_AND_QUIT in winandroid.c). */
+  private static final int ASK_SAVE_AND_QUIT = 0x81;
+
   private final WindowRegistry mWindows;
   private final Supplier<NHW_Message> mMessage;
   private final Supplier<NHW_Map> mMap;
@@ -156,6 +159,8 @@ public final class GameInputRouter {
       if (mCommands.expectsDirection()) return mCommands.sendKeyCmd('\033');
     }
     if (DEBUG.runTrace() && keyCode == KeyEvent.KEYCODE_BACK) android.os.Debug.stopMethodTracing();
+    // Not straight away as "Save and quit" of the side menu: the engine asks first
+    if (keyCode == KeyEvent.KEYCODE_BACK) return mCommands.sendKeyCmd(ASK_SAVE_AND_QUIT);
     return mCommands.sendKeyCmd(nhKey);
   }
 }

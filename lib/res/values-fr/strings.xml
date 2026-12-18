@@ -605,4 +605,5 @@
     <string name="hero_look_preset_chrome">Chrome</string>
     <string name="hero_look_preset_stealth">Furtif</string>
     <string name="hero_look_preset_toxic">Toxique</string>
+    <string name="hero_look_random">Hasard</string>
 </resources>

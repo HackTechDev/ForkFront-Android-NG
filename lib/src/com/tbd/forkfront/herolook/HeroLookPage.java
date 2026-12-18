@@ -22,6 +22,8 @@ import com.tbd.forkfront.ui.FullScreenPage;
 import com.tbd.forkfront.window.map.NHW_Map;
 import com.tbd.forkfront.window.map.Tileset;
 import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
 import java.util.Locale;
@@ -170,10 +172,28 @@ public class HeroLookPage {
             updateAll();
           });
     }
+    addChoice(
+        presets,
+        mActivity.getString(R.string.hero_look_random),
+        v -> {
+          remember();
+          mRecolor = TileRecolor.fromPalette(mColors, randomPalette());
+          updateAll();
+        });
 
     updateAll();
     FullScreenPage.apply(mDialog.getWindow(), mDialog.findViewById(R.id.hero_look_page));
     mDialog.show();
+  }
+
+  /** Colors drawn from the choices, each one used once. */
+  private static int[] randomPalette() {
+    List<Integer> colors = new ArrayList<>();
+    for (int rgb : PALETTE) colors.add(rgb);
+    Collections.shuffle(colors);
+    int[] palette = new int[MAX_COLORS];
+    for (int i = 0; i < palette.length; i++) palette[i] = colors.get(i);
+    return palette;
   }
 
   /** A small outlined button at the end of a row. */

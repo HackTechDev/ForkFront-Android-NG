@@ -18,6 +18,8 @@ public class CharacterAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
   public interface OnCharacterSelectedListener {
     void onCharacterSelected(String plname);
 
+    void onDeleteRequested(String plname);
+
     void onNewCharacterRequested();
   }
 
@@ -92,6 +94,13 @@ public class CharacterAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
             if (pos != RecyclerView.NO_POSITION && pos < characters.size()) {
               listener.onCharacterSelected(characters.get(pos));
             }
+          });
+      root.setOnLongClickListener(
+          v -> {
+            int pos = getAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION || pos >= characters.size()) return false;
+            listener.onDeleteRequested(characters.get(pos));
+            return true;
           });
     }
 

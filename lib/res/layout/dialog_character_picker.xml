@@ -29,6 +29,17 @@
 				android:padding="@dimen/padding_medium"
 				android:text="@string/choose_character"/>
 
+			<TextView
+				android:id="@+id/delete_hint"
+				android:layout_width="match_parent"
+				android:layout_height="wrap_content"
+				android:paddingStart="@dimen/padding_medium"
+				android:paddingEnd="@dimen/padding_medium"
+				android:paddingBottom="@dimen/padding_small"
+				android:textAppearance="?attr/textAppearanceBodySmall"
+				android:textColor="?attr/colorOnSurfaceVariant"
+				android:text="@string/delete_game_hint"/>
+
 			<View
 				android:layout_width="match_parent"
 				android:layout_height="1dp"

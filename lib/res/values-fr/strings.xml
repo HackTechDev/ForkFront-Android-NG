@@ -213,6 +213,11 @@
     <string name="command_palette">Commandes</string>
     <string name="command_picker">Choisir une commande</string>
     <string name="choose_character">Choisissez votre personnage</string>
+    <string name="delete_game_hint">Appui long sur un personnage pour supprimer sa partie.</string>
+    <string name="delete_game_title">Supprimer la partie ?</string>
+    <string name="delete_game_message">La sauvegarde de %1$s sera effacée, ainsi que sa partie en cours. Les scores restent.</string>
+    <string name="delete_game_confirm">Supprimer</string>
+    <string name="delete_game_failed">La partie n\'a pas pu être entièrement supprimée.</string>
     <string name="character_name">Nom du personnage</string>
     <string name="wizard_mode">Mode magicien</string>
     <string name="cancel">Annuler</string>

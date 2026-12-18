@@ -8,9 +8,11 @@ import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.tbd.forkfront.NH_State;
 import com.tbd.forkfront.R;
 import com.tbd.forkfront.commands.CharacterAdapter;
@@ -22,6 +24,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class NH_CharacterPicker {
   private final NetHackIO mIO;
@@ -99,6 +102,11 @@ public class NH_CharacterPicker {
                         @Override
                         public void onCharacterSelected(String plname) {
                           submit(plname, false);
+                        }
+
+                        @Override
+                        public void onDeleteRequested(String plname) {
+                          confirmDelete(plname);
                         }
 
                         @Override
@@ -205,6 +213,48 @@ public class NH_CharacterPicker {
     return true;
   }
 
+  private void confirmDelete(String name) {
+    if (mActivity == null) return;
+    new MaterialAlertDialogBuilder(mActivity)
+        .setTitle(R.string.delete_game_title)
+        .setMessage(mActivity.getString(R.string.delete_game_message, name))
+        .setNegativeButton(R.string.cancel, null)
+        .setPositiveButton(R.string.delete_game_confirm, (d, w) -> deleteGame(name))
+        .show();
+  }
+
+  // The engine names the files of a game after its player: save/<uid><name> and its .meta,
+  // and <uid><name>.<level> while it runs. The scores and the dumplogs are kept.
+  private void deleteGame(String name) {
+    if (mSaveDir == null) return;
+    String quoted =
+        "(" + Pattern.quote(name) + "|" + Pattern.quote(name.replaceAll("[^a-zA-Z0-9]", "_")) + ")";
+    Pattern saveFile = Pattern.compile("\\d+" + quoted + "(\\.meta)?");
+    Pattern levelFile = Pattern.compile("\\d+" + quoted + "\\.\\d+");
+    boolean ok = deleteMatching(mSaveDir, saveFile);
+    ok &= deleteMatching(mSaveDir.getParentFile(), levelFile);
+    if (!ok) {
+      Toast.makeText(mActivity, R.string.delete_game_failed, Toast.LENGTH_LONG).show();
+      return;
+    }
+    int pos = mSaves.indexOf(name);
+    mSaves.remove(name);
+    RecyclerView.Adapter<?> adapter = mList.getAdapter();
+    if (adapter != null && pos >= 0) adapter.notifyItemRemoved(pos);
+    if (mSaves.isEmpty()) showNewCharacterPanel();
+    else mList.requestFocus();
+  }
+
+  private static boolean deleteMatching(File dir, Pattern pattern) {
+    File[] files = dir != null ? dir.listFiles() : null;
+    if (files == null) return true;
+    boolean ok = true;
+    for (File f : files) {
+      if (f.isFile() && pattern.matcher(f.getName()).matches() && !f.delete()) ok = false;
+    }
+    return ok;
+  }
+
   private void submit(String name, boolean wizard) {
     mIO.sendLineCmd(name + (wizard ? "1" : "0"));
     dismiss();
@@ -271,6 +321,14 @@ public class NH_CharacterPicker {
             cancel();
           }
           return true;
+        case KeyEvent.KEYCODE_BUTTON_Y:
+          if (mList != null && mList.getVisibility() == View.VISIBLE) {
+            View focused = mList.getFocusedChild();
+            int pos = focused != null ? mList.getChildAdapterPosition(focused) : -1;
+            if (pos >= 0 && pos < mSaves.size()) confirmDelete(mSaves.get(pos));
+            return true;
+          }
+          break;
         case KeyEvent.KEYCODE_BUTTON_L1:
           if (mList.getVisibility() == View.VISIBLE) {
             mList.smoothScrollBy(0, -mList.getHeight());

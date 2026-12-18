@@ -213,6 +213,11 @@
     <string name="command_palette">Command Palette</string>
     <string name="command_picker">Command Picker</string>
     <string name="choose_character">Choose your character</string>
+    <string name="delete_game_hint">Long press a character to delete its game.</string>
+    <string name="delete_game_title">Delete the game?</string>
+    <string name="delete_game_message">The saved game of %1$s will be erased, and its game in progress too. The scores stay.</string>
+    <string name="delete_game_confirm">Delete</string>
+    <string name="delete_game_failed">The game could not be deleted completely.</string>
     <string name="character_name">Character name</string>
     <string name="wizard_mode">Wizard mode</string>
     <string name="cancel">Cancel</string>

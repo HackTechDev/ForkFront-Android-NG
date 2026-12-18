@@ -39,6 +39,21 @@ public class HeroLookPage {
     0x1de9b6, 0xff80ab, 0xffc400, 0x1a237e, 0xeeeeee, 0x9e9e9e, 0x303030, 0x8d6e63
   };
 
+  /** Ready-made palettes: their name, then the colors given in turn to the tile's colors. */
+  private static final int[] PRESET_NAMES = {
+    R.string.hero_look_preset_neon,
+    R.string.hero_look_preset_chrome,
+    R.string.hero_look_preset_stealth,
+    R.string.hero_look_preset_toxic
+  };
+
+  private static final int[][] PRESETS = {
+    {0xff2bd6, 0x00e5ff, 0x8b5cf6, 0x39ff14},
+    {0xb0bec5, 0x78909c, 0xeceff1, 0x546e7a},
+    {0x37474f, 0x263238, 0x455a64, 0x2e3b2f},
+    {0x76ff03, 0xc6ff00, 0x00e676, 0xffea00}
+  };
+
   private final AppCompatActivity mActivity;
   private final NH_State mState;
   private final Tileset mTileset;
@@ -143,9 +158,36 @@ public class HeroLookPage {
             });
     mDialog.findViewById(R.id.hero_look_save).setOnClickListener(v -> save());
 
+    LinearLayout presets = mDialog.findViewById(R.id.hero_look_presets);
+    for (int i = 0; i < PRESETS.length; i++) {
+      int[] palette = PRESETS[i];
+      addChoice(
+          presets,
+          mActivity.getString(PRESET_NAMES[i]),
+          v -> {
+            remember();
+            mRecolor = TileRecolor.fromPalette(mColors, palette);
+            updateAll();
+          });
+    }
+
     updateAll();
     FullScreenPage.apply(mDialog.getWindow(), mDialog.findViewById(R.id.hero_look_page));
     mDialog.show();
+  }
+
+  /** A small outlined button at the end of a row. */
+  private void addChoice(LinearLayout row, CharSequence text, View.OnClickListener listener) {
+    com.google.android.material.button.MaterialButton button =
+        new com.google.android.material.button.MaterialButton(
+            mActivity, null, com.google.android.material.R.attr.materialButtonOutlinedStyle);
+    button.setText(text);
+    button.setOnClickListener(listener);
+    LinearLayout.LayoutParams params =
+        new LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+    params.setMarginEnd(dp(8));
+    row.addView(button, params);
   }
 
   /** Keeps the look as it is, before a change. */

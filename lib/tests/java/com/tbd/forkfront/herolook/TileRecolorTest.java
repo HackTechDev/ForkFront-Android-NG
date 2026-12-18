@@ -67,4 +67,14 @@ public class TileRecolorTest {
     assertEquals(0xff0000, (int) colors.get(0));
     assertEquals(0xffffff, (int) colors.get(1));
   }
+
+  @Test
+  public void paletteKeepsOutlinesAndSkin() {
+    java.util.List<Integer> colors =
+        java.util.Arrays.asList(0x000000, 0xffb090, 0xffff00, 0xc05000);
+    TileRecolor recolor = TileRecolor.fromPalette(colors, new int[] {0x00e5ff, 0xff2bd6});
+    assertEquals(2, recolor.replacements.size());
+    assertEquals(Integer.valueOf(0x00e5ff), recolor.replacements.get(0xffff00));
+    assertEquals(Integer.valueOf(0xff2bd6), recolor.replacements.get(0xc05000));
+  }
 }

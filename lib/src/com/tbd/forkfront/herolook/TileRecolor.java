@@ -105,6 +105,28 @@ public final class TileRecolor {
     return colors;
   }
 
+  /**
+   * A color that a palette may replace: not near black, which draws outlines, and not the color of
+   * skin, so that faces stay faces.
+   */
+  public static boolean isPaintable(int rgb) {
+    float[] hsv = new float[3];
+    rgbToHsv(rgb, hsv);
+    if (hsv[2] < 0.2f) return false;
+    boolean skin = hsv[0] <= 50f && hsv[1] >= 0.15f && hsv[1] <= 0.65f && hsv[2] >= 0.55f;
+    return !skin;
+  }
+
+  /** Gives the colors of a palette, in turn, to the paintable colors of a tile. */
+  public static TileRecolor fromPalette(List<Integer> colors, int[] palette) {
+    TileRecolor recolor = new TileRecolor();
+    int n = 0;
+    for (int color : colors) {
+      if (isPaintable(color)) recolor.replacements.put(color, palette[n++ % palette.length]);
+    }
+    return recolor;
+  }
+
   public String toJson() throws JSONException {
     JSONObject json = new JSONObject();
     json.put("hue", hue);

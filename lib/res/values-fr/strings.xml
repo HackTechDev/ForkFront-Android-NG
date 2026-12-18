@@ -600,4 +600,9 @@
     <string name="hero_look_no_hero">Le héros n\'est pas sur la carte.</string>
     <string name="hero_look_undo">Annuler</string>
     <string name="hero_look_redo">Rétablir</string>
+    <string name="hero_look_presets">Palettes</string>
+    <string name="hero_look_preset_neon">Néon</string>
+    <string name="hero_look_preset_chrome">Chrome</string>
+    <string name="hero_look_preset_stealth">Furtif</string>
+    <string name="hero_look_preset_toxic">Toxique</string>
 </resources>

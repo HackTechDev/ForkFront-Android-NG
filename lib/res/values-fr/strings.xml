@@ -184,6 +184,8 @@
     <string name="answer_none">Aucun</string>
     <string name="answer_menu">Menu</string>
     <string name="game_over">Fin de partie</string>
+    <string name="messages_history">Derniers messages</string>
+    <string name="messages_none">Pas encore de message</string>
     <string name="layout_draft_pending">Les modifications de l\'affichage ne sont pas enregistrées</string>
     <string name="layout_draft_resume">Reprendre</string>
     <string name="question_really">Vraiment</string>
@@ -530,6 +532,7 @@
     </string-array>
     <string-array name="help_controls">
         <item><b>Bouton de menu, ou glisser depuis le bord droit</b>\nÉquipement, réglages, sauvegarde et cette aide</item>
+        <item><b>Toucher les messages</b>\nRelire les derniers, aussi depuis le menu</item>
         <item><b>Glisser vers le haut depuis le bas de l\'écran</b>\nToutes les commandes, avec une recherche</item>
         <item><b>Modifier l\'affichage, dans le menu</b>\nDéplacer, agrandir, ajouter ou ôter les boutons. Ils marchent de nouveau après Enregistrer</item>
         <item><b>Touche Retour d\'Android</b>\nSauvegarder et quitter la partie, après confirmation</item>

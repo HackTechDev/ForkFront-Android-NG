@@ -190,6 +190,8 @@ public class DrawerMenuController {
       mActivity.launchSettings();
     } else if (itemId == R.id.nav_edit_overlay) {
       state.getWidgets().setEditMode(true);
+    } else if (itemId == R.id.nav_messages) {
+      if (state.getMessageWindow() != null) state.getMessageWindow().showHistory();
     } else if (itemId == R.id.nav_equipment) {
       EquipmentPage.open(mActivity, state);
     } else if (itemId == R.id.nav_map_editor) {

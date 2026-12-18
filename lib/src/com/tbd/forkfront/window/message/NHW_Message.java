@@ -13,7 +13,9 @@ import com.tbd.forkfront.input.KeyEventResult;
 import com.tbd.forkfront.window.NH_Window;
 import com.tbd.forkfront.window.text.NHW_Text;
 import com.tbd.forkfront.window.text.TextAttr;
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Set;
 
@@ -41,6 +43,12 @@ public class NHW_Message implements NH_Window {
   private boolean mIsVisible;
   private int mWid;
   private List<MessageUpdateListener> mListeners;
+
+  /** Kept apart from mLog, which starts again at each turn: what the history page shows. */
+  private static final int HISTORY_MAX = 300;
+
+  private final ArrayDeque<String> mHistory = new ArrayDeque<>();
+  private final ArrayDeque<Integer> mHistoryColors = new ArrayDeque<>();
 
   public NHW_Message(AppCompatActivity context, NetHackIO io) {
     mIO = io;
@@ -118,10 +126,13 @@ public class NHW_Message implements NH_Window {
       if (append < -l.length()) append = -l.length();
       l = l.substring(0, l.length() + append);
       mLog[mCurrentIdx] = l + str;
+      replaceLastHistory(mLog[mCurrentIdx]);
     } else if (append > 0 && mLogCount > 0) {
       if (str.length() > 0) mLog[mCurrentIdx] = mLog[mCurrentIdx] + str;
+      replaceLastHistory(mLog[mCurrentIdx]);
     } else {
       addMessage(str);
+      addHistory(str, color);
     }
     mUI.update();
   }
@@ -136,6 +147,21 @@ public class NHW_Message implements NH_Window {
     mLogCount++;
     notifyMessageAdded(newMsg);
     notifyMoreCountChanged();
+  }
+
+  private void addHistory(String message, int color) {
+    mHistory.addLast(message);
+    mHistoryColors.addLast(color);
+    while (mHistory.size() > HISTORY_MAX) {
+      mHistory.removeFirst();
+      mHistoryColors.removeFirst();
+    }
+  }
+
+  private void replaceLastHistory(String message) {
+    if (mHistory.isEmpty()) return;
+    mHistory.removeLast();
+    mHistory.addLast(message);
   }
 
   private void notifyMessageAdded(String message) {
@@ -189,30 +215,36 @@ public class NHW_Message implements NH_Window {
   }
 
   public void showLog(boolean bBlocking) {
-    if (mLogView == null) mLogView = new NHW_Text(0, mContext, mIO);
-
-    boolean highlightNew = mDispCount > SHOW_MAX_LINES;
-
-    int nLogs = 0;
-    for (int n = 0; n < MaxLog; n++) {
-      if (mLog[n] != null) nLogs++;
-    }
-
-    int attr = 0;
-    mLogView.clear();
-    int i = mCurrentIdx + 1;
-    for (int n = 0; n < MaxLog; n++, i++) {
-      String s = mLog[getIndex(i)];
-      if (s != null) {
-        nLogs--;
-        if (highlightNew && nLogs < mDispCount) attr = TextAttr.ATTR_BOLD;
-        mLogView.printString(attr, s, 0, 15);
-      }
-    }
+    fillLog(mDispCount > SHOW_MAX_LINES ? mDispCount : 0);
     mLogView.show(bBlocking);
     mLogView.scrollToEnd();
     clear();
     mUI.update();
+  }
+
+  /** The last messages of the game, opened by the player: the messages on screen stay. */
+  public void showHistory() {
+    if (mContext == null || isLogShowing()) return;
+    fillLog(0);
+    mLogView.show(false);
+    mLogView.scrollToEnd();
+  }
+
+  /** Fill the log page with the history, the last {@code newCount} messages in bold. */
+  private void fillLog(int newCount) {
+    if (mLogView == null) mLogView = new NHW_Text(0, mContext, mIO);
+    mLogView.clear();
+    if (mHistory.isEmpty()) {
+      mLogView.printString(TextAttr.ATTR_NONE, mContext.getString(R.string.messages_none), 0, 15);
+      return;
+    }
+    int oldCount = mHistory.size() - newCount;
+    Iterator<Integer> colors = mHistoryColors.iterator();
+    int n = 0;
+    for (String s : mHistory) {
+      int attr = n++ >= oldCount ? TextAttr.ATTR_BOLD : TextAttr.ATTR_NONE;
+      mLogView.printString(attr, s, 0, colors.next());
+    }
   }
 
   private boolean isLogShowing() {
@@ -269,6 +301,7 @@ public class NHW_Message implements NH_Window {
 
     public UI() {
       m_view = (TextView) mContext.findViewById(R.id.nh_message);
+      if (m_view != null) m_view.setOnClickListener(v -> showHistory());
       m_more = (TextView) mContext.findViewById(R.id.more);
       m_more.setVisibility(View.GONE);
       m_more.setFocusable(true);

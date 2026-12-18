@@ -184,6 +184,8 @@
     <string name="answer_none">None</string>
     <string name="answer_menu">Menu</string>
     <string name="game_over">Game over</string>
+    <string name="messages_history">Last messages</string>
+    <string name="messages_none">No message yet</string>
     <string name="layout_draft_pending">The changes to the overlay were not saved</string>
     <string name="layout_draft_resume">Resume</string>
     <string name="question_really">Really</string>
@@ -508,6 +510,7 @@
     </string-array>
     <string-array name="help_controls">
         <item><b>Menu button, or swipe from the right edge</b>\nEquipment, settings, save, and this help</item>
+        <item><b>Touch the messages</b>\nRead the last ones again, also from the menu</item>
         <item><b>Swipe up from the bottom edge</b>\nAll the commands, with a search</item>
         <item><b>Edit Overlay, in the menu</b>\nMove, resize, add or remove the buttons. They work again after Save</item>
         <item><b>Back key of Android</b>\nSave and quit the game, once you have said yes</item>

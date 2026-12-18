@@ -31,6 +31,9 @@ public class MessageWidget extends ControlWidget implements NHW_Message.MessageU
     container.getLayoutParams().height = LayoutParams.WRAP_CONTENT;
     mMessageView.setVisibility(GONE);
 
+    // A tap on the messages opens the last ones
+    mMessageView.setOnClickListener(v -> mMessageWindow.showHistory());
+
     // Register as listener
     messageWindow.addListener(this);
   }

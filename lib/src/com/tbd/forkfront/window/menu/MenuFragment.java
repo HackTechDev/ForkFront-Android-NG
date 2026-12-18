@@ -93,6 +93,7 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
               mController.mHow));
       mListView.setOnItemClickListener(
           (parent, view, position, id) -> {
+            if (mController.mHow != MenuSelectMode.PickMany && foldAt(position)) return;
             switch (mController.mHow) {
               case PickNone:
                 mController.sendSelectNone();
@@ -111,6 +112,7 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
           });
       mListView.setOnItemLongClickListener(
           (parent, view, position, id) -> {
+            if (foldAt(position)) return true;
             MenuItem item = (MenuItem) mListView.getItemAtPosition(position);
             if (item.isSelectable() && item.getMaxCount() > 1) {
               dispatchShowAmount(item);
@@ -151,6 +153,19 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
       }
     }
     ((Button) mSelectAllBtn).setText(any ? R.string.clear_all : R.string.select_all);
+  }
+
+  /**
+   * Fold or unfold the category if there is a header at this position. A tap does it, except in
+   * menus where a tap on a header selects its items: there, a long press.
+   */
+  private boolean foldAt(int pos) {
+    if (mListView == null) return false;
+    MenuItemAdapter adapter = (MenuItemAdapter) mListView.getAdapter();
+    MenuItem item = (MenuItem) mListView.getItemAtPosition(pos);
+    if (item == null || !item.isHeader() || !adapter.isFoldable()) return false;
+    adapter.toggleFold(pos);
+    return true;
   }
 
   private void toggleItemOrGroupAt(int pos) {
@@ -267,6 +282,7 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
       case KeyEvent.KEYCODE_DPAD_CENTER:
         if (pos != ListView.INVALID_POSITION) {
           MenuItem item = (MenuItem) mListView.getItemAtPosition(pos);
+          if (mController.mHow != MenuSelectMode.PickMany && foldAt(pos)) break;
           if (mController.mHow == MenuSelectMode.PickOne) {
             mController.sendSelectOne(item, mController.mKeyboardCount);
           } else {
@@ -398,6 +414,7 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
         if (pos == -1) pos = mListView.getFirstVisiblePosition();
         if (pos != -1) {
           MenuItem item = (MenuItem) mListView.getItemAtPosition(pos);
+          if (model.mHow != MenuSelectMode.PickMany && foldAt(pos)) return true;
           if (model.mHow == MenuSelectMode.PickOne) {
             dispatchSelectOne(item, model.mKeyboardCount);
           } else {

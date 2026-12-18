@@ -25,6 +25,15 @@ public class MenuItemAdapter extends ArrayAdapter<MenuItem> {
   private boolean mMenuHasTiles;
   private boolean mIsMonospaceMode;
 
+  /** For each position, the position of its category header, or -1. */
+  private int[] mHeaderOf;
+
+  /** Headers whose items are hidden. */
+  private final java.util.Set<Integer> mCollapsed = new java.util.HashSet<>();
+
+  /** Whether the categories can be folded: there are two or more of them. */
+  private boolean mFoldable;
+
   public MenuItemAdapter(
       AppCompatActivity context,
       int textViewResourceId,
@@ -38,6 +47,49 @@ public class MenuItemAdapter extends ArrayAdapter<MenuItem> {
     mHow = how;
     mMenuHasTiles = menuHasTiles(items);
     updateMonospaceFlag();
+    findHeaders();
+  }
+
+  private void findHeaders() {
+    mHeaderOf = new int[mItems.size()];
+    int header = -1;
+    int count = 0;
+    for (int i = 0; i < mItems.size(); i++) {
+      if (mItems.get(i).isHeader()) {
+        header = i;
+        count++;
+      }
+      mHeaderOf[i] = header;
+    }
+    mFoldable = count >= 2;
+  }
+
+  public boolean isFoldable() {
+    return mFoldable;
+  }
+
+  /** Fold or unfold the category of this header. */
+  public void toggleFold(int headerPos) {
+    if (!mFoldable) return;
+    if (!mCollapsed.remove(headerPos)) mCollapsed.add(headerPos);
+    notifyDataSetChanged();
+  }
+
+  /** Whether the item is in a folded category: it is then drawn with no height. */
+  private boolean isHidden(int position) {
+    if (position >= mHeaderOf.length || mItems.get(position).isHeader()) return false;
+    int header = mHeaderOf[position];
+    return header >= 0 && mCollapsed.contains(header);
+  }
+
+  @Override
+  public int getViewTypeCount() {
+    return 2;
+  }
+
+  @Override
+  public int getItemViewType(int position) {
+    return isHidden(position) ? 1 : 0;
   }
 
   private void updateMonospaceFlag() {
@@ -57,6 +109,12 @@ public class MenuItemAdapter extends ArrayAdapter<MenuItem> {
     final float density = mContext.getResources().getDisplayMetrics().density;
     final int clickableItemMinH = (int) (35 * density + 0.5f);
     final int clickableHeaderMinH = (int) (25 * density + 0.5f);
+
+    if (isHidden(position)) {
+      View empty = convertView != null ? convertView : new View(mContext);
+      empty.setLayoutParams(new android.widget.AbsListView.LayoutParams(0, 0));
+      return empty;
+    }
 
     View v = convertView;
     if (v == null) {
@@ -82,7 +140,15 @@ public class MenuItemAdapter extends ArrayAdapter<MenuItem> {
       }
 
       TextView tt = (TextView) v.findViewById(R.id.item_text);
-      tt.setText(item.getText());
+      if (item.isHeader() && mFoldable) {
+        // ▸ folded, ▾ open
+        tt.setText(
+            new android.text.SpannableStringBuilder(
+                    mCollapsed.contains(position) ? "\u25B8 " : "\u25BE ")
+                .append(item.getText()));
+      } else {
+        tt.setText(item.getText());
+      }
 
       TextView at = (TextView) v.findViewById(R.id.item_acc);
       if (item.isHeader()) {
@@ -150,6 +216,7 @@ public class MenuItemAdapter extends ArrayAdapter<MenuItem> {
 
   @Override
   public void notifyDataSetChanged() {
+    if (mHeaderOf != null && mHeaderOf.length != mItems.size()) findHeaders();
     super.notifyDataSetChanged();
     updateMonospaceFlag();
   }
@@ -161,8 +228,9 @@ public class MenuItemAdapter extends ArrayAdapter<MenuItem> {
 
   @Override
   public boolean isEnabled(int position) {
+    if (isHidden(position)) return false;
     MenuItem item = mItems.get(position);
-    if (item.isHeader()) return mHow == MenuSelectMode.PickMany;
+    if (item.isHeader()) return mHow == MenuSelectMode.PickMany || mFoldable;
     return item.isSelectable();
   }
 }

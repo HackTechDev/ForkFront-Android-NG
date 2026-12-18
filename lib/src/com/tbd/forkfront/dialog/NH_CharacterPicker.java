@@ -60,6 +60,8 @@ public class NH_CharacterPicker {
   public void show(final int nMaxChars, final String[] saves) {
     mMaxChars = nMaxChars;
     mSaves = new ArrayList<>(Arrays.asList(saves));
+    // A try of the map editor that was saved (Back, "Save and quit"): the next try deletes it
+    mSaves.removeIf(name -> name.equalsIgnoreCase(TryLevel.CHARACTER));
 
     mState
         .getScope()

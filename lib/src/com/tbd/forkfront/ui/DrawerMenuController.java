@@ -12,6 +12,7 @@ import com.tbd.forkfront.R;
 import com.tbd.forkfront.gamepad.GamepadDispatcher;
 import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.gamepad.UiContextArbiter;
+import com.tbd.forkfront.help.HelpPage;
 import java.util.Collections;
 
 public class DrawerMenuController {
@@ -118,6 +119,8 @@ public class DrawerMenuController {
       showQuitConfirmation();
     } else if (itemId == R.id.nav_quit_no_save) {
       showQuitNoSaveConfirmation();
+    } else if (itemId == R.id.nav_help_page) {
+      HelpPage.open(mActivity);
     } else if (itemId == R.id.nav_help) {
       state.getCommands().sendKeyCmd('?');
     } else if (itemId == R.id.nav_version) {

@@ -22,6 +22,10 @@
             android:icon="@android:drawable/ic_delete"
             android:title="@string/quit_no_save" />
         <item
+            android:id="@+id/nav_help_page"
+            android:icon="@drawable/ic_gesture"
+            android:title="@string/help_page" />
+        <item
             android:id="@+id/nav_help"
             android:icon="@android:drawable/ic_menu_help"
             android:title="@string/help" />

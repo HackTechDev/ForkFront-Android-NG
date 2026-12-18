@@ -414,4 +414,26 @@
         <item>Sombre</item>
         <item>Comme le système</item>
     </string-array>
+
+    <!-- Help page -->
+    <string name="help_page">Premiers pas</string>
+    <string name="help_done">Jouer</string>
+    <string name="help_gestures">Sur la carte</string>
+    <string name="help_controls">Autour de la carte</string>
+    <string name="help_words">Les mots de ce monde</string>
+    <string-array name="help_gestures">
+        <item><b>Toucher à côté du personnage</b>\nFaire un pas de ce côté, ou attaquer ce qui s\'y trouve</item>
+        <item><b>Toucher le personnage</b>\nAgir sur place : ramasser, ouvrir un coffre, prendre l\'escalier, boire à une fontaine ou attendre</item>
+        <item><b>Appuyer longuement</b>\nCourir de ce côté jusqu\'à trouver quelque chose d\'intéressant</item>
+        <item><b>Glisser avec un doigt</b>\nParcourir la carte</item>
+        <item><b>Glisser, puis toucher un endroit éloigné</b>\nVoyager jusque-là</item>
+        <item><b>Écarter ou rapprocher deux doigts</b>\nAgrandir ou réduire la carte</item>
+        <item><b>Quand le jeu demande une direction</b>\nToucher la carte de ce côté du personnage, ou le personnage pour « ici »</item>
+    </string-array>
+    <string-array name="help_controls">
+        <item><b>Glisser depuis le bord droit</b>\nLe menu latéral : réglages, sauvegarde et cette aide</item>
+        <item><b>Glisser vers le haut depuis le bas de l\'écran</b>\nToutes les commandes, avec une recherche</item>
+        <item><b>Modifier l\'affichage, dans le menu latéral</b>\nDéplacer, agrandir, ajouter ou ôter les boutons. Ils marchent de nouveau après Enregistrer</item>
+        <item><b>Manette</b>\nStart ouvre le menu latéral. Les autres boutons se choisissent dans les réglages</item>
+    </string-array>
 </resources>

@@ -48,6 +48,7 @@ import com.tbd.forkfront.gamepad.GamepadDispatcher;
 import com.tbd.forkfront.gamepad.UiActionId;
 import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.gamepad.UiContextArbiter;
+import com.tbd.forkfront.help.HelpPage;
 import com.tbd.forkfront.input.Input;
 import com.tbd.forkfront.input.Input.Modifier;
 import com.tbd.forkfront.settings.Settings;
@@ -405,8 +406,9 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
 
           PreferenceManager.setDefaultValues(ForkFront.this, R.xml.preferences, false);
 
-          // Start engine through ViewModel
-          mViewModel.startEngine(path.getAbsolutePath());
+          if (isFinishing() || isDestroyed()) return;
+          // The game asks its first questions as soon as it starts: the help comes before
+          HelpPage.showOnce(ForkFront.this, () -> mViewModel.startEngine(path.getAbsolutePath()));
         }
       };
 

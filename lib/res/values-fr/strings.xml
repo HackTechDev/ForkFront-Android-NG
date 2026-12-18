@@ -524,7 +524,8 @@
     <string-array name="help_gestures">
         <item><b>Toucher à côté du personnage</b>\nFaire un pas de ce côté, ou attaquer ce qui s\'y trouve</item>
         <item><b>Toucher le personnage</b>\nAgir sur place : ramasser, ouvrir un coffre, prendre l\'escalier, boire à une fontaine ou attendre</item>
-        <item><b>Appuyer longuement</b>\nCourir de ce côté jusqu\'à trouver quelque chose d\'intéressant</item>
+        <item><b>Appuyer longuement à côté du personnage</b>\nCourir de ce côté jusqu\'à trouver quelque chose d\'intéressant</item>
+        <item><b>Appuyer longuement plus loin</b>\nDécrire ce qui se trouve sur cette case : monstre, objet ou terrain</item>
         <item><b>Glisser avec un doigt</b>\nParcourir la carte</item>
         <item><b>Glisser, puis toucher un endroit éloigné</b>\nVoyager jusque-là</item>
         <item><b>Écarter ou rapprocher deux doigts</b>\nAgrandir ou réduire la carte</item>

@@ -502,7 +502,8 @@
     <string-array name="help_gestures">
         <item><b>Touch beside your character</b>\nTake one step that way, or attack what is there</item>
         <item><b>Touch your character</b>\nAct on the spot: pick up, open a chest, take the stairs, drink from a fountain, or wait</item>
-        <item><b>Press and hold</b>\nRun that way until something interesting turns up</item>
+        <item><b>Press and hold beside your character</b>\nRun that way until something interesting turns up</item>
+        <item><b>Press and hold further away</b>\nDescribe what is on that square: monster, object or terrain</item>
         <item><b>Slide one finger</b>\nLook around the map</item>
         <item><b>Slide, then touch a distant place</b>\nTravel there</item>
         <item><b>Pinch with two fingers</b>\nZoom in or out</item>

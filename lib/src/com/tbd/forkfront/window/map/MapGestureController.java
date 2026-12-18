@@ -321,6 +321,11 @@ class MapGestureController {
 
     float distFromSelfSquared = dx * dx + dy * dy;
 
+    if (bLongClick && describe(tileX, tileY)) {
+      mIsViewPanned = false;
+      return;
+    }
+
     switch (getTouchResult(tileX, tileY, distFromSelfSquared)) {
       case SEND_MY_POS:
         tileX = mMap.mPlayerPos.x;
@@ -345,6 +350,22 @@ class MapGestureController {
         break;
     }
     mIsViewPanned = false;
+  }
+
+  /**
+   * A long press two squares or more away from the hero describes that square, with the ; command.
+   * Next to the hero, it still runs that way.
+   */
+  private boolean describe(int tileX, int tileY) {
+    if (mMap.mCommands.isMouseLocked() || mMap.mCommands.expectsDirection()) return false;
+    if (tileX < 0 || tileX >= NHW_Map.TileCols || tileY < 0 || tileY >= NHW_Map.TileRows)
+      return false;
+    int distance =
+        Math.max(Math.abs(tileX - mMap.mPlayerPos.x), Math.abs(tileY - mMap.mPlayerPos.y));
+    if (distance < 2) return false;
+    mMap.mCommands.sendKeyCmd(';');
+    mMap.mCommands.sendPosCmd(tileX, tileY);
+    return true;
   }
 
   private char getDir(int tileX, int tileY, float dx, float dy, float distFromSelfSquared) {

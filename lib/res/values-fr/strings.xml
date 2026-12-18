@@ -630,4 +630,5 @@
     <string name="hero_look_cape">Cape</string>
     <string name="hero_look_accessory_color">Couleur des accessoires</string>
     <string name="hero_look_halo">Halo</string>
+    <string name="hero_look_follows_hero">La garder en cas de transformation</string>
 </resources>

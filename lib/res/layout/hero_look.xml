@@ -236,6 +236,14 @@
     </ScrollView>
 
     <com.google.android.material.materialswitch.MaterialSwitch
+        android:id="@+id/hero_look_follows_hero"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:text="@string/hero_look_follows_hero" />
+
+    <com.google.android.material.materialswitch.MaterialSwitch
         android:id="@+id/hero_look_only_player"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

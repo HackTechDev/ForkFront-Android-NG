@@ -87,6 +87,7 @@ public class HeroLookPage {
   private ImageView mAfter;
   private ImageView mOnFloor;
   private com.google.android.material.materialswitch.MaterialSwitch mOnlyPlayer;
+  private com.google.android.material.materialswitch.MaterialSwitch mFollowsHero;
   private Bitmap mFloor;
   private LinearLayout mColorRow;
   private Slider mHue, mSaturation, mBrightness;
@@ -132,8 +133,7 @@ public class HeroLookPage {
     page.show(original);
   }
 
-  /** Monster tiles come first, a male then a female for each monster. */
-  private static final int MONSTER_TILES = 788;
+  private static final int MONSTER_TILES = Tileset.MONSTER_TILES;
 
   /** The tiles that can be changed: the hero, of either sex, then the monsters on the map. */
   private void chooseTile() {
@@ -247,6 +247,13 @@ public class HeroLookPage {
       mOnlyPlayer.setText(mActivity.getString(R.string.hero_look_only_player, player));
       mOnlyPlayer.setChecked(mTileset.hasPlayerLook(mTile));
     }
+    // Only the hero's own tile can follow the hero
+    mFollowsHero = mDialog.findViewById(R.id.hero_look_follows_hero);
+    NHW_Map map = mState.getMapWindow();
+    Point pos = map != null ? map.getPlayerPos() : null;
+    boolean isHero = pos != null && map.getTileGlyph(pos.x, pos.y) == mTile;
+    mFollowsHero.setVisibility(isHero || mRecolor.followsHero ? View.VISIBLE : View.GONE);
+    mFollowsHero.setChecked(mRecolor.followsHero);
     mOnFloor = mDialog.findViewById(R.id.hero_look_floor);
     mOnFloor.setVisibility(mFloor != null ? View.VISIBLE : View.GONE);
     mTools = mDialog.findViewById(R.id.hero_look_tools);
@@ -714,6 +721,7 @@ public class HeroLookPage {
 
   private void save() {
     boolean forPlayer = mOnlyPlayer.getVisibility() == View.VISIBLE && mOnlyPlayer.isChecked();
+    mRecolor.followsHero = mFollowsHero.getVisibility() == View.VISIBLE && mFollowsHero.isChecked();
     if (!mTileset.setLook(mTile, mRecolor, forPlayer)) {
       Toast.makeText(mActivity, R.string.hero_look_failed, Toast.LENGTH_LONG).show();
       return;

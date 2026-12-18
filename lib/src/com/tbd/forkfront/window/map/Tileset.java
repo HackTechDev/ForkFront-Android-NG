@@ -42,8 +42,17 @@ public class Tileset {
   private boolean mFallbackRenderer;
   private final LruCache<Integer, Bitmap> mTileCache;
   // Tiles whose colors the player changed, drawn instead of the tileset's
-  private final Map<Integer, Bitmap> mLooks = new HashMap<>();
+  // Changed on the UI thread, read by the map's drawing thread: replaced, never changed in place
+  private volatile Map<Integer, Bitmap> mLooks = new HashMap<>();
   private String mPlayer;
+
+  /** Monster tiles come first, a male then a female for each monster. */
+  public static final int MONSTER_TILES = 788;
+
+  // The hero's look, to draw on the monster the hero turns into
+  private volatile int mHeroTile = -1;
+  private volatile TileRecolor mHeroLook;
+  private final Map<Integer, Bitmap> mFollowing = new java.util.concurrent.ConcurrentHashMap<>();
   private final String mNamespace;
 
   public Tileset(Context context) {
@@ -137,7 +146,9 @@ public class Tileset {
 
   private void clearBitmap() {
     mTileCache.evictAll();
-    mLooks.clear();
+    mLooks = new HashMap<>();
+    mHeroLook = null;
+    mFollowing.clear();
     mBitmap = null;
   }
 
@@ -178,18 +189,31 @@ public class Tileset {
   }
 
   private void loadLooks() {
-    mLooks.clear();
+    Map<Integer, Bitmap> looks = new HashMap<>();
+    int heroTile = -1;
+    TileRecolor heroLook = null;
     Map<Integer, File> files = new HashMap<>();
     listLooks(getLooksDir(), files);
     listLooks(getPlayerDir(), files);
     for (Map.Entry<Integer, File> e : files.entrySet()) {
       try {
-        Bitmap look = render(e.getKey(), TileRecolor.fromJson(readText(e.getValue())));
-        if (look != null) mLooks.put(e.getKey(), look);
+        TileRecolor recolor = TileRecolor.fromJson(readText(e.getValue()));
+        Bitmap look = render(e.getKey(), recolor);
+        if (look != null) looks.put(e.getKey(), look);
+        if (recolor.followsHero) {
+          heroTile = e.getKey();
+          heroLook = recolor.copy();
+          // Drawn pixels only fit the hero's own tile
+          heroLook.pixels.clear();
+        }
       } catch (Exception ex) {
         Log.print("Cannot read " + e.getValue() + ": " + ex);
       }
     }
+    mLooks = looks;
+    mHeroTile = heroTile;
+    mHeroLook = heroLook;
+    mFollowing.clear();
   }
 
   /** The tile as the tileset draws it, or null; a copy that can be changed. */
@@ -262,10 +286,7 @@ public class Tileset {
         return false;
       }
     }
-    TileRecolor look = getLook(tile);
-    Bitmap bitmap = look.isIdentity() ? null : render(tile, look);
-    if (bitmap != null) mLooks.put(tile, bitmap);
-    else mLooks.remove(tile);
+    loadLooks();
     return true;
   }
 
@@ -368,6 +389,26 @@ public class Tileset {
 
   public boolean hasTiles() {
     return mBitmap != null;
+  }
+
+  /** Draws the tile where the hero stands: a monster the hero turned into takes the hero's look. */
+  public void drawHero(Canvas canvas, int glyph, Rect dst, TextPaint paint) {
+    if (mHeroLook != null
+        && glyph >= 0
+        && glyph < MONSTER_TILES
+        && glyph != mHeroTile
+        && !mLooks.containsKey(glyph)) {
+      Bitmap look = mFollowing.get(glyph);
+      if (look == null) {
+        look = render(glyph, mHeroLook);
+        if (look != null) mFollowing.put(glyph, look);
+      }
+      if (look != null) {
+        canvas.drawBitmap(look, new Rect(0, 0, mTileW, mTileH), dst, paint);
+        return;
+      }
+    }
+    drawTile(canvas, glyph, dst, paint);
   }
 
   public void drawTile(Canvas canvas, int glyph, Rect dst, TextPaint paint) {

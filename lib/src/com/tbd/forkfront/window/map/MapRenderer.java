@@ -128,7 +128,11 @@ class MapRenderer {
         NHW_Map.Tile tile = mMap.mTiles[tileY][tileX];
         if (tile.glyph >= 0) {
           mPaint.setColor(0xffffffff);
-          mMap.mTileset.drawTile(canvas, tile.glyph, dst, mPaint);
+          if (tileX == mMap.mPlayerPos.x && tileY == mMap.mPlayerPos.y) {
+            mMap.mTileset.drawHero(canvas, tile.glyph, dst, mPaint);
+          } else {
+            mMap.mTileset.drawTile(canvas, tile.glyph, dst, mPaint);
+          }
           Bitmap ovl = mMap.mTileset.getTileOverlay(tile.overlay);
           if (ovl != null) canvas.drawBitmap(ovl, mMap.mTileset.getOverlayRect(), dst, mPaint);
         } else {

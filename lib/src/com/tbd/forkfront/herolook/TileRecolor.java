@@ -50,6 +50,9 @@ public final class TileRecolor {
   /** Color of the accessories (RGB). */
   public int accessoryColor = 0x00e5ff;
 
+  /** Also drawn on the monster the hero turns into, without the drawn pixels. */
+  public boolean followsHero;
+
   /** Pixels drawn by hand (index in the tile, ARGB), over the other changes. */
   public final Map<Integer, Integer> pixels = new LinkedHashMap<>();
 
@@ -324,6 +327,7 @@ public final class TileRecolor {
     for (String a : accessories) worn.put(a);
     json.put("accessories", worn);
     json.put("accessoryColor", accessoryColor);
+    json.put("followsHero", followsHero);
     return json.toString();
   }
 
@@ -343,6 +347,7 @@ public final class TileRecolor {
       recolor.accessories.add(worn.getString(i));
     }
     recolor.accessoryColor = json.optInt("accessoryColor", recolor.accessoryColor) & 0xffffff;
+    recolor.followsHero = json.optBoolean("followsHero", false);
     JSONArray drawn = json.optJSONArray("pixels");
     for (int i = 0; drawn != null && i < drawn.length(); i++) {
       JSONArray pair = drawn.getJSONArray(i);
@@ -360,6 +365,7 @@ public final class TileRecolor {
     copy.pixels.putAll(pixels);
     copy.accessories.addAll(accessories);
     copy.accessoryColor = accessoryColor;
+    copy.followsHero = followsHero;
     return copy;
   }
 

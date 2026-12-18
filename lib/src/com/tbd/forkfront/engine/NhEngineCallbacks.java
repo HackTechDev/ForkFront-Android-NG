@@ -34,6 +34,9 @@ public final class NhEngineCallbacks implements NH_Handler {
    */
   private static final int GAME_OVER_TEXT = 0x105;
 
+  /** The best scores, after the game over text (NHW_SCORES_TEXT in winandroid.c). */
+  private static final int SCORES_TEXT = 0x106;
+
   private final Application mApp;
   private final WindowRegistry mWindows;
   private final ActivityScope mScope;
@@ -245,11 +248,19 @@ public final class NhEngineCallbacks implements NH_Handler {
 
       case 5: // #define NHW_TEXT 5
       case GAME_OVER_TEXT:
+      case SCORES_TEXT:
         mScope.runOnActivity(
             () -> {
               AppCompatActivity activity = mScope.getActivity();
               if (activity != null) {
-                mWindows.add(new NHW_Text(wid, activity, mIO, type == GAME_OVER_TEXT));
+                mWindows.add(
+                    new NHW_Text(
+                        wid,
+                        activity,
+                        mIO,
+                        type == GAME_OVER_TEXT
+                            ? NHW_Text.STYLE_GAME_OVER
+                            : type == SCORES_TEXT ? NHW_Text.STYLE_SCORES : NHW_Text.STYLE_PLAIN));
               }
             });
         break;

@@ -186,6 +186,7 @@
     <string name="answer_none">Aucun</string>
     <string name="answer_menu">Menu</string>
     <string name="game_over">Fin de partie</string>
+    <string name="best_scores">Meilleurs scores</string>
     <string name="messages_history">Derniers messages</string>
     <string name="messages_none">Pas encore de message</string>
     <string name="layout_draft_pending">Les modifications de l\'affichage ne sont pas enregistrées</string>

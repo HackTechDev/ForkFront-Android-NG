@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The best scores, after the game over page. Same ids as textwindow.xml -->
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:clickable="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:accessibilityHeading="true"
+        android:letterSpacing="0.15"
+        android:padding="12dp"
+        android:shadowColor="?attr/colorTertiary"
+        android:shadowRadius="16"
+        android:text="@string/best_scores"
+        android:textAllCaps="true"
+        android:textAppearance="?attr/textAppearanceHeadlineMedium"
+        android:textColor="?attr/colorTertiary" />
+
+    <View
+        android:layout_width="120dp"
+        android:layout_height="2dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="12dp"
+        android:background="?attr/colorPrimary" />
+
+    <!-- The lines are laid out in columns: monospace, and scrolled sideways -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.tbd.forkfront.window.text.NH_TextView
+                android:id="@+id/text_view"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="#00000000"
+                android:fontFamily="monospace"
+                android:lineSpacingMultiplier="1.15"
+                android:maxLength="999999"
+                android:padding="8dp"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="12sp" />
+        </HorizontalScrollView>
+    </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_close"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="@string/answer_continue" />
+</LinearLayout>

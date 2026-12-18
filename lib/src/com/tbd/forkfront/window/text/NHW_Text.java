@@ -25,17 +25,24 @@ public class NHW_Text extends AbstractNhWindow {
   SpannableStringBuilder mBuilder;
   private NHW_TextFragment mFragment;
 
+  public static final int STYLE_PLAIN = 0;
+
   /** The text that ends the game: a page of its own, in the colours of the theme. */
-  private final boolean mGameOver;
+  public static final int STYLE_GAME_OVER = 1;
+
+  /** The best scores, after the game over text: the same kind of page. */
+  public static final int STYLE_SCORES = 2;
+
+  private final int mStyle;
 
   public NHW_Text(int wid, AppCompatActivity context, EngineCommandSender io) {
-    this(wid, context, io, false);
+    this(wid, context, io, STYLE_PLAIN);
   }
 
-  public NHW_Text(int wid, AppCompatActivity context, EngineCommandSender io, boolean gameOver) {
+  public NHW_Text(int wid, AppCompatActivity context, EngineCommandSender io, int style) {
     super(wid, context, io);
     mBuilder = new SpannableStringBuilder();
-    mGameOver = gameOver;
+    mStyle = style;
   }
 
   @Override
@@ -53,7 +60,14 @@ public class NHW_Text extends AbstractNhWindow {
   public void printString(int attr, String str, int append, int color) {
     boolean first = mBuilder.length() == 0;
     if (!first) mBuilder.append('\n');
-    if (mGameOver && first) {
+    if (mStyle == STYLE_SCORES && (attr & TextAttr.ATTR_BOLD) != 0) {
+      // The entry of the game that just ended
+      int start = mBuilder.length();
+      mBuilder.append(str);
+      int color0 = ThemeUtils.resolveColor(mContext, R.attr.colorPrimary, R.color.md_theme_primary);
+      mBuilder.setSpan(new ForegroundColorSpan(color0), start, mBuilder.length(), 0);
+      mBuilder.setSpan(new StyleSpan(Typeface.BOLD), start, mBuilder.length(), 0);
+    } else if (mStyle == STYLE_GAME_OVER && first) {
       // "Goodbye <name> the <role>...": the heading of the page
       int start = mBuilder.length();
       mBuilder.append(str);
@@ -152,7 +166,9 @@ public class NHW_Text extends AbstractNhWindow {
         @Nullable Bundle savedInstanceState) {
       View root =
           inflater.inflate(
-              mParent.mGameOver ? R.layout.game_over_window : R.layout.textwindow,
+              mParent.mStyle == STYLE_GAME_OVER
+                  ? R.layout.game_over_window
+                  : mParent.mStyle == STYLE_SCORES ? R.layout.scores_window : R.layout.textwindow,
               container,
               false);
       NH_TextView textView = root.findViewById(R.id.text_view);

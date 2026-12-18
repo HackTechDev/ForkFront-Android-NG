@@ -249,6 +249,11 @@ public class WidgetLayout extends FrameLayout {
     }
   }
 
+  /** Whether an edit of this orientation was left without Save or Discard. */
+  public boolean hasDraft() {
+    return getPrefs().getInt(buildPrefix(DRAFT_PREFIX, getLayoutKey()) + "widget_count", 0) > 0;
+  }
+
   public void enterEditMode() {
     String layoutKey = getLayoutKey();
     android.content.SharedPreferences prefs = getPrefs();

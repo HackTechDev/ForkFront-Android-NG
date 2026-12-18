@@ -184,6 +184,8 @@
     <string name="answer_none">None</string>
     <string name="answer_menu">Menu</string>
     <string name="game_over">Game over</string>
+    <string name="layout_draft_pending">The changes to the overlay were not saved</string>
+    <string name="layout_draft_resume">Resume</string>
     <string name="question_really">Really</string>
     <string name="more">--More--</string>
     <string name="more_count">--More (%1$d)--</string>

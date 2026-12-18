@@ -644,4 +644,23 @@
     <string name="look_biohacker">Biohacker</string>
     <string name="look_enforcer">Flic</string>
     <string name="look_idol">Idole</string>
+    <string name="look_netrunner_f">Netrunneuse</string>
+    <string name="look_technomancer_f">Technomancienne</string>
+    <string name="look_biohacker_f">Biohackeuse</string>
+    <string name="look_neon_geisha">Geisha néon</string>
+    <string name="look_mercenary">Mercenaire</string>
+    <string name="look_rocker">Rockeur</string>
+    <string name="look_rocker_f">Rockeuse</string>
+    <string name="look_street_medic">Médecin de rue</string>
+    <string name="look_chrome_hacker">Hackeur chrome</string>
+    <string name="look_chrome_hacker_f">Hackeuse chrome</string>
+    <string name="look_yakuza">Yakuza</string>
+    <string name="look_pilot">Pilote</string>
+    <string name="look_fallen_angel">Ange déchu</string>
+    <string name="look_fallen_angel_f">Ange déchue</string>
+    <string name="look_alley_gang">Gang des ruelles</string>
+    <string name="look_android">Androïde</string>
+    <string name="hero_look_feminine">Féminin</string>
+    <string name="hero_look_masculine">Masculin</string>
+    <string name="hero_look_other_sex_applied">Apparence mise sur la tuile de l\'autre sexe : enregistrez pour la garder.</string>
 </resources>

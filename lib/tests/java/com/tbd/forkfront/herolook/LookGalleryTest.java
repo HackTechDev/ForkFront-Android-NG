@@ -29,4 +29,12 @@ public class LookGalleryTest {
       if (look.blink == TileRecolor.BLINK_ACCESSORIES) assertTrue(look.blinks());
     }
   }
+
+  @Test
+  public void twentyStylesWithBothNames() {
+    assertEquals(20, LookGallery.STYLES.length);
+    for (LookGallery.Style style : LookGallery.STYLES) {
+      assertTrue(style.name != 0 && style.feminine != 0);
+    }
+  }
 }

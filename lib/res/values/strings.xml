@@ -624,4 +624,23 @@
     <string name="look_biohacker">Biohacker</string>
     <string name="look_enforcer">Enforcer</string>
     <string name="look_idol">Idol</string>
+    <string name="look_netrunner_f">Netrunner</string>
+    <string name="look_technomancer_f">Technomancer</string>
+    <string name="look_biohacker_f">Biohacker</string>
+    <string name="look_neon_geisha">Neon geisha</string>
+    <string name="look_mercenary">Mercenary</string>
+    <string name="look_rocker">Rocker</string>
+    <string name="look_rocker_f">Rocker</string>
+    <string name="look_street_medic">Street medic</string>
+    <string name="look_chrome_hacker">Chrome hacker</string>
+    <string name="look_chrome_hacker_f">Chrome hacker</string>
+    <string name="look_yakuza">Yakuza</string>
+    <string name="look_pilot">Pilot</string>
+    <string name="look_fallen_angel">Fallen angel</string>
+    <string name="look_fallen_angel_f">Fallen angel</string>
+    <string name="look_alley_gang">Alley gang</string>
+    <string name="look_android">Android</string>
+    <string name="hero_look_feminine">Female</string>
+    <string name="hero_look_masculine">Male</string>
+    <string name="hero_look_other_sex_applied">Look put on the tile of the other sex: save it to keep it.</string>
 </resources>

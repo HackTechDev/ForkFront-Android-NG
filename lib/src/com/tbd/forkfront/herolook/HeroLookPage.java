@@ -21,6 +21,8 @@ import com.tbd.forkfront.R;
 import com.tbd.forkfront.ui.FullScreenPage;
 import com.tbd.forkfront.window.map.NHW_Map;
 import com.tbd.forkfront.window.map.Tileset;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.List;
 import java.util.Locale;
 
@@ -44,6 +46,10 @@ public class HeroLookPage {
   private final int[] mPixels;
   private final List<Integer> mColors;
   private final Dialog mDialog;
+  // Earlier looks, for Undo, and the looks Undo left, for Redo
+  private final Deque<TileRecolor> mUndo = new ArrayDeque<>();
+  private final Deque<TileRecolor> mRedo = new ArrayDeque<>();
+  private MaterialToolbar mToolbar;
   private TileRecolor mRecolor;
   private ImageView mAfter;
   private LinearLayout mColorRow;
@@ -81,8 +87,17 @@ public class HeroLookPage {
 
   private void show(Bitmap original) {
     mDialog.setContentView(R.layout.hero_look);
-    MaterialToolbar toolbar = mDialog.findViewById(R.id.hero_look_toolbar);
-    toolbar.setNavigationOnClickListener(v -> mDialog.dismiss());
+    mToolbar = mDialog.findViewById(R.id.hero_look_toolbar);
+    mToolbar.setNavigationOnClickListener(v -> mDialog.dismiss());
+    mToolbar.inflateMenu(R.menu.hero_look);
+    mToolbar.setOnMenuItemClickListener(
+        item -> {
+          int id = item.getItemId();
+          if (id == R.id.hero_look_undo) step(mUndo, mRedo);
+          else if (id == R.id.hero_look_redo) step(mRedo, mUndo);
+          else return false;
+          return true;
+        });
 
     ImageView before = mDialog.findViewById(R.id.hero_look_before);
     before.setImageDrawable(pixelated(original));
@@ -103,14 +118,26 @@ public class HeroLookPage {
           mRecolor.brightness = mBrightness.getValue() / 100f;
           updatePreview();
         };
-    mHue.addOnChangeListener(changed);
-    mSaturation.addOnChangeListener(changed);
-    mBrightness.addOnChangeListener(changed);
+    Slider.OnSliderTouchListener touched =
+        new Slider.OnSliderTouchListener() {
+          @Override
+          public void onStartTrackingTouch(Slider slider) {
+            remember();
+          }
+
+          @Override
+          public void onStopTrackingTouch(Slider slider) {}
+        };
+    for (Slider slider : new Slider[] {mHue, mSaturation, mBrightness}) {
+      slider.addOnChangeListener(changed);
+      slider.addOnSliderTouchListener(touched);
+    }
 
     mDialog
         .findViewById(R.id.hero_look_reset)
         .setOnClickListener(
             v -> {
+              remember();
               mRecolor = new TileRecolor();
               updateAll();
             });
@@ -121,7 +148,28 @@ public class HeroLookPage {
     mDialog.show();
   }
 
+  /** Keeps the look as it is, before a change. */
+  private void remember() {
+    mUndo.push(mRecolor.copy());
+    mRedo.clear();
+    updateMenu();
+  }
+
+  /** Undo, or Redo with the deques swapped. */
+  private void step(Deque<TileRecolor> from, Deque<TileRecolor> to) {
+    if (from.isEmpty()) return;
+    to.push(mRecolor);
+    mRecolor = from.pop();
+    updateAll();
+  }
+
+  private void updateMenu() {
+    mToolbar.getMenu().findItem(R.id.hero_look_undo).setEnabled(!mUndo.isEmpty());
+    mToolbar.getMenu().findItem(R.id.hero_look_redo).setEnabled(!mRedo.isEmpty());
+  }
+
   private void updateAll() {
+    updateMenu();
     mHue.setValue(snap(mRecolor.hue, -180, 180));
     mSaturation.setValue(snap(mRecolor.saturation * 100f, 0, 200));
     mBrightness.setValue(snap(mRecolor.brightness * 100f, -100, 100));
@@ -187,6 +235,7 @@ public class HeroLookPage {
       builder.setNeutralButton(
           R.string.hero_look_original,
           (d, w) -> {
+            remember();
             mRecolor.replacements.remove(original);
             updateColors();
             updatePreview();
@@ -203,6 +252,7 @@ public class HeroLookPage {
       swatch.setContentDescription(String.format(Locale.ROOT, "#%06X", rgb));
       swatch.setOnClickListener(
           v -> {
+            remember();
             mRecolor.replacements.put(original, rgb);
             updateColors();
             updatePreview();

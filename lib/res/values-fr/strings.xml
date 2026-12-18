@@ -598,4 +598,6 @@
     <string name="hero_look_failed">L\'apparence n\'a pas pu être enregistrée.</string>
     <string name="hero_look_no_tiles">Choisissez un jeu de tuiles dans les réglages : le mode texte n\'a pas d\'images.</string>
     <string name="hero_look_no_hero">Le héros n\'est pas sur la carte.</string>
+    <string name="hero_look_undo">Annuler</string>
+    <string name="hero_look_redo">Rétablir</string>
 </resources>

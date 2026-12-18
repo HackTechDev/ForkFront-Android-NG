@@ -97,6 +97,8 @@ public final class NhEngineCallbacks implements NH_Handler {
   @Override
   public void setLastUsername(String username) {
     mPrefs.setLastUsername(username);
+    NHW_Map map = mMapProvider.get();
+    if (map != null) map.setPlayer(username);
   }
 
   @MainThread

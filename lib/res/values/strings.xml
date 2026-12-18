@@ -598,4 +598,5 @@
     <string name="hero_look_paste">Paste a look code</string>
     <string name="hero_look_copied">Code copied: paste it in a message to share the look.</string>
     <string name="hero_look_bad_code">The clipboard holds no look code.</string>
+    <string name="hero_look_only_player">Only for %1$s</string>
 </resources>

@@ -43,11 +43,13 @@ public class Tileset {
   private final LruCache<Integer, Bitmap> mTileCache;
   // Tiles whose colors the player changed, drawn instead of the tileset's
   private final Map<Integer, Bitmap> mLooks = new HashMap<>();
+  private String mPlayer;
   private final String mNamespace;
 
   public Tileset(Context context) {
     mContext = context;
     mNamespace = context.getResources().getString(R.string.namespace);
+    mPlayer = PreferenceManager.getDefaultSharedPreferences(context).getString("lastUsername", "");
     // Cache up to ~1MB of tiles (typical tile is small)
     final int maxMemory = (int) (Runtime.getRuntime().maxMemory() / 1024);
     final int cacheSize = maxMemory / 32;
@@ -145,19 +147,47 @@ public class Tileset {
     return new File(new File(mContext.getFilesDir(), LOOKS_DIR), name);
   }
 
+  /** The looks of the character being played, drawn instead of the shared ones; or null. */
+  private File getPlayerDir() {
+    if (mPlayer.isEmpty()) return null;
+    return new File(getLooksDir(), "player_" + mPlayer.replaceAll("[^A-Za-z0-9_.-]", "_"));
+  }
+
+  /** The name of the character being played, or "" before a game starts. */
+  public String getPlayer() {
+    return mPlayer;
+  }
+
+  /** Called when a game starts: each character may have looks of its own. */
+  public void setPlayer(String player) {
+    if (player == null) player = "";
+    if (player.equals(mPlayer)) return;
+    mPlayer = player;
+    mTileCache.evictAll();
+    if (mBitmap != null) loadLooks();
+  }
+
+  private static void listLooks(File dir, Map<Integer, File> files) {
+    File[] list = dir != null ? dir.listFiles() : null;
+    if (list == null) return;
+    for (File file : list) {
+      String name = file.getName();
+      if (!file.isFile() || !name.matches("\\d+\\.json")) continue;
+      files.put(Integer.parseInt(name.substring(0, name.length() - 5)), file);
+    }
+  }
+
   private void loadLooks() {
     mLooks.clear();
-    File[] files = getLooksDir().listFiles();
-    if (files == null) return;
-    for (File file : files) {
-      String name = file.getName();
-      if (!name.endsWith(".json")) continue;
+    Map<Integer, File> files = new HashMap<>();
+    listLooks(getLooksDir(), files);
+    listLooks(getPlayerDir(), files);
+    for (Map.Entry<Integer, File> e : files.entrySet()) {
       try {
-        int tile = Integer.parseInt(name.substring(0, name.length() - 5));
-        Bitmap look = render(tile, TileRecolor.fromJson(readText(file)));
-        if (look != null) mLooks.put(tile, look);
-      } catch (Exception e) {
-        Log.print("Cannot read " + file + ": " + e);
+        Bitmap look = render(e.getKey(), TileRecolor.fromJson(readText(e.getValue())));
+        if (look != null) mLooks.put(e.getKey(), look);
+      } catch (Exception ex) {
+        Log.print("Cannot read " + e.getValue() + ": " + ex);
       }
     }
   }
@@ -181,43 +211,61 @@ public class Tileset {
     return original;
   }
 
-  /** The changes kept for a tile of this tileset; none if there are not any. */
+  /** The look of a tile as it is drawn: the character's own, or else the shared one. */
   public TileRecolor getLook(int tile) {
-    File file = new File(getLooksDir(), tile + ".json");
-    if (file.isFile()) {
-      try {
-        return TileRecolor.fromJson(readText(file));
-      } catch (Exception e) {
-        Log.print("Cannot read " + file + ": " + e);
-      }
-    }
-    return new TileRecolor();
+    TileRecolor look = readLook(getPlayerDir(), tile);
+    if (look == null) look = readLook(getLooksDir(), tile);
+    return look != null ? look : new TileRecolor();
   }
 
-  /** Keeps the changes of a tile, or forgets them if there are none. */
-  public boolean setLook(int tile, TileRecolor recolor) {
-    File dir = getLooksDir();
+  /** Whether the character being played has a look of its own for this tile. */
+  public boolean hasPlayerLook(int tile) {
+    File dir = getPlayerDir();
+    return dir != null && new File(dir, tile + ".json").isFile();
+  }
+
+  private static TileRecolor readLook(File dir, int tile) {
+    if (dir == null) return null;
+    File file = new File(dir, tile + ".json");
+    if (!file.isFile()) return null;
+    try {
+      return TileRecolor.fromJson(readText(file));
+    } catch (Exception e) {
+      Log.print("Cannot read " + file + ": " + e);
+      return null;
+    }
+  }
+
+  /**
+   * Keeps the changes of a tile, for the character being played or for all, or forgets them if
+   * there are none.
+   */
+  public boolean setLook(int tile, TileRecolor recolor, boolean forPlayer) {
+    File dir = forPlayer ? getPlayerDir() : getLooksDir();
+    if (dir == null) return false;
     File file = new File(dir, tile + ".json");
     mTileCache.remove(tile);
     if (recolor.isIdentity()) {
-      mLooks.remove(tile);
-      return !file.exists() || file.delete();
+      if (file.exists() && !file.delete()) return false;
+    } else {
+      // The engine's umask applies to the whole process: a folder made now cannot be entered
+      // until it is made executable, so they are made one at a time
+      File root = new File(mContext.getFilesDir(), LOOKS_DIR);
+      for (File folder : new File[] {root, getLooksDir(), dir}) {
+        if (!folder.isDirectory() && !folder.mkdir()) return false;
+        folder.setExecutable(true, true);
+      }
+      try (OutputStream out = new FileOutputStream(file)) {
+        out.write(recolor.toJson().getBytes(StandardCharsets.UTF_8));
+      } catch (Exception e) {
+        Log.print("Cannot write " + file + ": " + e);
+        return false;
+      }
     }
-    Bitmap look = render(tile, recolor);
-    if (look == null) return false;
-    // The engine's umask applies to the whole process: a folder made now cannot be entered
-    // until it is made executable, so they are made one at a time
-    for (File folder : new File[] {dir.getParentFile(), dir}) {
-      if (!folder.isDirectory() && !folder.mkdir()) return false;
-      folder.setExecutable(true, true);
-    }
-    try (OutputStream out = new FileOutputStream(file)) {
-      out.write(recolor.toJson().getBytes(StandardCharsets.UTF_8));
-    } catch (Exception e) {
-      Log.print("Cannot write " + file + ": " + e);
-      return false;
-    }
-    mLooks.put(tile, look);
+    TileRecolor look = getLook(tile);
+    Bitmap bitmap = look.isIdentity() ? null : render(tile, look);
+    if (bitmap != null) mLooks.put(tile, bitmap);
+    else mLooks.remove(tile);
     return true;
   }
 

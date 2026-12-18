@@ -618,4 +618,5 @@
     <string name="hero_look_paste">Coller un code d\'apparence</string>
     <string name="hero_look_copied">Code copié : collez-le dans un message pour partager l\'apparence.</string>
     <string name="hero_look_bad_code">Le presse-papiers ne contient pas de code d\'apparence.</string>
+    <string name="hero_look_only_player">Seulement pour %1$s</string>
 </resources>

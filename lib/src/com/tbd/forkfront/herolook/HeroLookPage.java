@@ -77,6 +77,7 @@ public class HeroLookPage {
   private int mBrushColor = PALETTE[0];
   private ImageView mAfter;
   private ImageView mOnFloor;
+  private com.google.android.material.materialswitch.MaterialSwitch mOnlyPlayer;
   private Bitmap mFloor;
   private LinearLayout mColorRow;
   private Slider mHue, mSaturation, mBrightness;
@@ -150,6 +151,14 @@ public class HeroLookPage {
     before.setImageDrawable(pixelated(original));
     mAfter = mDialog.findViewById(R.id.hero_look_after);
     mAfter.setOnTouchListener(this::onTileTouched);
+    mOnlyPlayer = mDialog.findViewById(R.id.hero_look_only_player);
+    String player = mTileset.getPlayer();
+    if (player.isEmpty()) {
+      mOnlyPlayer.setVisibility(View.GONE);
+    } else {
+      mOnlyPlayer.setText(mActivity.getString(R.string.hero_look_only_player, player));
+      mOnlyPlayer.setChecked(mTileset.hasPlayerLook(mTile));
+    }
     mOnFloor = mDialog.findViewById(R.id.hero_look_floor);
     mOnFloor.setVisibility(mFloor != null ? View.VISIBLE : View.GONE);
     mTools = mDialog.findViewById(R.id.hero_look_tools);
@@ -576,7 +585,8 @@ public class HeroLookPage {
   }
 
   private void save() {
-    if (!mTileset.setLook(mTile, mRecolor)) {
+    boolean forPlayer = mOnlyPlayer.getVisibility() == View.VISIBLE && mOnlyPlayer.isChecked();
+    if (!mTileset.setLook(mTile, mRecolor, forPlayer)) {
       Toast.makeText(mActivity, R.string.hero_look_failed, Toast.LENGTH_LONG).show();
       return;
     }

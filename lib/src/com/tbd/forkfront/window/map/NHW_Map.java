@@ -392,6 +392,12 @@ public class NHW_Map implements NH_Window {
     mViewport.resetZoom();
   }
 
+  /** The character being played, whose own looks are drawn. */
+  public void setPlayer(String player) {
+    mTileset.setPlayer(player);
+    redraw();
+  }
+
   /** Draws the map again, for instance after a tile changed. */
   public void redraw() {
     if (mUI != null) mUI.requestRedraw();

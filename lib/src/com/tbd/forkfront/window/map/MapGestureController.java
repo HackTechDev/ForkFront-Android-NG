@@ -10,6 +10,9 @@ import java.util.Arrays;
 import java.util.List;
 
 class MapGestureController {
+  /** Code sent before a square to describe: DESCRIBE_SQUARE in winandroid.c. */
+  private static final int DESCRIBE_SQUARE = 0x82;
+
   enum ZoomPanMode {
     Idle,
     Pressed,
@@ -353,8 +356,8 @@ class MapGestureController {
   }
 
   /**
-   * A long press two squares or more away from the hero describes that square, with the ; command.
-   * Next to the hero, it still runs that way.
+   * A long press two squares or more away from the hero describes that square. Next to the hero, it
+   * still runs that way.
    */
   private boolean describe(int tileX, int tileY) {
     if (mMap.mCommands.isMouseLocked() || mMap.mCommands.expectsDirection()) return false;
@@ -363,7 +366,8 @@ class MapGestureController {
     int distance =
         Math.max(Math.abs(tileX - mMap.mPlayerPos.x), Math.abs(tileY - mMap.mPlayerPos.y));
     if (distance < 2) return false;
-    mMap.mCommands.sendKeyCmd(';');
+    // The engine describes the square that follows this code, as the ; command would
+    mMap.mCommands.sendKeyCmd(DESCRIBE_SQUARE);
     mMap.mCommands.sendPosCmd(tileX, tileY);
     return true;
   }

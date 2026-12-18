@@ -359,6 +359,12 @@ public final class NhEngineCallbacks implements NH_Handler {
 
   @MainThread
   @Override
+  public void onGameStarted() {
+    mScope.runOnActivity(mWidgets::offerDraft);
+  }
+
+  @MainThread
+  @Override
   public void lockMouse() {
     mCommands.setMouseLocked(true);
     mMapInput.enterMapCursorMode();

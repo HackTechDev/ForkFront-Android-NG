@@ -76,12 +76,17 @@ public class WidgetLayoutController {
       mPrimaryWidgetLayout.loadLayout();
       mPrimaryWidgetLayout.setEditMode(isEditMode());
       wireButtons(mPrimaryWidgetLayout, (View) mPrimaryWidgetLayout.getParent());
-      if (!isEditMode() && mPrimaryWidgetLayout.hasDraft()) offerDraft(mPrimaryWidgetLayout);
     }
   }
 
-  /** The last edit was left without Save or Discard: say so, and offer to take it up again. */
-  private void offerDraft(WidgetLayout layout) {
+  /**
+   * If the last edit was left without Save or Discard, say so and offer to take it up again. Called
+   * once the game waits for its first command: before, the character picker or the questions of a
+   * new character would cover the message.
+   */
+  public void offerDraft() {
+    WidgetLayout layout = mPrimaryWidgetLayout;
+    if (layout == null || isEditMode() || !layout.hasDraft()) return;
     View frame = ((View) layout.getParent());
     Snackbar.make(frame, R.string.layout_draft_pending, 8000)
         .setAction(R.string.layout_draft_resume, v -> setEditMode(true))

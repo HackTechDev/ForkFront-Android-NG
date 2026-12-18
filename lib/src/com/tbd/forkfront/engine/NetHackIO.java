@@ -20,6 +20,9 @@ import java.util.function.Consumer;
  * the Android main UI thread using a Handler(Looper.getMainLooper()).
  */
 public class NetHackIO implements EngineCommandSender {
+  /** Whether the game has asked for a command yet. */
+  private boolean mGameStarted;
+
   private final Handler mHandler;
   private NH_Handler mNhHandler; // Not final - set via setHandler() after construction
   private final Thread mThread;
@@ -429,6 +432,11 @@ public class NetHackIO implements EngineCommandSender {
   @SuppressWarnings("unused")
   private int receivePosKeyCmd(int lockMouse, int[] pos) {
     incReady();
+
+    if (!mGameStarted) {
+      mGameStarted = true;
+      mHandler.post(() -> mNhHandler.onGameStarted());
+    }
 
     if (lockMouse != 0) {
       mHandler.post(

@@ -3,6 +3,9 @@ package com.tbd.forkfront.engine;
 public interface NH_Handler {
   void lockMouse();
 
+  /** The game waits for its first command: it has really started. */
+  void onGameStarted();
+
   void setCursorPos(int wid, int x, int y);
 
   void putString(int wid, int attr, String msg, int append, int color);

@@ -6,6 +6,7 @@ import android.text.SpannableStringBuilder;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.RelativeSizeSpan;
 import android.text.style.StyleSpan;
+import android.text.style.TypefaceSpan;
 import android.view.*;
 import android.widget.ScrollView;
 import androidx.annotation.NonNull;
@@ -34,6 +35,8 @@ public class NHW_Text extends AbstractNhWindow {
   public static final int STYLE_SCORES = 2;
 
   private final int mStyle;
+
+  private static Typeface sMonoFont;
 
   public NHW_Text(int wid, AppCompatActivity context, EngineCommandSender io) {
     this(wid, context, io, STYLE_PLAIN);
@@ -79,6 +82,15 @@ public class NHW_Text extends AbstractNhWindow {
     } else {
       mBuilder.append(TextAttr.style(str, attr, color, mContext));
     }
+    if (mStyle == STYLE_SCORES) {
+      // The lines are laid out in columns. The font of the map: some phones replace even the
+      // monospace font of the system
+      if (sMonoFont == null) {
+        sMonoFont = Typeface.createFromAsset(mContext.getAssets(), "fonts/monobold.ttf");
+      }
+      mBuilder.setSpan(
+          new TypefaceSpan(sMonoFont), mBuilder.length() - str.length(), mBuilder.length(), 0);
+    }
     if (mFragment != null && mFragment.isAdded()) mFragment.updateText();
   }
 
@@ -104,6 +116,9 @@ public class NHW_Text extends AbstractNhWindow {
 
   @Override
   public void destroy() {
+    // The engine is not waiting for this window any more: no key, unlike close(). A second
+    // space would answer the next page, such as the scores after the end of the game.
+    mIsBlocking = false;
     close();
   }
 

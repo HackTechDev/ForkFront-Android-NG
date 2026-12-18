@@ -48,6 +48,7 @@
                 android:layout_height="wrap_content"
                 android:background="#00000000"
                 android:fontFamily="monospace"
+                android:scrollHorizontally="true"
                 android:lineSpacingMultiplier="1.15"
                 android:maxLength="999999"
                 android:padding="8dp"

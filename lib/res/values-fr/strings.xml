@@ -619,4 +619,8 @@
     <string name="hero_look_copied">Code copié : collez-le dans un message pour partager l\'apparence.</string>
     <string name="hero_look_bad_code">Le presse-papiers ne contient pas de code d\'apparence.</string>
     <string name="hero_look_only_player">Seulement pour %1$s</string>
+    <string name="hero_look_choose_tile">Modifier une autre tuile</string>
+    <string name="hero_look_tile_hero">Héros</string>
+    <string name="hero_look_tile_other_sex">Autre sexe</string>
+    <string name="hero_look_tile_pet">Compagnon</string>
 </resources>

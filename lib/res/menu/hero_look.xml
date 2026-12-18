@@ -12,6 +12,9 @@
         android:title="@string/hero_look_redo"
         app:showAsAction="always" />
     <item
+        android:id="@+id/hero_look_tile"
+        android:title="@string/hero_look_choose_tile" />
+    <item
         android:id="@+id/hero_look_copy"
         android:title="@string/hero_look_copy" />
     <item

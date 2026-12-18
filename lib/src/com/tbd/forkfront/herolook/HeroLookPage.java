@@ -106,14 +106,92 @@ public class HeroLookPage {
     NHW_Map map = state.getMapWindow();
     Point pos = map != null ? map.getPlayerPos() : null;
     int tile = pos != null ? map.getTileGlyph(pos.x, pos.y) : -1;
+    open(activity, state, tile);
+  }
+
+  private static void open(AppCompatActivity activity, NH_State state, int tile) {
+    Tileset tileset = state.getTileset();
+    NHW_Map map = state.getMapWindow();
+    Point pos = map != null ? map.getPlayerPos() : null;
     Bitmap original = tileset.getOriginalTile(tile);
-    if (original == null) {
+    if (original == null || pos == null) {
       Toast.makeText(activity, R.string.hero_look_no_hero, Toast.LENGTH_LONG).show();
       return;
     }
     HeroLookPage page = new HeroLookPage(activity, state, tile, original);
-    page.mFloor = tileset.getOriginalTile(floorAround(map, pos, tile));
+    page.mFloor = tileset.getOriginalTile(floorAround(map, pos, map.getTileGlyph(pos.x, pos.y)));
     page.show(original);
+  }
+
+  /** Monster tiles come first, a male then a female for each monster. */
+  private static final int MONSTER_TILES = 788;
+
+  /** The tiles that can be changed: the hero, of either sex, then the monsters on the map. */
+  private void chooseTile() {
+    NHW_Map map = mState.getMapWindow();
+    if (map == null) return;
+    Point pos = map.getPlayerPos();
+    int hero = map.getTileGlyph(pos.x, pos.y);
+    java.util.LinkedHashMap<Integer, String> tiles = new java.util.LinkedHashMap<>();
+    tiles.put(hero, mActivity.getString(R.string.hero_look_tile_hero));
+    if (hero >= 0 && hero < MONSTER_TILES) {
+      tiles.put(hero ^ 1, mActivity.getString(R.string.hero_look_tile_other_sex));
+    }
+    for (int pass = 0; pass < 2; pass++) {
+      for (int y = 0; y < NHW_Map.TileRows; y++) {
+        for (int x = 0; x < NHW_Map.TileCols; x++) {
+          int tile = map.getTileGlyph(x, y);
+          boolean pet = (map.getTileOverlay(x, y) & mTileset.OVERLAY_PET) != 0;
+          if (tile < 0 || tile >= MONSTER_TILES || tiles.containsKey(tile)) continue;
+          // The pets first
+          if (pass == 0 && pet) tiles.put(tile, mActivity.getString(R.string.hero_look_tile_pet));
+          else if (pass == 1) tiles.put(tile, "");
+        }
+      }
+    }
+
+    GridLayout grid = new GridLayout(mActivity);
+    grid.setColumnCount(4);
+    grid.setPadding(dp(16), dp(12), dp(16), 0);
+    android.widget.ScrollView scroll = new android.widget.ScrollView(mActivity);
+    scroll.addView(grid);
+    AlertDialog dialog =
+        new MaterialAlertDialogBuilder(mActivity)
+            .setTitle(R.string.hero_look_choose_tile)
+            .setView(scroll)
+            .setNegativeButton(R.string.cancel, null)
+            .create();
+    for (java.util.Map.Entry<Integer, String> e : tiles.entrySet()) {
+      Bitmap bitmap = mTileset.render(e.getKey(), mTileset.getLook(e.getKey()));
+      if (bitmap == null) continue;
+      LinearLayout cell = new LinearLayout(mActivity);
+      cell.setOrientation(LinearLayout.VERTICAL);
+      cell.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+      cell.setPadding(dp(4), dp(4), dp(4), dp(4));
+      ImageView image = new ImageView(mActivity);
+      image.setImageDrawable(pixelated(bitmap));
+      cell.addView(image, new LinearLayout.LayoutParams(dp(56), dp(56)));
+      android.widget.TextView label = new android.widget.TextView(mActivity);
+      label.setText(e.getValue());
+      label.setTextSize(11);
+      label.setGravity(android.view.Gravity.CENTER);
+      cell.addView(
+          label, new LinearLayout.LayoutParams(dp(72), LinearLayout.LayoutParams.WRAP_CONTENT));
+      cell.setContentDescription(e.getValue().isEmpty() ? "#" + e.getKey() : e.getValue());
+      cell.setClickable(true);
+      cell.setFocusable(true);
+      cell.setBackgroundResource(android.R.drawable.list_selector_background);
+      int tile = e.getKey();
+      cell.setOnClickListener(
+          v -> {
+            dialog.dismiss();
+            if (tile == mTile) return;
+            mDialog.dismiss();
+            open(mActivity, mState, tile);
+          });
+      grid.addView(cell);
+    }
+    dialog.show();
   }
 
   /** The tile seen most often around the hero: most likely the floor. */
@@ -141,6 +219,7 @@ public class HeroLookPage {
           int id = item.getItemId();
           if (id == R.id.hero_look_undo) step(mUndo, mRedo);
           else if (id == R.id.hero_look_redo) step(mRedo, mUndo);
+          else if (id == R.id.hero_look_tile) chooseTile();
           else if (id == R.id.hero_look_copy) copyCode();
           else if (id == R.id.hero_look_paste) pasteCode();
           else return false;

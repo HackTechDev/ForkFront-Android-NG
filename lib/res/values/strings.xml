@@ -599,4 +599,8 @@
     <string name="hero_look_copied">Code copied: paste it in a message to share the look.</string>
     <string name="hero_look_bad_code">The clipboard holds no look code.</string>
     <string name="hero_look_only_player">Only for %1$s</string>
+    <string name="hero_look_choose_tile">Change another tile</string>
+    <string name="hero_look_tile_hero">Hero</string>
+    <string name="hero_look_tile_other_sex">Other sex</string>
+    <string name="hero_look_tile_pet">Pet</string>
 </resources>

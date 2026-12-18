@@ -33,6 +33,19 @@ public final class TileRecolor {
   /** Colors of the tile (RGB) and what they become. */
   public final Map<Integer, Integer> replacements = new LinkedHashMap<>();
 
+  /** Accessories drawn on a square tile, found from the shape of the character. */
+  public static final String VISOR = "visor";
+
+  public static final String IMPLANT = "implant";
+  public static final String CREST = "crest";
+  public static final String CAPE = "cape";
+  public static final String[] ACCESSORIES = {VISOR, IMPLANT, CREST, CAPE};
+
+  public final java.util.Set<String> accessories = new java.util.LinkedHashSet<>();
+
+  /** Color of the accessories (RGB). */
+  public int accessoryColor = 0x00e5ff;
+
   /** Pixels drawn by hand (index in the tile, ARGB), over the other changes. */
   public final Map<Integer, Integer> pixels = new LinkedHashMap<>();
 
@@ -41,6 +54,7 @@ public final class TileRecolor {
         && saturation == 1f
         && brightness == 0f
         && replacements.isEmpty()
+        && accessories.isEmpty()
         && pixels.isEmpty();
   }
 
@@ -78,6 +92,7 @@ public final class TileRecolor {
       }
       out[i] = (p & 0xff000000) | hsvToRgb(hsv);
     }
+    if (!accessories.isEmpty()) addAccessories(pixels, out);
     for (Map.Entry<Integer, Integer> e : this.pixels.entrySet()) {
       if (e.getKey() >= 0 && e.getKey() < out.length) out[e.getKey()] = e.getValue();
     }
@@ -101,6 +116,92 @@ public final class TileRecolor {
       }
     }
     return best >= 0 ? best : p & 0xffffff;
+  }
+
+  /** Draws the accessories in out, placed from the shape of the character in the pixels. */
+  private void addAccessories(int[] pixels, int[] out) {
+    int w = (int) Math.round(Math.sqrt(pixels.length));
+    if (w * w != pixels.length) return;
+    int background = pixels[0];
+    int top = -1, bottom = -1;
+    for (int i = 0; i < pixels.length; i++) {
+      if (isBackground(pixels[i], background)) continue;
+      if (top < 0) top = i / w;
+      bottom = i / w;
+    }
+    if (top < 0) return;
+    int u = Math.max(1, w / 16);
+    int height = bottom - top + 1;
+
+    // The head: its middle, and its width a little below its top
+    int headRow = Math.min(top + 2 * u, bottom);
+    int left = w, right = -1;
+    long sum = 0;
+    int count = 0;
+    for (int y = top; y <= headRow; y++) {
+      for (int x = 0; x < w; x++) {
+        if (isBackground(pixels[y * w + x], background)) continue;
+        sum += x;
+        count++;
+        if (y == headRow) {
+          left = Math.min(left, x);
+          right = Math.max(right, x);
+        }
+      }
+    }
+    int cx = (int) (sum / count);
+    int half = Math.max(u, right >= left ? (right - left + 1) / 2 : u);
+    int eyes = top + Math.round(height * 0.27f);
+    int color = 0xff000000 | accessoryColor;
+
+    if (accessories.contains(CAPE)) {
+      // Behind the character: only where the tile shows its background
+      int shoulders = top + Math.round(height * 0.33f);
+      int dark = 0xff000000 | shade(accessoryColor, 0.45f);
+      for (int y = shoulders; y <= bottom - u && y < w; y++) {
+        float t = (y - shoulders) / (float) Math.max(1, bottom - shoulders);
+        int capeHalf = half + u + Math.round(t * 2 * u);
+        for (int x = cx - capeHalf; x <= cx + capeHalf; x++) {
+          if (x >= 0 && x < w && isBackground(pixels[y * w + x], background)) {
+            out[y * w + x] = dark;
+          }
+        }
+      }
+    }
+    if (accessories.contains(CREST)) {
+      for (int y = Math.max(0, top - 2 * u); y < top + u; y++) {
+        for (int x = cx - u / 2; x < cx - u / 2 + u; x++) {
+          if (x >= 0 && x < w) out[y * w + x] = color;
+        }
+      }
+    }
+    if (accessories.contains(VISOR)) {
+      for (int y = eyes; y < eyes + u && y < w; y++) {
+        for (int x = Math.max(0, cx - half); x <= Math.min(w - 1, cx + half); x++) {
+          out[y * w + x] = color;
+        }
+      }
+    }
+    if (accessories.contains(IMPLANT)) {
+      int light = 0xff000000 | shade(accessoryColor, -0.5f);
+      int x0 = Math.min(w - u, cx + half - u);
+      for (int y = eyes + u; y < eyes + 2 * u && y < w; y++) {
+        for (int x = x0; x < x0 + u; x++) if (x >= 0) out[y * w + x] = light;
+      }
+    }
+  }
+
+  /** Darker (amount above 0) or toward white (below 0). */
+  static int shade(int rgb, float amount) {
+    float[] hsv = new float[3];
+    rgbToHsv(rgb, hsv);
+    if (amount >= 0) {
+      hsv[2] *= 1f - amount;
+    } else {
+      hsv[1] *= 1f + amount;
+      hsv[2] += (1f - hsv[2]) * -amount;
+    }
+    return hsvToRgb(hsv);
   }
 
   /** The changed pixels with the tile's background made transparent, for drawing on a floor. */
@@ -180,6 +281,10 @@ public final class TileRecolor {
       drawn.put(new JSONArray().put(e.getKey()).put(e.getValue()));
     }
     json.put("pixels", drawn);
+    JSONArray worn = new JSONArray();
+    for (String a : accessories) worn.put(a);
+    json.put("accessories", worn);
+    json.put("accessoryColor", accessoryColor);
     return json.toString();
   }
 
@@ -194,6 +299,11 @@ public final class TileRecolor {
       JSONArray pair = list.getJSONArray(i);
       recolor.replacements.put(pair.getInt(0) & 0xffffff, pair.getInt(1) & 0xffffff);
     }
+    JSONArray worn = json.optJSONArray("accessories");
+    for (int i = 0; worn != null && i < worn.length(); i++) {
+      recolor.accessories.add(worn.getString(i));
+    }
+    recolor.accessoryColor = json.optInt("accessoryColor", recolor.accessoryColor) & 0xffffff;
     JSONArray drawn = json.optJSONArray("pixels");
     for (int i = 0; drawn != null && i < drawn.length(); i++) {
       JSONArray pair = drawn.getJSONArray(i);
@@ -209,6 +319,8 @@ public final class TileRecolor {
     copy.brightness = brightness;
     copy.replacements.putAll(replacements);
     copy.pixels.putAll(pixels);
+    copy.accessories.addAll(accessories);
+    copy.accessoryColor = accessoryColor;
     return copy;
   }
 

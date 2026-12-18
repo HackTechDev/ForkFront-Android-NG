@@ -623,4 +623,10 @@
     <string name="hero_look_tile_hero">Héros</string>
     <string name="hero_look_tile_other_sex">Autre sexe</string>
     <string name="hero_look_tile_pet">Compagnon</string>
+    <string name="hero_look_accessories">Accessoires</string>
+    <string name="hero_look_visor">Visière</string>
+    <string name="hero_look_implant">Implant</string>
+    <string name="hero_look_crest">Crête</string>
+    <string name="hero_look_cape">Cape</string>
+    <string name="hero_look_accessory_color">Couleur des accessoires</string>
 </resources>

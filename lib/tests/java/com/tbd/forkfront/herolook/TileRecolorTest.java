@@ -108,4 +108,31 @@ public class TileRecolorTest {
     assertEquals(WHITE, out[1]);
     assertEquals(RED, out[2]);
   }
+
+  /** A 16 by 16 tile with a red figure in columns 6 to 9, rows 4 to 15. */
+  private static int[] figure() {
+    int[] pixels = new int[256];
+    java.util.Arrays.fill(pixels, BLACK);
+    for (int y = 4; y < 16; y++) for (int x = 6; x < 10; x++) pixels[y * 16 + x] = RED;
+    return pixels;
+  }
+
+  @Test
+  public void crestGoesAboveTheHead() {
+    TileRecolor recolor = new TileRecolor();
+    recolor.accessories.add(TileRecolor.CREST);
+    int[] out = recolor.apply(figure());
+    assertEquals(0xff00e5ff, out[2 * 16 + 7]);
+    assertEquals(BLACK, out[2 * 16 + 2]);
+  }
+
+  @Test
+  public void capeStaysBehindTheFigure() {
+    TileRecolor recolor = new TileRecolor();
+    recolor.accessories.add(TileRecolor.CAPE);
+    int[] out = recolor.apply(figure());
+    assertEquals(RED, out[10 * 16 + 7]);
+    assertTrue(out[10 * 16 + 4] != BLACK);
+    assertEquals(BLACK, out[1 * 16 + 4]);
+  }
 }

@@ -603,4 +603,10 @@
     <string name="hero_look_tile_hero">Hero</string>
     <string name="hero_look_tile_other_sex">Other sex</string>
     <string name="hero_look_tile_pet">Pet</string>
+    <string name="hero_look_accessories">Accessories</string>
+    <string name="hero_look_visor">Visor</string>
+    <string name="hero_look_implant">Implant</string>
+    <string name="hero_look_crest">Crest</string>
+    <string name="hero_look_cape">Cape</string>
+    <string name="hero_look_accessory_color">Color of the accessories</string>
 </resources>

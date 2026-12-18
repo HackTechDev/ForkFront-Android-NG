@@ -59,6 +59,13 @@ public class HeroLookPage {
     {0x76ff03, 0xc6ff00, 0x00e676, 0xffea00}
   };
 
+  private static final int[] ACCESSORY_NAMES = {
+    R.string.hero_look_visor,
+    R.string.hero_look_implant,
+    R.string.hero_look_crest,
+    R.string.hero_look_cape
+  };
+
   private final AppCompatActivity mActivity;
   private final NH_State mState;
   private final Tileset mTileset;
@@ -72,6 +79,7 @@ public class HeroLookPage {
   private final Deque<TileRecolor> mRedo = new ArrayDeque<>();
   private MaterialToolbar mToolbar;
   private TileRecolor mRecolor;
+  private LinearLayout mAccessoryRow;
   private com.google.android.material.button.MaterialButtonToggleGroup mTools;
   private View mBrush;
   private int mBrushColor = PALETTE[0];
@@ -254,6 +262,7 @@ public class HeroLookPage {
                 }));
     updateBrush();
     mColorRow = mDialog.findViewById(R.id.hero_look_colors);
+    mAccessoryRow = mDialog.findViewById(R.id.hero_look_accessories);
     mHue = mDialog.findViewById(R.id.hero_look_hue);
     mSaturation = mDialog.findViewById(R.id.hero_look_saturation);
     mBrightness = mDialog.findViewById(R.id.hero_look_brightness);
@@ -478,7 +487,46 @@ public class HeroLookPage {
     mSaturation.setValue(snap(mRecolor.saturation * 100f, 0, 200));
     mBrightness.setValue(snap(mRecolor.brightness * 100f, -100, 100));
     updateColors();
+    updateAccessories();
     updatePreview();
+  }
+
+  private void updateAccessories() {
+    mAccessoryRow.removeAllViews();
+    for (int i = 0; i < TileRecolor.ACCESSORIES.length; i++) {
+      String accessory = TileRecolor.ACCESSORIES[i];
+      com.google.android.material.chip.Chip chip =
+          new com.google.android.material.chip.Chip(mActivity);
+      chip.setText(ACCESSORY_NAMES[i]);
+      chip.setCheckable(true);
+      chip.setChecked(mRecolor.accessories.contains(accessory));
+      chip.setOnClickListener(
+          v -> {
+            remember();
+            if (chip.isChecked()) mRecolor.accessories.add(accessory);
+            else mRecolor.accessories.remove(accessory);
+            updatePreview();
+          });
+      LinearLayout.LayoutParams params =
+          new LinearLayout.LayoutParams(
+              LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+      params.setMarginEnd(dp(8));
+      mAccessoryRow.addView(chip, params);
+    }
+    View color = swatch(mRecolor.accessoryColor, false);
+    color.setContentDescription(mActivity.getString(R.string.hero_look_accessory_color));
+    color.setOnClickListener(
+        v ->
+            pickColor(
+                mRecolor.accessoryColor,
+                null,
+                rgb -> {
+                  remember();
+                  mRecolor.accessoryColor = rgb;
+                  updateAccessories();
+                  updatePreview();
+                }));
+    mAccessoryRow.addView(color, new LinearLayout.LayoutParams(dp(36), dp(36)));
   }
 
   /** A value the slider accepts: within its range, on one of its steps. */

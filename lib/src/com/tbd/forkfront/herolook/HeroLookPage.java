@@ -81,6 +81,10 @@ public class HeroLookPage {
   private MaterialToolbar mToolbar;
   private TileRecolor mRecolor;
   private LinearLayout mAccessoryRow;
+  private LinearLayout mGallery;
+  // The tile the gallery shows its looks on: this one, or the one of the other sex
+  private int mGalleryTile;
+  private LookGallery.Style mStartStyle;
   private LinearLayout mBlinkRow;
   // The picture shown, for a blinking look
   private int mFrame;
@@ -133,6 +137,12 @@ public class HeroLookPage {
   }
 
   private static void open(AppCompatActivity activity, NH_State state, int tile) {
+    open(activity, state, tile, null);
+  }
+
+  /** Opens the page on a tile, with a look of the gallery already put on if style is not null. */
+  private static void open(
+      AppCompatActivity activity, NH_State state, int tile, LookGallery.Style style) {
     Tileset tileset = state.getTileset();
     NHW_Map map = state.getMapWindow();
     Point pos = map != null ? map.getPlayerPos() : null;
@@ -142,6 +152,7 @@ public class HeroLookPage {
       return;
     }
     HeroLookPage page = new HeroLookPage(activity, state, tile, original);
+    page.mStartStyle = style;
     page.mFloor = tileset.getOriginalTile(floorAround(map, pos, map.getTileGlyph(pos.x, pos.y)));
     page.show(original);
   }
@@ -325,8 +336,10 @@ public class HeroLookPage {
             });
     mDialog.findViewById(R.id.hero_look_save).setOnClickListener(v -> save());
 
-    LinearLayout gallery = mDialog.findViewById(R.id.hero_look_gallery);
-    for (LookGallery.Style style : LookGallery.STYLES) addStyle(gallery, style);
+    mGallery = mDialog.findViewById(R.id.hero_look_gallery);
+    mGalleryTile = mTile;
+    setupGallerySex();
+    updateGallery();
 
     LinearLayout presets = mDialog.findViewById(R.id.hero_look_presets);
     for (int i = 0; i < PRESETS.length; i++) {
@@ -349,6 +362,11 @@ public class HeroLookPage {
           updateAll();
         });
 
+    if (mStartStyle != null) {
+      remember();
+      mRecolor = mStartStyle.apply(mColors);
+      Toast.makeText(mActivity, R.string.hero_look_other_sex_applied, Toast.LENGTH_LONG).show();
+    }
     updateAll();
     FullScreenPage.apply(mDialog.getWindow(), mDialog.findViewById(R.id.hero_look_page));
     mDialog.show();
@@ -473,11 +491,81 @@ public class HeroLookPage {
     }
   }
 
-  /** A ready-made look, shown on this tile; touching it takes it, keeping drawn pixels. */
-  private void addStyle(LinearLayout row, LookGallery.Style style) {
-    TileRecolor sample = style.apply(mColors);
-    Bitmap bitmap = mTileset.render(mTile, sample);
+  private static boolean hasSex(int tile) {
+    return tile >= 0 && tile < MONSTER_TILES;
+  }
+
+  private static boolean isFemale(int tile) {
+    return hasSex(tile) && (tile & 1) == 1;
+  }
+
+  /** Female or male: the gallery shows its looks on the role's tile of that sex. */
+  private void setupGallerySex() {
+    LinearLayout row = mDialog.findViewById(R.id.hero_look_gallery_sex);
+    if (!hasSex(mTile)) {
+      row.setVisibility(View.GONE);
+      return;
+    }
+    com.google.android.material.chip.Chip female =
+        new com.google.android.material.chip.Chip(mActivity);
+    com.google.android.material.chip.Chip male =
+        new com.google.android.material.chip.Chip(mActivity);
+    female.setText(R.string.hero_look_feminine);
+    male.setText(R.string.hero_look_masculine);
+    for (com.google.android.material.chip.Chip chip :
+        new com.google.android.material.chip.Chip[] {female, male}) {
+      chip.setCheckable(true);
+      LinearLayout.LayoutParams params =
+          new LinearLayout.LayoutParams(
+              LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+      params.setMarginEnd(dp(8));
+      row.addView(chip, params);
+    }
+    Runnable checks =
+        () -> {
+          female.setChecked(isFemale(mGalleryTile));
+          male.setChecked(!isFemale(mGalleryTile));
+        };
+    female.setOnClickListener(
+        v -> {
+          mGalleryTile = mTile | 1;
+          checks.run();
+          updateGallery();
+        });
+    male.setOnClickListener(
+        v -> {
+          mGalleryTile = mTile & ~1;
+          checks.run();
+          updateGallery();
+        });
+    checks.run();
+  }
+
+  private void updateGallery() {
+    mGallery.removeAllViews();
+    List<Integer> colors = mColors;
+    if (mGalleryTile != mTile) {
+      Bitmap other = mTileset.getOriginalTile(mGalleryTile);
+      if (other == null) {
+        mGalleryTile = mTile;
+      } else {
+        int[] pixels = new int[other.getWidth() * other.getHeight()];
+        other.getPixels(pixels, 0, other.getWidth(), 0, 0, other.getWidth(), other.getHeight());
+        colors = TileRecolor.colorsOf(pixels, MAX_COLORS);
+      }
+    }
+    for (LookGallery.Style style : LookGallery.STYLES) addStyle(mGallery, style, colors);
+  }
+
+  /**
+   * A ready-made look, shown on the gallery's tile. Touching it takes it, keeping drawn pixels; on
+   * the tile of the other sex, the page moves to that tile.
+   */
+  private void addStyle(LinearLayout row, LookGallery.Style style, List<Integer> colors) {
+    int tile = mGalleryTile;
+    Bitmap bitmap = mTileset.render(tile, style.apply(colors));
     if (bitmap == null) return;
+    int name = isFemale(tile) ? style.feminine : style.name;
     LinearLayout cell = new LinearLayout(mActivity);
     cell.setOrientation(LinearLayout.VERTICAL);
     cell.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
@@ -489,14 +577,19 @@ public class HeroLookPage {
     image.setImageDrawable(pixelated(bitmap));
     cell.addView(image, new LinearLayout.LayoutParams(dp(56), dp(56)));
     android.widget.TextView label = new android.widget.TextView(mActivity);
-    label.setText(style.name);
+    label.setText(name);
     label.setTextSize(11);
     label.setGravity(android.view.Gravity.CENTER);
     cell.addView(
         label, new LinearLayout.LayoutParams(dp(84), LinearLayout.LayoutParams.WRAP_CONTENT));
-    cell.setContentDescription(mActivity.getString(style.name));
+    cell.setContentDescription(mActivity.getString(name));
     cell.setOnClickListener(
         v -> {
+          if (tile != mTile) {
+            mDialog.dismiss();
+            open(mActivity, mState, tile, style);
+            return;
+          }
           remember();
           TileRecolor look = style.apply(mColors);
           look.pixels.putAll(mRecolor.pixels);

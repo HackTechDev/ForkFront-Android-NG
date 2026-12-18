@@ -44,6 +44,8 @@
     <string name="cmd_apply_desc">Apply a tool (wands, etc.)</string>
     <string name="cmd_zap_wand">Zap Wand</string>
     <string name="cmd_zap_wand_desc">Zap a wand</string>
+    <string name="cmd_repeat">Repeat</string>
+    <string name="cmd_repeat_desc">Do the last command again</string>
     <string name="cmd_kick">Kick</string>
     <string name="cmd_kick_desc">Kick something</string>
     <string name="cmd_inventory">Inventory</string>

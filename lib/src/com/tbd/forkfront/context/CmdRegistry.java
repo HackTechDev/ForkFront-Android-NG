@@ -165,6 +165,7 @@ public class CmdRegistry {
     add("c", R.string.cmd_close_door, R.string.cmd_close_door_desc, Category.INTERACTION);
     add(",", R.string.cmd_pick_up, R.string.cmd_pick_up_desc, Category.INTERACTION);
     add("s", R.string.cmd_search, R.string.cmd_search_desc, Category.INTERACTION);
+    add(String.valueOf((char) 1), R.string.cmd_repeat, R.string.cmd_repeat_desc, Category.MISC);
     add("E", R.string.cmd_engrave, R.string.cmd_engrave_desc, Category.INTERACTION);
     add("C", R.string.cmd_call_name, R.string.cmd_call_name_desc, Category.INTERACTION);
     add("#dip", R.string.cmd_dip, R.string.cmd_dip_desc, Category.INTERACTION);

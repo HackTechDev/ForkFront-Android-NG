@@ -44,6 +44,8 @@
     <string name="cmd_apply_desc">Utiliser un outil</string>
     <string name="cmd_zap_wand">Baguette</string>
     <string name="cmd_zap_wand_desc">Utiliser une baguette</string>
+    <string name="cmd_repeat">Répéter</string>
+    <string name="cmd_repeat_desc">Refaire la dernière commande</string>
     <string name="cmd_kick">Frapper</string>
     <string name="cmd_kick_desc">Donner un coup de pied</string>
     <string name="cmd_inventory">Inventaire</string>

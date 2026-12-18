@@ -50,6 +50,15 @@ public final class TileRecolor {
   /** Color of the accessories (RGB). */
   public int accessoryColor = 0x00e5ff;
 
+  /** No blinking. */
+  public static final int BLINK_NONE = -1;
+
+  /** The accessories blink. */
+  public static final int BLINK_ACCESSORIES = -2;
+
+  /** A color of the tile (RGB) that blinks, or BLINK_NONE or BLINK_ACCESSORIES. */
+  public int blink = BLINK_NONE;
+
   /** Also drawn on the monster the hero turns into, without the drawn pixels. */
   public boolean followsHero;
 
@@ -62,11 +71,22 @@ public final class TileRecolor {
         && brightness == 0f
         && replacements.isEmpty()
         && accessories.isEmpty()
+        && blink < 0
         && pixels.isEmpty();
   }
 
   /** Returns the changed pixels; the tile itself is not changed. */
   public int[] apply(int[] pixels) {
+    return apply(pixels, 0);
+  }
+
+  /** Whether the look has a second picture, shown in turn with the first. */
+  public boolean blinks() {
+    return blink == BLINK_ACCESSORIES ? !accessories.isEmpty() : blink >= 0;
+  }
+
+  /** Picture 0, or picture 1 where the blinking part is dimmed. */
+  public int[] apply(int[] pixels, int frame) {
     int[] out = pixels.clone();
     if (isIdentity() || pixels.length == 0) return out;
     int background = pixels[0];
@@ -99,7 +119,18 @@ public final class TileRecolor {
       }
       out[i] = (p & 0xff000000) | hsvToRgb(hsv);
     }
-    if (!accessories.isEmpty()) addAccessories(pixels, out);
+    boolean dim = frame == 1 && blinks();
+    if (dim && blink >= 0) {
+      for (int i = 0; i < out.length; i++) {
+        boolean near = distance2(pixels[i], blink) <= TOLERANCE * TOLERANCE;
+        if (near && !isBackground(pixels[i], pixels[0])) {
+          out[i] = (out[i] & 0xff000000) | shade(out[i], 0.6f);
+        }
+      }
+    }
+    if (!accessories.isEmpty()) {
+      addAccessories(pixels, out, dim && blink == BLINK_ACCESSORIES ? 0.6f : 0f);
+    }
     for (Map.Entry<Integer, Integer> e : this.pixels.entrySet()) {
       if (e.getKey() >= 0 && e.getKey() < out.length) out[e.getKey()] = e.getValue();
     }
@@ -127,7 +158,7 @@ public final class TileRecolor {
   }
 
   /** Draws the accessories in out, placed from the shape of the character in the pixels. */
-  private void addAccessories(int[] pixels, int[] out) {
+  private void addAccessories(int[] pixels, int[] out, float dim) {
     int w = (int) Math.round(Math.sqrt(pixels.length));
     if (w * w != pixels.length) return;
     int background = pixels[0];
@@ -160,12 +191,13 @@ public final class TileRecolor {
     int cx = (int) (sum / count);
     int half = Math.max(u, right >= left ? (right - left + 1) / 2 : u);
     int eyes = top + Math.round(height * 0.27f);
-    int color = 0xff000000 | accessoryColor;
+    int base = shade(accessoryColor, dim);
+    int color = 0xff000000 | base;
 
     if (accessories.contains(CAPE)) {
       // Behind the character: only where the tile shows its background
       int shoulders = top + Math.round(height * 0.33f);
-      int dark = 0xff000000 | shade(accessoryColor, 0.45f);
+      int dark = 0xff000000 | shade(base, 0.45f);
       for (int y = shoulders; y <= bottom - u && y < w; y++) {
         float t = (y - shoulders) / (float) Math.max(1, bottom - shoulders);
         int capeHalf = half + u + Math.round(t * 2 * u);
@@ -191,7 +223,7 @@ public final class TileRecolor {
       }
     }
     if (accessories.contains(IMPLANT)) {
-      int light = 0xff000000 | shade(accessoryColor, -0.5f);
+      int light = 0xff000000 | (dim > 0 ? base : shade(base, -0.5f));
       int x0 = Math.min(w - u, cx + half - u);
       for (int y = eyes + u; y < eyes + 2 * u && y < w; y++) {
         for (int x = x0; x < x0 + u; x++) if (x >= 0) out[y * w + x] = light;
@@ -328,6 +360,7 @@ public final class TileRecolor {
     json.put("accessories", worn);
     json.put("accessoryColor", accessoryColor);
     json.put("followsHero", followsHero);
+    json.put("blink", blink);
     return json.toString();
   }
 
@@ -348,6 +381,8 @@ public final class TileRecolor {
     }
     recolor.accessoryColor = json.optInt("accessoryColor", recolor.accessoryColor) & 0xffffff;
     recolor.followsHero = json.optBoolean("followsHero", false);
+    recolor.blink = json.optInt("blink", BLINK_NONE);
+    if (recolor.blink >= 0) recolor.blink &= 0xffffff;
     JSONArray drawn = json.optJSONArray("pixels");
     for (int i = 0; drawn != null && i < drawn.length(); i++) {
       JSONArray pair = drawn.getJSONArray(i);
@@ -366,6 +401,7 @@ public final class TileRecolor {
     copy.accessories.addAll(accessories);
     copy.accessoryColor = accessoryColor;
     copy.followsHero = followsHero;
+    copy.blink = blink;
     return copy;
   }
 

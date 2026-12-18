@@ -197,6 +197,7 @@ public class NHW_Map implements NH_Window {
   @Override
   public void show(boolean bBlocking) {
     mIsVisible = true;
+    startAnimation();
     setBlocking(bBlocking);
     mUI.showInternal();
   }
@@ -401,9 +402,34 @@ public class NHW_Map implements NH_Window {
   /** Draws the map again, for instance after a tile changed. */
   public void redraw() {
     if (mUI != null) mUI.requestRedraw();
+    startAnimation();
+  }
+
+  private boolean mAnimating;
+  private final android.os.Handler mAnimationHandler =
+      new android.os.Handler(android.os.Looper.getMainLooper());
+
+  /** Draws the map again at each picture of the blinking looks, while there are some. */
+  private void startAnimation() {
+    if (mAnimating || !mTileset.hasAnimation()) return;
+    mAnimating = true;
+    mAnimationHandler.postDelayed(
+        new Runnable() {
+          @Override
+          public void run() {
+            if (!mTileset.hasAnimation()) {
+              mAnimating = false;
+              return;
+            }
+            if (mUI != null && mIsVisible) mUI.requestRedraw();
+            mAnimationHandler.postDelayed(this, Tileset.BLINK_MS);
+          }
+        },
+        Tileset.BLINK_MS);
   }
 
   public void updateZoomLimits() {
+    startAnimation();
     mViewport.updateZoomLimits();
   }
 

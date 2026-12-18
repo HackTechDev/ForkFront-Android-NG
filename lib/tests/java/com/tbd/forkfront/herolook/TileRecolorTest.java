@@ -145,4 +145,16 @@ public class TileRecolorTest {
     assertEquals(RED, out[8 * 16 + 6]);
     assertEquals(BLACK, out[8 * 16 + 2]);
   }
+
+  @Test
+  public void blinkingColorIsDimmedInTheSecondPicture() {
+    TileRecolor recolor = new TileRecolor();
+    recolor.blink = 0xff0000;
+    assertTrue(recolor.blinks());
+    int[] first = recolor.apply(new int[] {BLACK, RED, WHITE}, 0);
+    int[] second = recolor.apply(new int[] {BLACK, RED, WHITE}, 1);
+    assertEquals(RED, first[1]);
+    assertTrue(TileRecolor.distance2(second[1], 0x660000) <= 3);
+    assertEquals(WHITE, second[2]);
+  }
 }

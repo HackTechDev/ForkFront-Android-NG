@@ -81,6 +81,19 @@ public class HeroLookPage {
   private MaterialToolbar mToolbar;
   private TileRecolor mRecolor;
   private LinearLayout mAccessoryRow;
+  private LinearLayout mBlinkRow;
+  // The picture shown, for a blinking look
+  private int mFrame;
+  private final Runnable mBlinkTick =
+      new Runnable() {
+        @Override
+        public void run() {
+          if (!mDialog.isShowing()) return;
+          mFrame = mRecolor.blinks() ? 1 - mFrame : 0;
+          updatePreview();
+          mAfter.postDelayed(this, Tileset.BLINK_MS);
+        }
+      };
   private com.google.android.material.button.MaterialButtonToggleGroup mTools;
   private View mBrush;
   private int mBrushColor = PALETTE[0];
@@ -271,6 +284,7 @@ public class HeroLookPage {
     updateBrush();
     mColorRow = mDialog.findViewById(R.id.hero_look_colors);
     mAccessoryRow = mDialog.findViewById(R.id.hero_look_accessories);
+    mBlinkRow = mDialog.findViewById(R.id.hero_look_blink);
     mHue = mDialog.findViewById(R.id.hero_look_hue);
     mSaturation = mDialog.findViewById(R.id.hero_look_saturation);
     mBrightness = mDialog.findViewById(R.id.hero_look_brightness);
@@ -335,6 +349,7 @@ public class HeroLookPage {
     updateAll();
     FullScreenPage.apply(mDialog.getWindow(), mDialog.findViewById(R.id.hero_look_page));
     mDialog.show();
+    mAfter.postDelayed(mBlinkTick, Tileset.BLINK_MS);
   }
 
   /** Colors drawn from the choices, each one used once. */
@@ -496,6 +511,45 @@ public class HeroLookPage {
     mBrightness.setValue(snap(mRecolor.brightness * 100f, -100, 100));
     updateColors();
     updateAccessories();
+    updateBlink();
+    updatePreview();
+  }
+
+  /** None, the accessories, or one of the tile's colors. */
+  private void updateBlink() {
+    mBlinkRow.removeAllViews();
+    int[] choices = {TileRecolor.BLINK_NONE, TileRecolor.BLINK_ACCESSORIES};
+    int[] names = {R.string.hero_look_blink_none, R.string.hero_look_accessories};
+    for (int i = 0; i < choices.length; i++) {
+      int choice = choices[i];
+      com.google.android.material.chip.Chip chip =
+          new com.google.android.material.chip.Chip(mActivity);
+      chip.setText(names[i]);
+      chip.setCheckable(true);
+      chip.setChecked(mRecolor.blink == choice);
+      chip.setOnClickListener(v -> setBlink(choice));
+      LinearLayout.LayoutParams params =
+          new LinearLayout.LayoutParams(
+              LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+      params.setMarginEnd(dp(8));
+      mBlinkRow.addView(chip, params);
+    }
+    for (int color : mColors) {
+      View swatch = swatch(color, mRecolor.blink == color);
+      swatch.setContentDescription(
+          mActivity.getString(
+              R.string.hero_look_color, String.format(Locale.ROOT, "#%06X", color)));
+      swatch.setOnClickListener(v -> setBlink(color));
+      LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(36), dp(36));
+      params.setMarginEnd(dp(8));
+      mBlinkRow.addView(swatch, params);
+    }
+  }
+
+  private void setBlink(int blink) {
+    remember();
+    mRecolor.blink = blink;
+    updateBlink();
     updatePreview();
   }
 
@@ -543,7 +597,7 @@ public class HeroLookPage {
   }
 
   private void updatePreview() {
-    Bitmap tile = mTileset.render(mTile, mRecolor);
+    Bitmap tile = mTileset.render(mTile, mRecolor, mRecolor.blinks() ? mFrame : 0);
     if (tile != null) mAfter.setImageDrawable(pixelated(tile));
     if (mFloor != null && mFloor.getWidth() == mWidth && mFloor.getHeight() == mHeight) {
       Bitmap floor = mFloor.copy(Bitmap.Config.ARGB_8888, true);

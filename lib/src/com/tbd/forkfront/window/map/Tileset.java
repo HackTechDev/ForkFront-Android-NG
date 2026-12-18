@@ -44,6 +44,8 @@ public class Tileset {
   // Tiles whose colors the player changed, drawn instead of the tileset's
   // Changed on the UI thread, read by the map's drawing thread: replaced, never changed in place
   private volatile Map<Integer, Bitmap> mLooks = new HashMap<>();
+  // Second pictures of the blinking looks
+  private volatile Map<Integer, Bitmap> mBlinking = new HashMap<>();
   private String mPlayer;
 
   /** Monster tiles come first, a male then a female for each monster. */
@@ -147,6 +149,7 @@ public class Tileset {
   private void clearBitmap() {
     mTileCache.evictAll();
     mLooks = new HashMap<>();
+    mBlinking = new HashMap<>();
     mHeroLook = null;
     mFollowing.clear();
     mBitmap = null;
@@ -190,6 +193,7 @@ public class Tileset {
 
   private void loadLooks() {
     Map<Integer, Bitmap> looks = new HashMap<>();
+    Map<Integer, Bitmap> blinking = new HashMap<>();
     int heroTile = -1;
     TileRecolor heroLook = null;
     Map<Integer, File> files = new HashMap<>();
@@ -200,6 +204,8 @@ public class Tileset {
         TileRecolor recolor = TileRecolor.fromJson(readText(e.getValue()));
         Bitmap look = render(e.getKey(), recolor);
         if (look != null) looks.put(e.getKey(), look);
+        Bitmap second = recolor.blinks() ? render(e.getKey(), recolor, 1) : null;
+        if (second != null) blinking.put(e.getKey(), second);
         if (recolor.followsHero) {
           heroTile = e.getKey();
           heroLook = recolor.copy();
@@ -211,6 +217,7 @@ public class Tileset {
       }
     }
     mLooks = looks;
+    mBlinking = blinking;
     mHeroTile = heroTile;
     mHeroLook = heroLook;
     mFollowing.clear();
@@ -227,12 +234,25 @@ public class Tileset {
 
   /** The tile with the changes, or null if the tile cannot be read. */
   public Bitmap render(int tile, TileRecolor recolor) {
+    return render(tile, recolor, 0);
+  }
+
+  /** One of the two pictures of a blinking look. */
+  public Bitmap render(int tile, TileRecolor recolor, int frame) {
     Bitmap original = getOriginalTile(tile);
     if (original == null) return null;
     int[] pixels = new int[mTileW * mTileH];
     original.getPixels(pixels, 0, mTileW, 0, 0, mTileW, mTileH);
-    original.setPixels(recolor.apply(pixels), 0, mTileW, 0, 0, mTileW, mTileH);
+    original.setPixels(recolor.apply(pixels, frame), 0, mTileW, 0, 0, mTileW, mTileH);
     return original;
+  }
+
+  /** How long each picture of a blinking look stays, in milliseconds. */
+  public static final int BLINK_MS = 500;
+
+  /** Whether some looks blink: the map must then be drawn again regularly. */
+  public boolean hasAnimation() {
+    return !mBlinking.isEmpty();
   }
 
   /** The look of a tile as it is drawn: the character's own, or else the shared one. */
@@ -415,6 +435,10 @@ public class Tileset {
     if (mBitmap == null) return;
     Rect src = new Rect();
     Bitmap look = mLooks.get(glyph);
+    if (look != null && (android.os.SystemClock.uptimeMillis() / BLINK_MS) % 2 == 1) {
+      Bitmap second = mBlinking.get(glyph);
+      if (second != null) look = second;
+    }
     if (look != null) {
       src.set(0, 0, mTileW, mTileH);
       canvas.drawBitmap(look, src, dst, paint);

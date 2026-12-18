@@ -28,7 +28,9 @@ public class Tileset {
   public final int OVERLAY_OBJPILE = 0x40;
 
   private static final String LOCAL_TILESET_NAME = "custom_tileset";
-  private static final String LOOKS_DIR = "tile_looks";
+
+  /** In the app's private storage; exported with the games. */
+  public static final String LOOKS_DIR = "tile_looks";
 
   private Bitmap mBitmap;
   private Bitmap mOverlay;

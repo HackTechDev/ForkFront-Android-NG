@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import androidx.preference.PreferenceManager;
 import com.tbd.forkfront.Log;
+import com.tbd.forkfront.window.map.Tileset;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
@@ -40,6 +41,12 @@ public final class SaveTransfer {
       Pattern.compile(
           "save/[^/\\\\]+|\\d+[^/\\\\]+\\.\\d+|bon[^/\\\\]+|record|logfile|xlogfile|nhuuid"
               + "|[^/\\\\]+\\.dumplog\\.txt");
+
+  /** The tiles whose colors the player changed, by tileset and maybe by character. */
+  private static final String LOOKS = "looks/";
+
+  private static final Pattern LOOK_FILE =
+      Pattern.compile("looks/[A-Za-z0-9_.-]+(/[A-Za-z0-9_.-]+)?/\\d+\\.json");
 
   private static final Pattern SAVED_GAME = Pattern.compile("save/\\d+([^./]+)(\\.gz)?");
   private static final Pattern RUNNING_GAME = Pattern.compile("\\d+([^./]+)\\.0");
@@ -108,6 +115,14 @@ public final class SaveTransfer {
       }
       zip.closeEntry();
     }
+    File looksDir = getLooksDir(context);
+    for (String name : listLooks(looksDir)) {
+      zip.putNextEntry(new ZipEntry(LOOKS + name));
+      try (InputStream in = new FileInputStream(new File(looksDir, name))) {
+        copy(in, zip, Long.MAX_VALUE);
+      }
+      zip.closeEntry();
+    }
     zip.finish();
     zip.flush();
   }
@@ -118,6 +133,34 @@ public final class SaveTransfer {
     addGameFiles(new File(dataDir, "save"), "save/", names);
     Collections.sort(names);
     return names;
+  }
+
+  private static File getLooksDir(Context context) {
+    return new File(context.getFilesDir(), Tileset.LOOKS_DIR);
+  }
+
+  /** The files of the looks, relative to their folder. */
+  private static List<String> listLooks(File looksDir) {
+    List<String> names = new ArrayList<>();
+    addLooks(looksDir, "", names);
+    Collections.sort(names);
+    return names;
+  }
+
+  private static void addLooks(File dir, String prefix, List<String> names) {
+    File[] files = dir.listFiles();
+    if (files == null) return;
+    for (File file : files) {
+      String name = prefix + file.getName();
+      if (file.isDirectory()) addLooks(file, name + "/", names);
+      else if (LOOK_FILE.matcher(LOOKS + name).matches()) names.add(name);
+    }
+  }
+
+  private static void deleteTree(File file) {
+    File[] files = file.listFiles();
+    if (files != null) for (File f : files) deleteTree(f);
+    file.delete();
   }
 
   private static void addGameFiles(File dir, String prefix, List<String> names) {
@@ -182,7 +225,7 @@ public final class SaveTransfer {
         rename(pending, applying);
       }
       if (applying.isFile()) {
-        replaceGameFiles(applying, dataDir);
+        replaceGameFiles(applying, dataDir, getLooksDir(context));
         applying.delete();
         Log.print("Games imported");
       }
@@ -259,14 +302,28 @@ public final class SaveTransfer {
     }
   }
 
-  private static void replaceGameFiles(File source, File dataDir) throws IOException {
+  private static void replaceGameFiles(File source, File dataDir, File looksDir)
+      throws IOException {
     File tmpDir = new File(dataDir, "import.tmp");
     File tmpSaveDir = new File(tmpDir, "save");
     tmpSaveDir.mkdirs();
+    File tmpLooks = new File(looksDir.getPath() + ".tmp");
+    deleteTree(tmpLooks);
+    boolean hasLooks = false;
     List<String> names = new ArrayList<>();
     try (ZipFile zip = new ZipFile(source)) {
       for (ZipEntry entry : Collections.list(zip.entries())) {
         String name = entry.getName();
+        if (LOOK_FILE.matcher(name).matches()) {
+          File file = new File(tmpLooks, name.substring(LOOKS.length()));
+          makeDirs(file.getParentFile());
+          try (InputStream in = zip.getInputStream(entry);
+              OutputStream out = new FileOutputStream(file)) {
+            copy(in, out, MAX_SIZE);
+          }
+          hasLooks = true;
+          continue;
+        }
         if (!GAME_FILE.matcher(name).matches()) continue;
         try (InputStream in = zip.getInputStream(entry);
             OutputStream out = new FileOutputStream(new File(tmpDir, name))) {
@@ -286,6 +343,20 @@ public final class SaveTransfer {
     }
     tmpSaveDir.delete();
     tmpDir.delete();
+
+    // An export made before the looks were exported keeps the current ones
+    if (hasLooks) {
+      deleteTree(looksDir);
+      rename(tmpLooks, looksDir);
+    }
+  }
+
+  /** Folders that can be entered, whatever the engine's umask. */
+  private static void makeDirs(File dir) {
+    if (dir == null || dir.isDirectory()) return;
+    makeDirs(dir.getParentFile());
+    dir.mkdir();
+    dir.setExecutable(true, true);
   }
 
   /** Reads the whole file, which also checks that it is not damaged. */
@@ -303,7 +374,10 @@ public final class SaveTransfer {
       for (ZipEntry entry : Collections.list(zip.entries())) {
         String name = entry.getName();
         if (name.equals(INFO_ENTRY)) continue;
-        if (!GAME_FILE.matcher(name).matches()) throw new BadFileException("Unexpected " + name);
+        boolean look = LOOK_FILE.matcher(name).matches();
+        if (!look && !GAME_FILE.matcher(name).matches()) {
+          throw new BadFileException("Unexpected " + name);
+        }
         try (InputStream in = zip.getInputStream(entry)) {
           left -= copy(in, null, left);
         }

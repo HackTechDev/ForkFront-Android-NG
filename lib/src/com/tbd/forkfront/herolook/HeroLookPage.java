@@ -63,7 +63,8 @@ public class HeroLookPage {
     R.string.hero_look_visor,
     R.string.hero_look_implant,
     R.string.hero_look_crest,
-    R.string.hero_look_cape
+    R.string.hero_look_cape,
+    R.string.hero_look_halo
   };
 
   private final AppCompatActivity mActivity;

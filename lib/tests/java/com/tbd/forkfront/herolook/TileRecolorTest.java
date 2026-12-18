@@ -135,4 +135,14 @@ public class TileRecolorTest {
     assertTrue(out[10 * 16 + 4] != BLACK);
     assertEquals(BLACK, out[1 * 16 + 4]);
   }
+
+  @Test
+  public void haloSurroundsTheFigure() {
+    TileRecolor recolor = new TileRecolor();
+    recolor.accessories.add(TileRecolor.HALO);
+    int[] out = recolor.apply(figure());
+    assertTrue(out[8 * 16 + 5] != BLACK);
+    assertEquals(RED, out[8 * 16 + 6]);
+    assertEquals(BLACK, out[8 * 16 + 2]);
+  }
 }

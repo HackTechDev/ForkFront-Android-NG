@@ -39,7 +39,11 @@ public final class TileRecolor {
   public static final String IMPLANT = "implant";
   public static final String CREST = "crest";
   public static final String CAPE = "cape";
-  public static final String[] ACCESSORIES = {VISOR, IMPLANT, CREST, CAPE};
+
+  /** A neon outline around the character, drawn last. */
+  public static final String HALO = "halo";
+
+  public static final String[] ACCESSORIES = {VISOR, IMPLANT, CREST, CAPE, HALO};
 
   public final java.util.Set<String> accessories = new java.util.LinkedHashSet<>();
 
@@ -96,6 +100,7 @@ public final class TileRecolor {
     for (Map.Entry<Integer, Integer> e : this.pixels.entrySet()) {
       if (e.getKey() >= 0 && e.getKey() < out.length) out[e.getKey()] = e.getValue();
     }
+    if (accessories.contains(HALO)) addHalo(pixels, out);
     return out;
   }
 
@@ -189,6 +194,40 @@ public final class TileRecolor {
         for (int x = x0; x < x0 + u; x++) if (x >= 0) out[y * w + x] = light;
       }
     }
+  }
+
+  /** Lights the background around the character, as far as a sixteenth of the tile. */
+  private void addHalo(int[] pixels, int[] out) {
+    int w = (int) Math.round(Math.sqrt(pixels.length));
+    if (w * w != pixels.length) return;
+    int background = pixels[0];
+    boolean[] figure = new boolean[out.length];
+    for (int i = 0; i < out.length; i++) {
+      figure[i] = out[i] != pixels[i] || !isBackground(pixels[i], background);
+    }
+    int u = Math.max(1, w / 16);
+    for (int y = 0; y < w; y++) {
+      for (int x = 0; x < w; x++) {
+        int i = y * w + x;
+        if (figure[i]) continue;
+        boolean near = false;
+        for (int dy = -u; dy <= u && !near; dy++) {
+          for (int dx = -u; dx <= u && !near; dx++) {
+            int nx = x + dx, ny = y + dy;
+            near = nx >= 0 && ny >= 0 && nx < w && ny < w && figure[ny * w + nx];
+          }
+        }
+        if (near) out[i] = blend(out[i], accessoryColor, 0.7f);
+      }
+    }
+  }
+
+  /** a moved toward b (RGB) by t, keeping the alpha of a. */
+  static int blend(int a, int b, float t) {
+    int r = Math.round(((a >> 16) & 0xff) * (1 - t) + ((b >> 16) & 0xff) * t);
+    int g = Math.round(((a >> 8) & 0xff) * (1 - t) + ((b >> 8) & 0xff) * t);
+    int bl = Math.round((a & 0xff) * (1 - t) + (b & 0xff) * t);
+    return (a & 0xff000000) | r << 16 | g << 8 | bl;
   }
 
   /** Darker (amount above 0) or toward white (below 0). */

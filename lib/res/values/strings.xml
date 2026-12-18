@@ -609,4 +609,5 @@
     <string name="hero_look_crest">Crest</string>
     <string name="hero_look_cape">Cape</string>
     <string name="hero_look_accessory_color">Color of the accessories</string>
+    <string name="hero_look_halo">Halo</string>
 </resources>

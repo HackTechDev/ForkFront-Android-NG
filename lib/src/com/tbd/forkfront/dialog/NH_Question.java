@@ -139,6 +139,9 @@ public class NH_Question {
           return mRoot.getResources().getString(R.string.answer_continue);
         case '-':
           return mRoot.getResources().getString(R.string.answer_none);
+        case '\n':
+          // A message to close, such as the saved game before quitting
+          return mRoot.getResources().getString(android.R.string.ok);
         case 'm':
           // Choose with a menu: "Itemized billing? [ynq m]"
           return mRoot.getResources().getString(R.string.answer_menu);

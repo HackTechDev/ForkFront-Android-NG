@@ -72,6 +72,52 @@ class SaveTransferPreferences {
         () -> check(() -> SaveTransfer.checkBackup(context), R.string.undo_import_confirm));
     Preference undo = mFragment.findPreference("undo_import");
     if (undo != null) undo.setVisible(SaveTransfer.hasBackup(context));
+    setOnClick("restore_rescue", this::chooseRescueCopy);
+    Preference rescue = mFragment.findPreference("restore_rescue");
+    if (rescue != null) rescue.setVisible(SaveTransfer.hasRescueCopy(context));
+  }
+
+  /** Lists the rescue copies by date, then checks the chosen one like an import. */
+  private void chooseRescueCopy() {
+    Context context = mFragment.requireContext().getApplicationContext();
+    mExecutor.execute(
+        () -> {
+          SaveTransfer.Info[] infos = SaveTransfer.listRescueCopies(context);
+          mMainHandler.post(() -> showRescueCopies(infos));
+        });
+  }
+
+  private void showRescueCopies(SaveTransfer.Info[] infos) {
+    if (!mFragment.isAdded()) return;
+    Activity activity = mFragment.requireActivity();
+    Context app = activity.getApplicationContext();
+    Locale locale = activity.getResources().getConfiguration().getLocales().get(0);
+    DateFormat format = DateFormat.getDateTimeInstance(DateFormat.LONG, DateFormat.SHORT, locale);
+    java.util.List<String> labels = new java.util.ArrayList<>();
+    java.util.List<Integer> numbers = new java.util.ArrayList<>();
+    for (int i = 0; i < infos.length; i++) {
+      if (infos[i] == null) continue;
+      String characters =
+          infos[i].characters.isEmpty()
+              ? activity.getString(R.string.import_no_character)
+              : TextUtils.join(", ", infos[i].characters);
+      labels.add(format.format(infos[i].date) + "\n" + characters);
+      numbers.add(i + 1);
+    }
+    if (labels.isEmpty()) {
+      show(app, R.string.import_bad_file);
+      return;
+    }
+    new MaterialAlertDialogBuilder(activity)
+        .setTitle(R.string.pref_restore_rescue)
+        .setItems(
+            labels.toArray(new String[0]),
+            (d, which) -> {
+              int n = numbers.get(which);
+              check(() -> SaveTransfer.checkRescueCopy(app, n), R.string.rescue_confirm);
+            })
+        .setNegativeButton(R.string.cancel, null)
+        .show();
   }
 
   void destroy() {

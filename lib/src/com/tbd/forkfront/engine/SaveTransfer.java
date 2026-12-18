@@ -1,6 +1,7 @@
 package com.tbd.forkfront.engine;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import androidx.preference.PreferenceManager;
 import com.tbd.forkfront.Log;
 import java.io.File;
@@ -13,6 +14,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 import java.util.Properties;
 import java.util.Scanner;
 import java.util.TreeSet;
@@ -47,6 +49,14 @@ public final class SaveTransfer {
   private static final String PENDING = "import-pending.zip"; // To apply, after a backup
   private static final String APPLYING = "import-applying.zip"; // The backup is complete
   private static final String BACKUP = "before-import.zip";
+
+  /** Rescue copies made at start, rescue-1.zip being the newest. */
+  private static final String RESCUE = "rescue-%d.zip";
+
+  public static final int RESCUE_COUNT = 2;
+
+  /** What the games were at the last rescue copy, to make a new one only when they change. */
+  private static final String RESCUE_STATE = "rescueState";
 
   private SaveTransfer() {}
 
@@ -180,6 +190,72 @@ public final class SaveTransfer {
       // Kept for the next start if the games are being replaced
       Log.print("Import failed: " + e);
       pending.delete();
+    }
+  }
+
+  private static File rescueFile(Context context, int n) {
+    return new File(context.getFilesDir(), String.format(Locale.ROOT, RESCUE, n));
+  }
+
+  /**
+   * Keeps a copy of the games as they are before the engine starts, if they changed since the last
+   * copy. The older copy is kept too: if a game was damaged while saving, the copy before is still
+   * good.
+   */
+  public static void makeRescueCopy(Context context, File dataDir) {
+    try {
+      List<String> names = listGameFiles(dataDir);
+      boolean hasGame = false;
+      StringBuilder state = new StringBuilder();
+      for (String name : names) {
+        File file = new File(dataDir, name);
+        if (name.startsWith("save/") || RUNNING_GAME.matcher(name).matches()) hasGame = true;
+        state.append(name).append(':').append(file.length()).append(':');
+        state.append(file.lastModified()).append('\n');
+      }
+      SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
+      String hash = Integer.toHexString(state.toString().hashCode()) + "-" + state.length();
+      if (!hasGame || hash.equals(prefs.getString(RESCUE_STATE, ""))) return;
+
+      File newCopy = new File(context.getFilesDir(), "rescue.new");
+      try (FileOutputStream out = new FileOutputStream(newCopy)) {
+        export(context, dataDir, out);
+        out.getFD().sync();
+      }
+      for (int n = RESCUE_COUNT; n > 1; n--) {
+        File older = rescueFile(context, n - 1);
+        if (older.isFile()) rename(older, rescueFile(context, n));
+      }
+      rename(newCopy, rescueFile(context, 1));
+      prefs.edit().putString(RESCUE_STATE, hash).apply();
+    } catch (IOException e) {
+      Log.print("Rescue copy failed: " + e);
+    }
+  }
+
+  /** The rescue copies, newest first; null where there is none or it cannot be read. */
+  public static Info[] listRescueCopies(Context context) {
+    Info[] infos = new Info[RESCUE_COUNT];
+    for (int n = 1; n <= RESCUE_COUNT; n++) {
+      File file = rescueFile(context, n);
+      if (!file.isFile()) continue;
+      try {
+        infos[n - 1] = readInfo(context, file);
+      } catch (IOException e) {
+        infos[n - 1] = null;
+      }
+    }
+    return infos;
+  }
+
+  public static boolean hasRescueCopy(Context context) {
+    return rescueFile(context, 1).isFile();
+  }
+
+  /** Like {@link #checkImport}, for a rescue copy: 1 for the newest. */
+  public static Info checkRescueCopy(Context context, int n) throws IOException {
+    try (InputStream in = new FileInputStream(rescueFile(context, n))) {
+      return checkImport(context, in);
     }
   }
 

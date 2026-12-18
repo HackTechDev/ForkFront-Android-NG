@@ -182,6 +182,7 @@ public class UpdateAssets {
       AppCompatActivity activity = mActivityRef.get();
       if (activity != null) {
         SaveTransfer.applyPendingImport(activity.getApplicationContext(), dstPath);
+        SaveTransfer.makeRescueCopy(activity.getApplicationContext(), dstPath);
       }
 
       return dstPath;

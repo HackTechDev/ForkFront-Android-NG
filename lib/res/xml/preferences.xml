@@ -217,6 +217,11 @@
 			android:summary="@string/pref_undo_import_summary"
 			android:key="undo_import"/>
 
+		<androidx.preference.Preference
+			android:title="@string/pref_restore_rescue"
+			android:summary="@string/pref_restore_rescue_summary"
+			android:key="restore_rescue"/>
+
 	</androidx.preference.PreferenceCategory>
 
 	<androidx.preference.PreferenceCategory

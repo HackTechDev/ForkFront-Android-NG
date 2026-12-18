@@ -392,6 +392,9 @@
     <string name="export_failed">Impossible d\'exporter les parties</string>
     <string name="import_bad_file">Ce fichier n\'est pas un export valide de ce jeu</string>
     <string name="import_no_character">aucun</string>
+    <string name="pref_restore_rescue">Restaurer une copie de secours</string>
+    <string name="pref_restore_rescue_summary">Les parties telles qu\'elles étaient aux derniers lancements du jeu, si une sauvegarde est abîmée</string>
+    <string name="rescue_confirm">Copie du %1$s\nPersonnages : %2$s\n\nElle remplace toutes vos parties et vos scores, mis de côté : « Annuler le dernier import » permet de les reprendre. Le jeu redémarre.</string>
     <string name="import_title">Remplacer vos parties ?</string>
     <string name="import_confirm">Fichier du %1$s\nPersonnages : %2$s\n\nIl remplace toutes vos parties et vos scores. Ils sont mis de côté : « Annuler le dernier import » permet de les reprendre. Le jeu redémarre.</string>
     <string name="undo_import_confirm">Parties mises de côté le %1$s\nPersonnages : %2$s\n\nElles remplacent toutes vos parties et vos scores, mis de côté à leur tour. Le jeu redémarre.</string>

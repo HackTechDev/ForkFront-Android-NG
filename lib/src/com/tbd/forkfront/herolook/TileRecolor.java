@@ -190,7 +190,7 @@ public final class TileRecolor {
     }
     int cx = (int) (sum / count);
     int half = Math.max(u, right >= left ? (right - left + 1) / 2 : u);
-    int eyes = top + Math.round(height * 0.27f);
+    int eyes = top + Math.round(height * 0.18f);
     int base = shade(accessoryColor, dim);
     int color = 0xff000000 | base;
 
@@ -252,7 +252,7 @@ public final class TileRecolor {
             near = nx >= 0 && ny >= 0 && nx < w && ny < w && figure[ny * w + nx];
           }
         }
-        if (near) out[i] = blend(out[i], accessoryColor, 0.7f);
+        if (near) out[i] = blend(out[i], accessoryColor, 0.55f);
       }
     }
   }

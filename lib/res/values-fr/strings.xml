@@ -633,4 +633,15 @@
     <string name="hero_look_follows_hero">La garder en cas de transformation</string>
     <string name="hero_look_blink">Clignotement</string>
     <string name="hero_look_blink_none">Aucun</string>
+    <string name="hero_look_gallery">Galerie</string>
+    <string name="look_netrunner">Netrunner</string>
+    <string name="look_street_samurai">Samouraï des rues</string>
+    <string name="look_corpo">Corpo</string>
+    <string name="look_nomad">Nomade</string>
+    <string name="look_punk">Punk</string>
+    <string name="look_technomancer">Technomancien</string>
+    <string name="look_ghost">Fantôme</string>
+    <string name="look_biohacker">Biohacker</string>
+    <string name="look_enforcer">Flic</string>
+    <string name="look_idol">Idole</string>
 </resources>

@@ -325,6 +325,9 @@ public class HeroLookPage {
             });
     mDialog.findViewById(R.id.hero_look_save).setOnClickListener(v -> save());
 
+    LinearLayout gallery = mDialog.findViewById(R.id.hero_look_gallery);
+    for (LookGallery.Style style : LookGallery.STYLES) addStyle(gallery, style);
+
     LinearLayout presets = mDialog.findViewById(R.id.hero_look_presets);
     for (int i = 0; i < PRESETS.length; i++) {
       int[] palette = PRESETS[i];
@@ -468,6 +471,40 @@ public class HeroLookPage {
     } catch (IllegalArgumentException | org.json.JSONException e) {
       Toast.makeText(mActivity, R.string.hero_look_bad_code, Toast.LENGTH_LONG).show();
     }
+  }
+
+  /** A ready-made look, shown on this tile; touching it takes it, keeping drawn pixels. */
+  private void addStyle(LinearLayout row, LookGallery.Style style) {
+    TileRecolor sample = style.apply(mColors);
+    Bitmap bitmap = mTileset.render(mTile, sample);
+    if (bitmap == null) return;
+    LinearLayout cell = new LinearLayout(mActivity);
+    cell.setOrientation(LinearLayout.VERTICAL);
+    cell.setGravity(android.view.Gravity.CENTER_HORIZONTAL);
+    cell.setPadding(dp(4), dp(4), dp(4), dp(4));
+    cell.setBackgroundResource(android.R.drawable.list_selector_background);
+    cell.setClickable(true);
+    cell.setFocusable(true);
+    ImageView image = new ImageView(mActivity);
+    image.setImageDrawable(pixelated(bitmap));
+    cell.addView(image, new LinearLayout.LayoutParams(dp(56), dp(56)));
+    android.widget.TextView label = new android.widget.TextView(mActivity);
+    label.setText(style.name);
+    label.setTextSize(11);
+    label.setGravity(android.view.Gravity.CENTER);
+    cell.addView(
+        label, new LinearLayout.LayoutParams(dp(84), LinearLayout.LayoutParams.WRAP_CONTENT));
+    cell.setContentDescription(mActivity.getString(style.name));
+    cell.setOnClickListener(
+        v -> {
+          remember();
+          TileRecolor look = style.apply(mColors);
+          look.pixels.putAll(mRecolor.pixels);
+          look.followsHero = mRecolor.followsHero;
+          mRecolor = look;
+          updateAll();
+        });
+    row.addView(cell);
   }
 
   /** A small outlined button at the end of a row. */

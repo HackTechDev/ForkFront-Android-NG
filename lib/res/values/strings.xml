@@ -613,4 +613,15 @@
     <string name="hero_look_follows_hero">Keep it when turned into a monster</string>
     <string name="hero_look_blink">Blinking</string>
     <string name="hero_look_blink_none">None</string>
+    <string name="hero_look_gallery">Gallery</string>
+    <string name="look_netrunner">Netrunner</string>
+    <string name="look_street_samurai">Street samurai</string>
+    <string name="look_corpo">Corpo</string>
+    <string name="look_nomad">Nomad</string>
+    <string name="look_punk">Punk</string>
+    <string name="look_technomancer">Technomancer</string>
+    <string name="look_ghost">Ghost</string>
+    <string name="look_biohacker">Biohacker</string>
+    <string name="look_enforcer">Enforcer</string>
+    <string name="look_idol">Idol</string>
 </resources>

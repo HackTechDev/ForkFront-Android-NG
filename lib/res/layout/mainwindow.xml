@@ -105,6 +105,12 @@
 
             </com.tbd.forkfront.settings.WidgetLayout>
 
+            <com.tbd.forkfront.widgets.CrtEffectView
+                android:id="@+id/crt_effect"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no" />
+
             <com.tbd.forkfront.widgets.LowHealthView
                 android:id="@+id/low_health"
                 android:layout_width="match_parent"

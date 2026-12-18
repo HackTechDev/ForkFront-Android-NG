@@ -150,6 +150,13 @@
                 android:key="lowHealthAlert"/>
 
         <androidx.preference.CheckBoxPreference
+                android:title="@string/pref_crt_effect"
+                android:summary="@string/pref_crt_effect_summary"
+                android:persistent="true"
+                android:defaultValue="false"
+                android:key="crtEffect"/>
+
+        <androidx.preference.CheckBoxPreference
                 android:title="@string/pref_lock_view"
                 android:summary="@string/pref_lock_view_summary"
                 android:persistent="true"

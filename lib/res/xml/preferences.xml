@@ -13,6 +13,24 @@
 			android:entries="@array/languageNames"
 			android:entryValues="@array/languageValues"/>
 
+		<androidx.preference.ListPreference
+			android:title="@string/pref_autopickup"
+			android:summary="%s"
+			android:persistent="true"
+			android:key="autopickup_mode"
+			android:defaultValue=""
+			android:entries="@array/autopickupModeNames"
+			android:entryValues="@array/autopickupModeValues"/>
+
+		<androidx.preference.MultiSelectListPreference
+			android:title="@string/pref_autopickup_types"
+			android:summary="@string/pref_autopickup_types_summary"
+			android:persistent="true"
+			android:key="autopickup_types"
+			android:defaultValue="@array/autopickupTypesDefault"
+			android:entries="@array/autopickupTypeNames"
+			android:entryValues="@array/autopickupTypeValues"/>
+
 		<androidx.preference.PreferenceScreen
 			android:title="@string/pref_tileset"
 			android:key="tileset_screen"

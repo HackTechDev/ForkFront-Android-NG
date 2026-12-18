@@ -4,6 +4,7 @@ import android.app.Application;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModel;
 import com.tbd.forkfront.NH_State;
+import com.tbd.forkfront.settings.AutoPickup;
 import com.tbd.forkfront.settings.GameLanguage;
 import java.util.ArrayList;
 import java.util.LinkedList;
@@ -46,6 +47,7 @@ public class NetHackViewModel extends ViewModel {
 
       // Create NetHackIO with null handler initially
       GameLanguage.applyToEngine(app);
+      AutoPickup.applyToEngine(app);
       TryLevel.applyToEngine(app);
       mNetHackIO = new NetHackIO(app, null, decoder);
 

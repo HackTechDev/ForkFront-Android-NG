@@ -560,4 +560,26 @@
         <item><b>Touche Retour d\'Android</b>\nSauvegarder et quitter la partie, après confirmation</item>
         <item><b>Manette</b>\nStart ouvre le menu. Les autres boutons se choisissent dans les réglages</item>
     </string-array>
+    <string name="pref_autopickup">Ramassage automatique</string>
+    <string name="pref_autopickup_types">Objets ramassés</string>
+    <string name="pref_autopickup_types_summary">Quand le ramassage automatique est activé. S\'applique au lancement de la partie</string>
+    <string-array name="autopickupModeNames">
+        <item>Comme dans le jeu</item>
+        <item>Désactivé</item>
+        <item>Activé</item>
+    </string-array>
+    <string-array name="autopickupTypeNames">
+        <item>Or</item>
+        <item>Parchemins</item>
+        <item>Potions</item>
+        <item>Anneaux</item>
+        <item>Amulettes</item>
+        <item>Baguettes</item>
+        <item>Livres de sorts</item>
+        <item>Gemmes et pierres</item>
+        <item>Outils</item>
+        <item>Nourriture</item>
+        <item>Armures</item>
+        <item>Armes</item>
+    </string-array>
 </resources>

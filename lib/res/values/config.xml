@@ -16,6 +16,34 @@
 	<!-- Value of the engine's "language" option when the player has not chosen, if it has one -->
 	<string name="default_language" translatable="false"></string>
 	<!-- Languages offered in the settings; the setting is hidden when empty -->
+	<string-array name="autopickupModeValues" translatable="false">
+		<item></item>
+		<item>off</item>
+		<item>on</item>
+	</string-array>
+	<string-array name="autopickupTypeValues" translatable="false">
+		<item>$</item>
+		<item>\?</item>
+		<item>!</item>
+		<item>=</item>
+		<item>\"</item>
+		<item>/</item>
+		<item>+</item>
+		<item>*</item>
+		<item>(</item>
+		<item>%</item>
+		<item>[</item>
+		<item>)</item>
+	</string-array>
+	<string-array name="autopickupTypesDefault" translatable="false">
+		<item>$</item>
+		<item>\?</item>
+		<item>!</item>
+		<item>=</item>
+		<item>\"</item>
+		<item>/</item>
+		<item>+</item>
+	</string-array>
 	<string-array name="languageNames" />
 	<string-array name="languageValues" />
 </resources>

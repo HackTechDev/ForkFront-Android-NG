@@ -540,4 +540,26 @@
     </string-array>
     <!-- Filled by the apps whose theme has its own words -->
     <string-array name="help_words" />
+    <string name="pref_autopickup">Automatic pickup</string>
+    <string name="pref_autopickup_types">Objects picked up</string>
+    <string name="pref_autopickup_types_summary">When automatic pickup is on. Applies when the game starts</string>
+    <string-array name="autopickupModeNames">
+        <item>As set in the game</item>
+        <item>Off</item>
+        <item>On</item>
+    </string-array>
+    <string-array name="autopickupTypeNames">
+        <item>Gold</item>
+        <item>Scrolls</item>
+        <item>Potions</item>
+        <item>Rings</item>
+        <item>Amulets</item>
+        <item>Wands</item>
+        <item>Spellbooks</item>
+        <item>Gems and stones</item>
+        <item>Tools</item>
+        <item>Food</item>
+        <item>Armor</item>
+        <item>Weapons</item>
+    </string-array>
 </resources>

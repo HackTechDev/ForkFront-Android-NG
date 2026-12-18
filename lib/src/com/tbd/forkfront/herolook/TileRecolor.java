@@ -103,6 +103,15 @@ public final class TileRecolor {
     return best >= 0 ? best : p & 0xffffff;
   }
 
+  /** The changed pixels with the tile's background made transparent, for drawing on a floor. */
+  public int[] applyWithoutBackground(int[] pixels) {
+    int[] out = apply(pixels);
+    for (int i = 0; i < out.length; i++) {
+      if (isBackground(pixels[i], pixels[0]) && !this.pixels.containsKey(i)) out[i] = 0;
+    }
+    return out;
+  }
+
   /** The main colors of a tile (RGB), most frequent first, without its background. */
   public static List<Integer> colorsOf(int[] pixels, int max) {
     if (pixels.length == 0) return Collections.emptyList();

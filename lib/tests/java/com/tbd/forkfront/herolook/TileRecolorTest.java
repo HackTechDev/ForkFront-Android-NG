@@ -98,4 +98,14 @@ public class TileRecolorTest {
     assertEquals(BLACK, out[1]);
     assertTrue(TileRecolor.distance2(out[2], 0x00ff00) <= 3);
   }
+
+  @Test
+  public void withoutBackgroundKeepsDrawnPixels() {
+    TileRecolor recolor = new TileRecolor();
+    recolor.pixels.put(1, WHITE);
+    int[] out = recolor.applyWithoutBackground(new int[] {BLACK, BLACK, RED});
+    assertEquals(0, out[0]);
+    assertEquals(WHITE, out[1]);
+    assertEquals(RED, out[2]);
+  }
 }

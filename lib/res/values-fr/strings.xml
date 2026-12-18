@@ -613,4 +613,5 @@
     <string name="hero_look_pencil">Crayon</string>
     <string name="hero_look_eraser">Gomme</string>
     <string name="hero_look_brush">Couleur du crayon</string>
+    <string name="hero_look_on_floor">Sur le sol</string>
 </resources>

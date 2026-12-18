@@ -593,4 +593,5 @@
     <string name="hero_look_pencil">Pencil</string>
     <string name="hero_look_eraser">Eraser</string>
     <string name="hero_look_brush">Pencil color</string>
+    <string name="hero_look_on_floor">On the floor</string>
 </resources>

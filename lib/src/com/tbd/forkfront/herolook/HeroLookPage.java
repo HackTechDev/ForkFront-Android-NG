@@ -76,6 +76,8 @@ public class HeroLookPage {
   private View mBrush;
   private int mBrushColor = PALETTE[0];
   private ImageView mAfter;
+  private ImageView mOnFloor;
+  private Bitmap mFloor;
   private LinearLayout mColorRow;
   private Slider mHue, mSaturation, mBrightness;
 
@@ -108,7 +110,24 @@ public class HeroLookPage {
       Toast.makeText(activity, R.string.hero_look_no_hero, Toast.LENGTH_LONG).show();
       return;
     }
-    new HeroLookPage(activity, state, tile, original).show(original);
+    HeroLookPage page = new HeroLookPage(activity, state, tile, original);
+    page.mFloor = tileset.getOriginalTile(floorAround(map, pos, tile));
+    page.show(original);
+  }
+
+  /** The tile seen most often around the hero: most likely the floor. */
+  private static int floorAround(NHW_Map map, Point pos, int hero) {
+    java.util.Map<Integer, Integer> counts = new java.util.HashMap<>();
+    int best = -1;
+    for (int dy = -1; dy <= 1; dy++) {
+      for (int dx = -1; dx <= 1; dx++) {
+        int tile = map.getTileGlyph(pos.x + dx, pos.y + dy);
+        if (tile < 0 || tile == hero) continue;
+        int n = counts.merge(tile, 1, Integer::sum);
+        if (best < 0 || n > counts.get(best)) best = tile;
+      }
+    }
+    return best;
   }
 
   private void show(Bitmap original) {
@@ -129,6 +148,8 @@ public class HeroLookPage {
     before.setImageDrawable(pixelated(original));
     mAfter = mDialog.findViewById(R.id.hero_look_after);
     mAfter.setOnTouchListener(this::onTileTouched);
+    mOnFloor = mDialog.findViewById(R.id.hero_look_floor);
+    mOnFloor.setVisibility(mFloor != null ? View.VISIBLE : View.GONE);
     mTools = mDialog.findViewById(R.id.hero_look_tools);
     mBrush = mDialog.findViewById(R.id.hero_look_brush);
     mBrush.setOnClickListener(
@@ -328,6 +349,13 @@ public class HeroLookPage {
   private void updatePreview() {
     Bitmap tile = mTileset.render(mTile, mRecolor);
     if (tile != null) mAfter.setImageDrawable(pixelated(tile));
+    if (mFloor != null && mFloor.getWidth() == mWidth && mFloor.getHeight() == mHeight) {
+      Bitmap floor = mFloor.copy(Bitmap.Config.ARGB_8888, true);
+      Bitmap hero = Bitmap.createBitmap(mWidth, mHeight, Bitmap.Config.ARGB_8888);
+      hero.setPixels(mRecolor.applyWithoutBackground(mPixels), 0, mWidth, 0, 0, mWidth, mHeight);
+      new android.graphics.Canvas(floor).drawBitmap(hero, 0, 0, null);
+      mOnFloor.setImageDrawable(pixelated(floor));
+    }
   }
 
   private void updateColors() {

@@ -1,0 +1,213 @@
+package com.tbd.forkfront.herolook;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/**
+ * How the player changed the colors of a tile: some colors replaced by others, then hue, saturation
+ * and brightness for the whole tile. The background of the tile, the color of its top left corner,
+ * never changes. Works on ARGB pixels, so that it does not depend on Android.
+ */
+public final class TileRecolor {
+  /** How far a pixel may be from a color to be replaced with it (RGB distance). */
+  private static final int TOLERANCE = 56;
+
+  /** How far a pixel may be from the background to be left alone. */
+  private static final int BACKGROUND_TOLERANCE = 16;
+
+  /** Degrees, from -180 to 180. */
+  public float hue;
+
+  /** Factor, from 0 to 2. */
+  public float saturation = 1f;
+
+  /** From -1, black, to 1, white. */
+  public float brightness;
+
+  /** Colors of the tile (RGB) and what they become. */
+  public final Map<Integer, Integer> replacements = new LinkedHashMap<>();
+
+  public boolean isIdentity() {
+    return hue == 0f && saturation == 1f && brightness == 0f && replacements.isEmpty();
+  }
+
+  /** Returns the changed pixels; the tile itself is not changed. */
+  public int[] apply(int[] pixels) {
+    int[] out = pixels.clone();
+    if (isIdentity() || pixels.length == 0) return out;
+    int background = pixels[0];
+    float[] hsv = new float[3];
+    float[] from = new float[3];
+    float[] to = new float[3];
+    for (int i = 0; i < out.length; i++) {
+      int p = pixels[i];
+      if (isBackground(p, background)) continue;
+      rgbToHsv(p, hsv);
+      for (Map.Entry<Integer, Integer> r : replacements.entrySet()) {
+        if (distance2(p, r.getKey()) <= TOLERANCE * TOLERANCE) {
+          // Keep the shading of the pixel around the new color
+          rgbToHsv(r.getKey(), from);
+          rgbToHsv(r.getValue(), to);
+          hsv[0] = to[0];
+          hsv[1] = clamp(to[1] + hsv[1] - from[1]);
+          hsv[2] = clamp(to[2] + hsv[2] - from[2]);
+          break;
+        }
+      }
+      hsv[0] = ((hsv[0] + hue) % 360f + 360f) % 360f;
+      hsv[1] = clamp(hsv[1] * saturation);
+      if (brightness >= 0) {
+        // Toward white
+        hsv[2] += (1f - hsv[2]) * brightness;
+        hsv[1] *= 1f - brightness;
+      } else {
+        hsv[2] *= 1f + brightness;
+      }
+      out[i] = (p & 0xff000000) | hsvToRgb(hsv);
+    }
+    return out;
+  }
+
+  /** The main colors of a tile (RGB), most frequent first, without its background. */
+  public static List<Integer> colorsOf(int[] pixels, int max) {
+    if (pixels.length == 0) return Collections.emptyList();
+    int background = pixels[0];
+    Map<Integer, long[]> buckets = new LinkedHashMap<>();
+    for (int p : pixels) {
+      if (isBackground(p, background)) continue;
+      int key = ((p >> 21) & 0x7) << 6 | ((p >> 13) & 0x7) << 3 | ((p >> 5) & 0x7);
+      long[] sums = buckets.get(key);
+      if (sums == null) buckets.put(key, sums = new long[4]);
+      sums[0]++;
+      sums[1] += (p >> 16) & 0xff;
+      sums[2] += (p >> 8) & 0xff;
+      sums[3] += p & 0xff;
+    }
+    List<long[]> sorted = new ArrayList<>(buckets.values());
+    sorted.sort((a, b) -> Long.compare(b[0], a[0]));
+    List<Integer> colors = new ArrayList<>();
+    for (long[] sums : sorted) {
+      if (colors.size() >= max || sums[0] < 2) break;
+      int color =
+          (int) (sums[1] / sums[0]) << 16
+              | (int) (sums[2] / sums[0]) << 8
+              | (int) (sums[3] / sums[0]);
+      boolean near = false;
+      for (int c : colors) near |= distance2(c, color) <= TOLERANCE * TOLERANCE;
+      if (!near) colors.add(color);
+    }
+    return colors;
+  }
+
+  public String toJson() throws JSONException {
+    JSONObject json = new JSONObject();
+    json.put("hue", hue);
+    json.put("saturation", saturation);
+    json.put("brightness", brightness);
+    JSONArray list = new JSONArray();
+    for (Map.Entry<Integer, Integer> r : replacements.entrySet()) {
+      list.put(new JSONArray().put(r.getKey()).put(r.getValue()));
+    }
+    json.put("replacements", list);
+    return json.toString();
+  }
+
+  public static TileRecolor fromJson(String text) throws JSONException {
+    JSONObject json = new JSONObject(text);
+    TileRecolor recolor = new TileRecolor();
+    recolor.hue = (float) json.optDouble("hue", 0);
+    recolor.saturation = (float) json.optDouble("saturation", 1);
+    recolor.brightness = (float) json.optDouble("brightness", 0);
+    JSONArray list = json.optJSONArray("replacements");
+    for (int i = 0; list != null && i < list.length(); i++) {
+      JSONArray pair = list.getJSONArray(i);
+      recolor.replacements.put(pair.getInt(0) & 0xffffff, pair.getInt(1) & 0xffffff);
+    }
+    return recolor;
+  }
+
+  public TileRecolor copy() {
+    TileRecolor copy = new TileRecolor();
+    copy.hue = hue;
+    copy.saturation = saturation;
+    copy.brightness = brightness;
+    copy.replacements.putAll(replacements);
+    return copy;
+  }
+
+  private static boolean isBackground(int p, int background) {
+    if ((p >>> 24) < 128) return true;
+    return (background >>> 24) >= 128
+        && distance2(p, background) <= BACKGROUND_TOLERANCE * BACKGROUND_TOLERANCE;
+  }
+
+  static int distance2(int a, int b) {
+    int dr = ((a >> 16) & 0xff) - ((b >> 16) & 0xff);
+    int dg = ((a >> 8) & 0xff) - ((b >> 8) & 0xff);
+    int db = (a & 0xff) - (b & 0xff);
+    return dr * dr + dg * dg + db * db;
+  }
+
+  private static float clamp(float v) {
+    return v < 0f ? 0f : Math.min(v, 1f);
+  }
+
+  static void rgbToHsv(int rgb, float[] hsv) {
+    float r = ((rgb >> 16) & 0xff) / 255f;
+    float g = ((rgb >> 8) & 0xff) / 255f;
+    float b = (rgb & 0xff) / 255f;
+    float max = Math.max(r, Math.max(g, b));
+    float min = Math.min(r, Math.min(g, b));
+    float delta = max - min;
+    float h;
+    if (delta == 0f) h = 0f;
+    else if (max == r) h = 60f * (((g - b) / delta) % 6f);
+    else if (max == g) h = 60f * ((b - r) / delta + 2f);
+    else h = 60f * ((r - g) / delta + 4f);
+    hsv[0] = h < 0f ? h + 360f : h;
+    hsv[1] = max == 0f ? 0f : delta / max;
+    hsv[2] = max;
+  }
+
+  static int hsvToRgb(float[] hsv) {
+    float h = hsv[0], s = hsv[1], v = hsv[2];
+    float c = v * s;
+    float x = c * (1f - Math.abs((h / 60f) % 2f - 1f));
+    float m = v - c;
+    float r, g, b;
+    if (h < 60f) {
+      r = c;
+      g = x;
+      b = 0f;
+    } else if (h < 120f) {
+      r = x;
+      g = c;
+      b = 0f;
+    } else if (h < 180f) {
+      r = 0f;
+      g = c;
+      b = x;
+    } else if (h < 240f) {
+      r = 0f;
+      g = x;
+      b = c;
+    } else if (h < 300f) {
+      r = x;
+      g = 0f;
+      b = c;
+    } else {
+      r = c;
+      g = 0f;
+      b = x;
+    }
+    return Math.round((r + m) * 255f) << 16
+        | Math.round((g + m) * 255f) << 8
+        | Math.round((b + m) * 255f);
+  }
+}

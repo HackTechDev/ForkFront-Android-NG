@@ -1,0 +1,70 @@
+package com.tbd.forkfront.herolook;
+
+import static org.junit.Assert.assertArrayEquals;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
+import java.util.List;
+import org.junit.Test;
+
+public class TileRecolorTest {
+  private static final int BLACK = 0xff000000;
+  private static final int RED = 0xffff0000;
+  private static final int DARKER_RED = 0xffd00000;
+  private static final int WHITE = 0xffffffff;
+
+  @Test
+  public void identityKeepsThePixels() {
+    int[] pixels = {BLACK, RED, WHITE};
+    assertArrayEquals(pixels, new TileRecolor().apply(pixels));
+  }
+
+  @Test
+  public void hsvRoundTrip() {
+    float[] hsv = new float[3];
+    for (int rgb : new int[] {0x123456, 0xff8000, 0x00e5ff, 0x808080, 0xffffff, 0}) {
+      TileRecolor.rgbToHsv(rgb, hsv);
+      assertTrue(TileRecolor.distance2(rgb, TileRecolor.hsvToRgb(hsv)) <= 3);
+    }
+  }
+
+  @Test
+  public void replacingKeepsTheShadingAndTheBackground() {
+    TileRecolor recolor = new TileRecolor();
+    recolor.replacements.put(0xff0000, 0x0000ff);
+    int[] out = recolor.apply(new int[] {BLACK, RED, DARKER_RED, WHITE});
+    assertEquals(BLACK, out[0]);
+    assertEquals(0xff0000ff, out[1]);
+    // Darker red becomes darker blue
+    assertTrue(TileRecolor.distance2(out[2], 0x0000d0) <= 3);
+    assertEquals(0xff, out[2] >>> 24);
+    assertEquals(WHITE, out[3]);
+  }
+
+  @Test
+  public void hueTurnsEveryColorButTheBackground() {
+    TileRecolor recolor = new TileRecolor();
+    recolor.hue = 120f;
+    int[] out = recolor.apply(new int[] {BLACK, RED});
+    assertEquals(BLACK, out[0]);
+    assertEquals(0xff00ff00, out[1]);
+  }
+
+  @Test
+  public void transparentPixelsStay() {
+    TileRecolor recolor = new TileRecolor();
+    recolor.brightness = 1f;
+    int[] out = recolor.apply(new int[] {0x00000000, 0x40ff0000, RED});
+    assertEquals(0x40ff0000, out[1]);
+    assertEquals(WHITE, out[2]);
+  }
+
+  @Test
+  public void colorsOfSkipsTheBackgroundAndSortsByCount() {
+    List<Integer> colors =
+        TileRecolor.colorsOf(new int[] {BLACK, BLACK, WHITE, WHITE, RED, RED, RED, BLACK}, 8);
+    assertEquals(2, colors.size());
+    assertEquals(0xff0000, (int) colors.get(0));
+    assertEquals(0xffffff, (int) colors.get(1));
+  }
+}

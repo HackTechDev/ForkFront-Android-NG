@@ -89,6 +89,9 @@ public final class ContextualActionsEngine {
       if (!actionKeys.contains("#chat")) actionKeys.add("#chat");
     }
 
+    // A hostile monster to shoot at: the engine asks what to fire if the quiver is empty
+    if ((mPlayerObjectFlags & 256) != 0) actionKeys.add("f");
+
     // 2. Check player's position (PRIMARY - append last)
     if ((mPlayerObjectFlags & 8) != 0) if (!actionKeys.contains("<")) actionKeys.add("<");
     if ((mPlayerObjectFlags & 16) != 0) if (!actionKeys.contains(">")) actionKeys.add(">");

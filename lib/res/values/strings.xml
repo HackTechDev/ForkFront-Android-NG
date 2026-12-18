@@ -594,4 +594,8 @@
     <string name="hero_look_eraser">Eraser</string>
     <string name="hero_look_brush">Pencil color</string>
     <string name="hero_look_on_floor">On the floor</string>
+    <string name="hero_look_copy">Copy the look as a code</string>
+    <string name="hero_look_paste">Paste a look code</string>
+    <string name="hero_look_copied">Code copied: paste it in a message to share the look.</string>
+    <string name="hero_look_bad_code">The clipboard holds no look code.</string>
 </resources>

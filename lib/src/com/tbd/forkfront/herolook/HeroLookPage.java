@@ -140,6 +140,8 @@ public class HeroLookPage {
           int id = item.getItemId();
           if (id == R.id.hero_look_undo) step(mUndo, mRedo);
           else if (id == R.id.hero_look_redo) step(mRedo, mUndo);
+          else if (id == R.id.hero_look_copy) copyCode();
+          else if (id == R.id.hero_look_paste) pasteCode();
           else return false;
           return true;
         });
@@ -296,6 +298,56 @@ public class HeroLookPage {
     square.setStroke(
         dp(1), MaterialColors.getColor(mBrush, com.google.android.material.R.attr.colorOutline));
     mBrush.setBackground(square);
+  }
+
+  private static final String CODE_PREFIX = "CNHLOOK1:";
+
+  /** Copies the look as a short text, to share with other players. */
+  private void copyCode() {
+    try {
+      org.json.JSONObject json = new org.json.JSONObject();
+      json.put("w", mWidth);
+      json.put("h", mHeight);
+      json.put("look", new org.json.JSONObject(mRecolor.toJson()));
+      String code =
+          CODE_PREFIX
+              + android.util.Base64.encodeToString(
+                  json.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8),
+                  android.util.Base64.NO_WRAP);
+      android.content.ClipboardManager clipboard =
+          mActivity.getSystemService(android.content.ClipboardManager.class);
+      clipboard.setPrimaryClip(
+          android.content.ClipData.newPlainText(mActivity.getString(R.string.hero_look), code));
+      Toast.makeText(mActivity, R.string.hero_look_copied, Toast.LENGTH_SHORT).show();
+    } catch (org.json.JSONException e) {
+      Toast.makeText(mActivity, R.string.hero_look_bad_code, Toast.LENGTH_LONG).show();
+    }
+  }
+
+  /** Takes a look copied by copyCode, here or on another phone. */
+  private void pasteCode() {
+    android.content.ClipboardManager clipboard =
+        mActivity.getSystemService(android.content.ClipboardManager.class);
+    android.content.ClipData clip = clipboard.getPrimaryClip();
+    CharSequence text =
+        clip != null && clip.getItemCount() > 0 ? clip.getItemAt(0).coerceToText(mActivity) : "";
+    String code = text.toString().trim();
+    try {
+      if (!code.startsWith(CODE_PREFIX)) throw new IllegalArgumentException();
+      byte[] bytes =
+          android.util.Base64.decode(
+              code.substring(CODE_PREFIX.length()), android.util.Base64.DEFAULT);
+      org.json.JSONObject json =
+          new org.json.JSONObject(new String(bytes, java.nio.charset.StandardCharsets.UTF_8));
+      TileRecolor look = TileRecolor.fromJson(json.getJSONObject("look").toString());
+      // Drawn pixels only fit a tile of the same size
+      if (json.optInt("w") != mWidth || json.optInt("h") != mHeight) look.pixels.clear();
+      remember();
+      mRecolor = look;
+      updateAll();
+    } catch (IllegalArgumentException | org.json.JSONException e) {
+      Toast.makeText(mActivity, R.string.hero_look_bad_code, Toast.LENGTH_LONG).show();
+    }
   }
 
   /** A small outlined button at the end of a row. */

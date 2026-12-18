@@ -392,6 +392,11 @@ public class NHW_Map implements NH_Window {
     mViewport.resetZoom();
   }
 
+  /** Draws the map again, for instance after a tile changed. */
+  public void redraw() {
+    if (mUI != null) mUI.requestRedraw();
+  }
+
   public void updateZoomLimits() {
     mViewport.updateZoomLimits();
   }

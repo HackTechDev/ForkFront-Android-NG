@@ -582,4 +582,20 @@
         <item>Armures</item>
         <item>Armes</item>
     </string-array>
+    <string name="hero_look">Apparence du héros</string>
+    <string name="hero_look_before">Avant</string>
+    <string name="hero_look_note">Pour le jeu de tuiles utilisé. Les autres personnages du même rôle changent aussi, et un héros polymorphé montre le monstre.</string>
+    <string name="hero_look_colors">Couleurs</string>
+    <string name="hero_look_colors_hint">Toucher une couleur pour la remplacer</string>
+    <string name="hero_look_color">Couleur %1$s</string>
+    <string name="hero_look_new_color">Nouvelle couleur</string>
+    <string name="hero_look_original">Couleur d\'origine</string>
+    <string name="hero_look_hue">Teinte</string>
+    <string name="hero_look_saturation">Saturation</string>
+    <string name="hero_look_brightness">Luminosité</string>
+    <string name="hero_look_reset">Réinitialiser</string>
+    <string name="hero_look_save">Enregistrer</string>
+    <string name="hero_look_failed">L\'apparence n\'a pas pu être enregistrée.</string>
+    <string name="hero_look_no_tiles">Choisissez un jeu de tuiles dans les réglages : le mode texte n\'a pas d\'images.</string>
+    <string name="hero_look_no_hero">Le héros n\'est pas sur la carte.</string>
 </resources>

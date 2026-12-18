@@ -18,6 +18,7 @@ import com.tbd.forkfront.gamepad.GamepadDispatcher;
 import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.gamepad.UiContextArbiter;
 import com.tbd.forkfront.help.HelpPage;
+import com.tbd.forkfront.herolook.HeroLookPage;
 import com.tbd.forkfront.mapeditor.MapEditorActivity;
 import com.tbd.forkfront.settings.WidgetLayout;
 import java.util.Collections;
@@ -196,6 +197,8 @@ public class DrawerMenuController {
       state.getCommands().sendStringCmd("#overview\n");
     } else if (itemId == R.id.nav_equipment) {
       EquipmentPage.open(mActivity, state);
+    } else if (itemId == R.id.nav_hero_look) {
+      HeroLookPage.open(mActivity, state);
     } else if (itemId == R.id.nav_map_editor) {
       mActivity.startActivity(new Intent(mActivity, MapEditorActivity.class));
     } else if (itemId == R.id.nav_save_game) {

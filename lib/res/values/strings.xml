@@ -562,4 +562,20 @@
         <item>Armor</item>
         <item>Weapons</item>
     </string-array>
+    <string name="hero_look">Hero\'s look</string>
+    <string name="hero_look_before">Before</string>
+    <string name="hero_look_note">For the tileset in use. Other characters of the same role change too, and a polymorphed hero shows the monster.</string>
+    <string name="hero_look_colors">Colors</string>
+    <string name="hero_look_colors_hint">Touch a color to replace it</string>
+    <string name="hero_look_color">Color %1$s</string>
+    <string name="hero_look_new_color">New color</string>
+    <string name="hero_look_original">Original color</string>
+    <string name="hero_look_hue">Hue</string>
+    <string name="hero_look_saturation">Saturation</string>
+    <string name="hero_look_brightness">Brightness</string>
+    <string name="hero_look_reset">Reset</string>
+    <string name="hero_look_save">Save</string>
+    <string name="hero_look_failed">The look could not be saved.</string>
+    <string name="hero_look_no_tiles">Choose a tileset in the settings: the text mode has no pictures.</string>
+    <string name="hero_look_no_hero">The hero is not on the map.</string>
 </resources>

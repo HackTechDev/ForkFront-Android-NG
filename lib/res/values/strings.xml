@@ -589,4 +589,8 @@
     <string name="hero_look_free_color">Other…</string>
     <string name="hero_look_value">Value</string>
     <string name="hero_look_code_hint">RRGGBB</string>
+    <string name="hero_look_eyedropper">Eyedropper</string>
+    <string name="hero_look_pencil">Pencil</string>
+    <string name="hero_look_eraser">Eraser</string>
+    <string name="hero_look_brush">Pencil color</string>
 </resources>

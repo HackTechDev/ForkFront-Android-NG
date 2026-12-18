@@ -33,8 +33,15 @@ public final class TileRecolor {
   /** Colors of the tile (RGB) and what they become. */
   public final Map<Integer, Integer> replacements = new LinkedHashMap<>();
 
+  /** Pixels drawn by hand (index in the tile, ARGB), over the other changes. */
+  public final Map<Integer, Integer> pixels = new LinkedHashMap<>();
+
   public boolean isIdentity() {
-    return hue == 0f && saturation == 1f && brightness == 0f && replacements.isEmpty();
+    return hue == 0f
+        && saturation == 1f
+        && brightness == 0f
+        && replacements.isEmpty()
+        && pixels.isEmpty();
   }
 
   /** Returns the changed pixels; the tile itself is not changed. */
@@ -70,6 +77,9 @@ public final class TileRecolor {
         hsv[2] *= 1f + brightness;
       }
       out[i] = (p & 0xff000000) | hsvToRgb(hsv);
+    }
+    for (Map.Entry<Integer, Integer> e : this.pixels.entrySet()) {
+      if (e.getKey() >= 0 && e.getKey() < out.length) out[e.getKey()] = e.getValue();
     }
     return out;
   }
@@ -156,6 +166,11 @@ public final class TileRecolor {
       list.put(new JSONArray().put(r.getKey()).put(r.getValue()));
     }
     json.put("replacements", list);
+    JSONArray drawn = new JSONArray();
+    for (Map.Entry<Integer, Integer> e : pixels.entrySet()) {
+      drawn.put(new JSONArray().put(e.getKey()).put(e.getValue()));
+    }
+    json.put("pixels", drawn);
     return json.toString();
   }
 
@@ -170,6 +185,11 @@ public final class TileRecolor {
       JSONArray pair = list.getJSONArray(i);
       recolor.replacements.put(pair.getInt(0) & 0xffffff, pair.getInt(1) & 0xffffff);
     }
+    JSONArray drawn = json.optJSONArray("pixels");
+    for (int i = 0; drawn != null && i < drawn.length(); i++) {
+      JSONArray pair = drawn.getJSONArray(i);
+      recolor.pixels.put(pair.getInt(0), pair.getInt(1));
+    }
     return recolor;
   }
 
@@ -179,6 +199,7 @@ public final class TileRecolor {
     copy.saturation = saturation;
     copy.brightness = brightness;
     copy.replacements.putAll(replacements);
+    copy.pixels.putAll(pixels);
     return copy;
   }
 

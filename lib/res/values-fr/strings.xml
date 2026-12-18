@@ -609,4 +609,8 @@
     <string name="hero_look_free_color">Autre…</string>
     <string name="hero_look_value">Clarté</string>
     <string name="hero_look_code_hint">RRVVBB</string>
+    <string name="hero_look_eyedropper">Pipette</string>
+    <string name="hero_look_pencil">Crayon</string>
+    <string name="hero_look_eraser">Gomme</string>
+    <string name="hero_look_brush">Couleur du crayon</string>
 </resources>

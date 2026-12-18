@@ -72,6 +72,9 @@ public class HeroLookPage {
   private final Deque<TileRecolor> mRedo = new ArrayDeque<>();
   private MaterialToolbar mToolbar;
   private TileRecolor mRecolor;
+  private com.google.android.material.button.MaterialButtonToggleGroup mTools;
+  private View mBrush;
+  private int mBrushColor = PALETTE[0];
   private ImageView mAfter;
   private LinearLayout mColorRow;
   private Slider mHue, mSaturation, mBrightness;
@@ -126,6 +129,19 @@ public class HeroLookPage {
     before.setImageDrawable(pixelated(original));
     mAfter = mDialog.findViewById(R.id.hero_look_after);
     mAfter.setOnTouchListener(this::onTileTouched);
+    mTools = mDialog.findViewById(R.id.hero_look_tools);
+    mBrush = mDialog.findViewById(R.id.hero_look_brush);
+    mBrush.setOnClickListener(
+        v ->
+            pickColor(
+                mBrushColor,
+                null,
+                rgb -> {
+                  mBrushColor = rgb;
+                  updateBrush();
+                  mTools.check(R.id.hero_look_tool_pencil);
+                }));
+    updateBrush();
     mColorRow = mDialog.findViewById(R.id.hero_look_colors);
     mHue = mDialog.findViewById(R.id.hero_look_hue);
     mSaturation = mDialog.findViewById(R.id.hero_look_saturation);
@@ -213,6 +229,11 @@ public class HeroLookPage {
   }
 
   private boolean onTileTouched(View view, MotionEvent event) {
+    int tool = mTools.getCheckedButtonId();
+    if (tool == R.id.hero_look_tool_pencil || tool == R.id.hero_look_tool_eraser) {
+      draw(view, event, tool == R.id.hero_look_tool_pencil);
+      return true;
+    }
     if (event.getActionMasked() != MotionEvent.ACTION_UP) return true;
     int index = pixelAt(event);
     if (index < 0) return true;
@@ -226,6 +247,34 @@ public class HeroLookPage {
     chooseColor(color);
     view.performClick();
     return true;
+  }
+
+  /** Pencil, or eraser which gives back the pixel without the hand drawing. */
+  private void draw(View view, MotionEvent event, boolean pencil) {
+    int action = event.getActionMasked();
+    if (action == MotionEvent.ACTION_DOWN) {
+      // Drawing, not scrolling the page
+      view.getParent().requestDisallowInterceptTouchEvent(true);
+      remember();
+    } else if (action != MotionEvent.ACTION_MOVE) {
+      if (action == MotionEvent.ACTION_UP) view.performClick();
+      return;
+    }
+    int index = pixelAt(event);
+    if (index < 0) return;
+    Integer before = mRecolor.pixels.get(index);
+    if (pencil) mRecolor.pixels.put(index, 0xff000000 | mBrushColor);
+    else mRecolor.pixels.remove(index);
+    if (!java.util.Objects.equals(before, mRecolor.pixels.get(index))) updatePreview();
+  }
+
+  private void updateBrush() {
+    GradientDrawable square = new GradientDrawable();
+    square.setCornerRadius(dp(6));
+    square.setColor(0xff000000 | mBrushColor);
+    square.setStroke(
+        dp(1), MaterialColors.getColor(mBrush, com.google.android.material.R.attr.colorOutline));
+    mBrush.setBackground(square);
   }
 
   /** A small outlined button at the end of a row. */

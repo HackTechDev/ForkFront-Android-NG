@@ -6,6 +6,7 @@ import android.graphics.Point;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.GridLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -27,6 +28,7 @@ import java.util.Collections;
 import java.util.Deque;
 import java.util.List;
 import java.util.Locale;
+import java.util.function.IntConsumer;
 
 /**
  * Changes the colors of the hero's tile, in the active tileset: some colors replaced by others,
@@ -285,6 +287,32 @@ public class HeroLookPage {
   }
 
   private void chooseColor(int original) {
+    Integer replaced = mRecolor.replacements.get(original);
+    Runnable toOriginal =
+        replaced == null
+            ? null
+            : () -> {
+              remember();
+              mRecolor.replacements.remove(original);
+              updateColors();
+              updatePreview();
+            };
+    pickColor(
+        replaced != null ? replaced : original,
+        toOriginal,
+        rgb -> {
+          remember();
+          mRecolor.replacements.put(original, rgb);
+          updateColors();
+          updatePreview();
+        });
+  }
+
+  /**
+   * Offers the choices of colors, and a free choice. toOriginal, if not null, is offered as
+   * "Original color".
+   */
+  private void pickColor(int current, Runnable toOriginal, IntConsumer picked) {
     GridLayout grid = new GridLayout(mActivity);
     grid.setColumnCount(4);
     grid.setPadding(dp(20), dp(12), dp(20), 0);
@@ -292,16 +320,10 @@ public class HeroLookPage {
         new MaterialAlertDialogBuilder(mActivity)
             .setTitle(R.string.hero_look_new_color)
             .setView(grid)
-            .setNegativeButton(R.string.cancel, null);
-    if (mRecolor.replacements.containsKey(original)) {
-      builder.setNeutralButton(
-          R.string.hero_look_original,
-          (d, w) -> {
-            remember();
-            mRecolor.replacements.remove(original);
-            updateColors();
-            updatePreview();
-          });
+            .setNegativeButton(R.string.cancel, null)
+            .setPositiveButton(R.string.hero_look_free_color, (d, w) -> freeColor(current, picked));
+    if (toOriginal != null) {
+      builder.setNeutralButton(R.string.hero_look_original, (d, w) -> toOriginal.run());
     }
     AlertDialog dialog = builder.create();
     int size = dp(48);
@@ -314,15 +336,84 @@ public class HeroLookPage {
       swatch.setContentDescription(String.format(Locale.ROOT, "#%06X", rgb));
       swatch.setOnClickListener(
           v -> {
-            remember();
-            mRecolor.replacements.put(original, rgb);
-            updateColors();
-            updatePreview();
+            picked.accept(rgb);
             dialog.dismiss();
           });
       grid.addView(swatch, params);
     }
     dialog.show();
+  }
+
+  /** Any color: hue, saturation and value, or its #RRGGBB code. */
+  private void freeColor(int current, IntConsumer picked) {
+    View root = mActivity.getLayoutInflater().inflate(R.layout.hero_look_free_color, null);
+    View preview = root.findViewById(R.id.free_color_preview);
+    EditText code = root.findViewById(R.id.free_color_code);
+    Slider hue = root.findViewById(R.id.free_color_hue);
+    Slider sat = root.findViewById(R.id.free_color_saturation);
+    Slider val = root.findViewById(R.id.free_color_value);
+    int[] color = {current & 0xffffff};
+    boolean[] busy = {false};
+
+    Runnable show =
+        () -> {
+          GradientDrawable circle = new GradientDrawable();
+          circle.setShape(GradientDrawable.OVAL);
+          circle.setColor(0xff000000 | color[0]);
+          preview.setBackground(circle);
+        };
+    Runnable fromColor =
+        () -> {
+          float[] hsv = new float[3];
+          TileRecolor.rgbToHsv(color[0], hsv);
+          busy[0] = true;
+          hue.setValue(Math.min(359f, Math.round(hsv[0])));
+          sat.setValue(Math.round(hsv[1] * 100f));
+          val.setValue(Math.round(hsv[2] * 100f));
+          busy[0] = false;
+        };
+    Slider.OnChangeListener moved =
+        (slider, value, fromUser) -> {
+          if (busy[0]) return;
+          color[0] =
+              TileRecolor.hsvToRgb(
+                  new float[] {hue.getValue(), sat.getValue() / 100f, val.getValue() / 100f});
+          busy[0] = true;
+          code.setText(String.format(Locale.ROOT, "%06X", color[0]));
+          busy[0] = false;
+          show.run();
+        };
+    hue.addOnChangeListener(moved);
+    sat.addOnChangeListener(moved);
+    val.addOnChangeListener(moved);
+    code.addTextChangedListener(
+        new android.text.TextWatcher() {
+          @Override
+          public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+          @Override
+          public void onTextChanged(CharSequence s, int start, int before, int count) {}
+
+          @Override
+          public void afterTextChanged(android.text.Editable s) {
+            if (busy[0]) return;
+            String text = s.toString().replace("#", "").trim();
+            if (!text.matches("[0-9A-Fa-f]{6}")) return;
+            color[0] = Integer.parseInt(text, 16);
+            fromColor.run();
+            show.run();
+          }
+        });
+    code.setText(String.format(Locale.ROOT, "%06X", color[0]));
+    fromColor.run();
+    show.run();
+
+    new MaterialAlertDialogBuilder(mActivity)
+        .setTitle(R.string.hero_look_free_color)
+        .setView(root)
+        .setNegativeButton(R.string.cancel, null)
+        .setPositiveButton(android.R.string.ok, (d, w) -> picked.accept(color[0]))
+        .show();
   }
 
   private void save() {

@@ -180,7 +180,7 @@ public final class TileRecolor {
     return v < 0f ? 0f : Math.min(v, 1f);
   }
 
-  static void rgbToHsv(int rgb, float[] hsv) {
+  public static void rgbToHsv(int rgb, float[] hsv) {
     float r = ((rgb >> 16) & 0xff) / 255f;
     float g = ((rgb >> 8) & 0xff) / 255f;
     float b = (rgb & 0xff) / 255f;
@@ -197,7 +197,7 @@ public final class TileRecolor {
     hsv[2] = max;
   }
 
-  static int hsvToRgb(float[] hsv) {
+  public static int hsvToRgb(float[] hsv) {
     float h = hsv[0], s = hsv[1], v = hsv[2];
     float c = v * s;
     float x = c * (1f - Math.abs((h / 60f) % 2f - 1f));

@@ -586,4 +586,7 @@
     <string name="hero_look_preset_stealth">Stealth</string>
     <string name="hero_look_preset_toxic">Toxic</string>
     <string name="hero_look_random">Random</string>
+    <string name="hero_look_free_color">Other…</string>
+    <string name="hero_look_value">Value</string>
+    <string name="hero_look_code_hint">RRGGBB</string>
 </resources>

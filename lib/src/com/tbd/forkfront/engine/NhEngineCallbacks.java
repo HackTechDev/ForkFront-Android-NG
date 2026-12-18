@@ -29,6 +29,11 @@ import java.util.function.Supplier;
  * UI thread.
  */
 public final class NhEngineCallbacks implements NH_Handler {
+  /**
+   * The text that ends the game, shown as a page of its own (NHW_GAMEOVER_TEXT in winandroid.c).
+   */
+  private static final int GAME_OVER_TEXT = 0x105;
+
   private final Application mApp;
   private final WindowRegistry mWindows;
   private final ActivityScope mScope;
@@ -239,11 +244,12 @@ public final class NhEngineCallbacks implements NH_Handler {
         break;
 
       case 5: // #define NHW_TEXT 5
+      case GAME_OVER_TEXT:
         mScope.runOnActivity(
             () -> {
               AppCompatActivity activity = mScope.getActivity();
               if (activity != null) {
-                mWindows.add(new NHW_Text(wid, activity, mIO));
+                mWindows.add(new NHW_Text(wid, activity, mIO, type == GAME_OVER_TEXT));
               }
             });
         break;

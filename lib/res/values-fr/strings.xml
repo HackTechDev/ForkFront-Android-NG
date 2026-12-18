@@ -183,6 +183,7 @@
     <string name="answer_continue">Continuer</string>
     <string name="answer_none">Aucun</string>
     <string name="answer_menu">Menu</string>
+    <string name="game_over">Fin de partie</string>
     <string name="question_really">Vraiment</string>
     <string name="more">--Suite--</string>
     <string name="more_count">--Suite (%1$d)--</string>

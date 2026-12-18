@@ -1,7 +1,11 @@
 package com.tbd.forkfront.window.text;
 
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.RelativeSizeSpan;
+import android.text.style.StyleSpan;
 import android.view.*;
 import android.widget.ScrollView;
 import androidx.annotation.NonNull;
@@ -13,6 +17,7 @@ import com.tbd.forkfront.engine.EngineCommandSender;
 import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.input.Input;
 import com.tbd.forkfront.input.KeyEventResult;
+import com.tbd.forkfront.ui.ThemeUtils;
 import com.tbd.forkfront.window.AbstractNhWindow;
 import java.util.Set;
 
@@ -20,9 +25,17 @@ public class NHW_Text extends AbstractNhWindow {
   SpannableStringBuilder mBuilder;
   private NHW_TextFragment mFragment;
 
+  /** The text that ends the game: a page of its own, in the colours of the theme. */
+  private final boolean mGameOver;
+
   public NHW_Text(int wid, AppCompatActivity context, EngineCommandSender io) {
+    this(wid, context, io, false);
+  }
+
+  public NHW_Text(int wid, AppCompatActivity context, EngineCommandSender io, boolean gameOver) {
     super(wid, context, io);
     mBuilder = new SpannableStringBuilder();
+    mGameOver = gameOver;
   }
 
   @Override
@@ -38,8 +51,20 @@ public class NHW_Text extends AbstractNhWindow {
 
   @Override
   public void printString(int attr, String str, int append, int color) {
-    if (mBuilder.length() > 0) mBuilder.append('\n');
-    mBuilder.append(TextAttr.style(str, attr, color, mContext));
+    boolean first = mBuilder.length() == 0;
+    if (!first) mBuilder.append('\n');
+    if (mGameOver && first) {
+      // "Goodbye <name> the <role>...": the heading of the page
+      int start = mBuilder.length();
+      mBuilder.append(str);
+      int end = mBuilder.length();
+      int color0 = ThemeUtils.resolveColor(mContext, R.attr.colorPrimary, R.color.md_theme_primary);
+      mBuilder.setSpan(new ForegroundColorSpan(color0), start, end, 0);
+      mBuilder.setSpan(new RelativeSizeSpan(1.3f), start, end, 0);
+      mBuilder.setSpan(new StyleSpan(Typeface.BOLD), start, end, 0);
+    } else {
+      mBuilder.append(TextAttr.style(str, attr, color, mContext));
+    }
     if (mFragment != null && mFragment.isAdded()) mFragment.updateText();
   }
 
@@ -125,7 +150,11 @@ public class NHW_Text extends AbstractNhWindow {
         @NonNull LayoutInflater inflater,
         @Nullable ViewGroup container,
         @Nullable Bundle savedInstanceState) {
-      View root = inflater.inflate(R.layout.textwindow, container, false);
+      View root =
+          inflater.inflate(
+              mParent.mGameOver ? R.layout.game_over_window : R.layout.textwindow,
+              container,
+              false);
       NH_TextView textView = root.findViewById(R.id.text_view);
       ScrollView scroll =
           textView.getParent() instanceof ScrollView ? (ScrollView) textView.getParent() : null;

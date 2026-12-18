@@ -67,6 +67,10 @@
 
     <!-- Bar of the magic power, under the one of the hit points -->
     <color name="nh_power_bar">#4F6BED</color>
+    <!-- Badges of the status bar: deadly conditions, hindering ones, the others -->
+    <color name="nh_badge_deadly">#E53935</color>
+    <color name="nh_badge_warning">#FB8C00</color>
+    <color name="nh_badge_info">#1E88E5</color>
 
     <!-- Colors of the game text and ASCII map, indexed by NetHack color (CLR_*) -->
     <array name="nh_palette">

@@ -16,7 +16,29 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpdateListener {
-  private static final int ROW_COUNT = 3;
+  private static final int ROW_COUNT = 4;
+
+  /** Row of the badges: hunger, encumbrance and conditions. Hidden when there is none. */
+  private static final int BADGE_ROW = 3;
+
+  /** Conditions that kill if nothing is done (bit numbers of BL_MASK_* in botl.h). */
+  private static final long DEADLY =
+      (1L << 7) | (1L << 13) | (1L << 18) | (1L << 20) | (1L << 21) | (1L << 24);
+
+  /** Conditions that hinder: blind, confused, hallucinating, paralysed, asleep... */
+  private static final long HINDERING =
+      (1L << 1)
+          | (1L << 3)
+          | (1L << 9)
+          | (1L << 10)
+          | (1L << 11)
+          | (1L << 15)
+          | (1L << 17)
+          | (1L << 22)
+          | (1L << 26)
+          | (1L << 27)
+          | (1L << 28);
+
   private static final int BAR_COUNT = 2;
 
   private NHW_Status mStatusWindow;
@@ -164,6 +186,7 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
       mViews[i].setText(mRows[i]);
       mViews[i].requestLayout();
     }
+    mViews[BADGE_ROW].setVisibility(mRows[BADGE_ROW].length() > 0 ? VISIBLE : GONE);
   }
 
   private void updateBars() {
@@ -275,16 +298,29 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     }
 
     NHW_Status.StatusField hunger = mFieldCache.get(NHW_Status.BL_HUNGER);
-    if (hunger != null && hunger.enabled && !hunger.value.isEmpty()) {
-      appendField(2, hunger.value + " ", hunger.color);
+    if (hunger != null && hunger.enabled && !hunger.value.trim().isEmpty()) {
+      appendBadge(hunger.value.trim(), hunger.color, R.color.nh_badge_warning);
     }
 
     NHW_Status.StatusField cap = mFieldCache.get(NHW_Status.BL_CAP);
-    if (cap != null && cap.enabled && !cap.value.isEmpty()) {
-      appendField(2, cap.value + " ", cap.color);
+    if (cap != null && cap.enabled && !cap.value.trim().isEmpty()) {
+      appendBadge(cap.value.trim(), cap.color, R.color.nh_badge_warning);
     }
 
-    appendConditions(2);
+    appendConditions();
+  }
+
+  /** A badge in the colour chosen by the hilite_status options, or else in {@code defaultColor}. */
+  private void appendBadge(String text, int nhColor, int defaultColor) {
+    int color =
+        (nhColor & 0xFF) != TextAttr.NO_COLOR
+            ? nhColorToRGB(nhColor & 0xFF)
+            : ContextCompat.getColor(getContext(), defaultColor);
+    SpannableStringBuilder row = mRows[BADGE_ROW];
+    int start = row.length();
+    row.append(text);
+    row.setSpan(
+        new BadgeSpan(color, getResources().getDisplayMetrics().density), start, row.length(), 0);
   }
 
   private void appendStat(int row, int fieldIdx, String prefix) {
@@ -321,14 +357,20 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     mRows[row].append(TextAttr.style(text, attr, rgbColor));
   }
 
-  private void appendConditions(int row) {
-    // Display active conditions from bitmask
+  private void appendConditions() {
+    // Display active conditions from bitmask, the deadly ones first
     String[] names = StatusConditions.names(getResources());
-    for (int i = 0; i < names.length; i++) {
-      long bit = 1L << i;
-      if ((mConditionMask & bit) != 0) {
-        int color = findConditionColor(bit);
-        appendField(row, names[i] + " ", color);
+    for (int pass = 0; pass < 3; pass++) {
+      for (int i = 0; i < names.length; i++) {
+        long bit = 1L << i;
+        if ((mConditionMask & bit) == 0) continue;
+        int level = (DEADLY & bit) != 0 ? 0 : (HINDERING & bit) != 0 ? 1 : 2;
+        if (level != pass) continue;
+        int fallback =
+            level == 0
+                ? R.color.nh_badge_deadly
+                : level == 1 ? R.color.nh_badge_warning : R.color.nh_badge_info;
+        appendBadge(names[i], findConditionColor(bit), fallback);
       }
     }
   }

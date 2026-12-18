@@ -5,6 +5,7 @@ import android.graphics.Bitmap;
 import android.graphics.Point;
 import android.graphics.drawable.BitmapDrawable;
 import android.graphics.drawable.GradientDrawable;
+import android.view.MotionEvent;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.GridLayout;
@@ -63,6 +64,7 @@ public class HeroLookPage {
   private final Tileset mTileset;
   private final int mTile;
   private final int[] mPixels;
+  private final int mWidth, mHeight;
   private final List<Integer> mColors;
   private final Dialog mDialog;
   // Earlier looks, for Undo, and the looks Undo left, for Redo
@@ -79,10 +81,12 @@ public class HeroLookPage {
     mState = state;
     mTileset = state.getTileset();
     mTile = tile;
-    mPixels = new int[original.getWidth() * original.getHeight()];
+    mWidth = original.getWidth();
+    mHeight = original.getHeight();
+    mPixels = new int[mWidth * mHeight];
     original.getPixels(
         mPixels, 0, original.getWidth(), 0, 0, original.getWidth(), original.getHeight());
-    mColors = TileRecolor.colorsOf(mPixels, MAX_COLORS);
+    mColors = new ArrayList<>(TileRecolor.colorsOf(mPixels, MAX_COLORS));
     mRecolor = mTileset.getLook(tile);
     mDialog = new Dialog(activity, R.style.Theme_ForkFront);
   }
@@ -121,6 +125,7 @@ public class HeroLookPage {
     ImageView before = mDialog.findViewById(R.id.hero_look_before);
     before.setImageDrawable(pixelated(original));
     mAfter = mDialog.findViewById(R.id.hero_look_after);
+    mAfter.setOnTouchListener(this::onTileTouched);
     mColorRow = mDialog.findViewById(R.id.hero_look_colors);
     mHue = mDialog.findViewById(R.id.hero_look_hue);
     mSaturation = mDialog.findViewById(R.id.hero_look_saturation);
@@ -196,6 +201,31 @@ public class HeroLookPage {
     int[] palette = new int[MAX_COLORS];
     for (int i = 0; i < palette.length; i++) palette[i] = colors.get(i);
     return palette;
+  }
+
+  /** The pixel under a touch on the big tile, or -1 outside the tile. */
+  private int pixelAt(MotionEvent event) {
+    // The tile is square and fills the view
+    int x = (int) (event.getX() * mWidth / mAfter.getWidth());
+    int y = (int) (event.getY() * mHeight / mAfter.getHeight());
+    if (x < 0 || y < 0 || x >= mWidth || y >= mHeight) return -1;
+    return y * mWidth + x;
+  }
+
+  private boolean onTileTouched(View view, MotionEvent event) {
+    if (event.getActionMasked() != MotionEvent.ACTION_UP) return true;
+    int index = pixelAt(event);
+    if (index < 0) return true;
+    // Eyedropper: the color touched is the one to replace
+    int color = TileRecolor.colorAt(mPixels, index, mColors);
+    if (color < 0) return true;
+    if (!mColors.contains(color)) {
+      mColors.add(color);
+      updateColors();
+    }
+    chooseColor(color);
+    view.performClick();
+    return true;
   }
 
   /** A small outlined button at the end of a row. */

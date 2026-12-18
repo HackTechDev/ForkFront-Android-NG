@@ -566,7 +566,7 @@
     <string name="hero_look_before">Before</string>
     <string name="hero_look_note">For the tileset in use. Other characters of the same role change too, and a polymorphed hero shows the monster.</string>
     <string name="hero_look_colors">Colors</string>
-    <string name="hero_look_colors_hint">Touch a color to replace it</string>
+    <string name="hero_look_colors_hint">Touch a color, or the tile, to replace it</string>
     <string name="hero_look_color">Color %1$s</string>
     <string name="hero_look_new_color">New color</string>
     <string name="hero_look_original">Original color</string>

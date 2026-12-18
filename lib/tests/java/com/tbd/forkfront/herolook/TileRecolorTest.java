@@ -77,4 +77,13 @@ public class TileRecolorTest {
     assertEquals(Integer.valueOf(0x00e5ff), recolor.replacements.get(0xffff00));
     assertEquals(Integer.valueOf(0xff2bd6), recolor.replacements.get(0xc05000));
   }
+
+  @Test
+  public void colorAtFindsTheNearestColor() {
+    int[] pixels = {BLACK, 0xfff00000, 0xff123456};
+    java.util.List<Integer> colors = java.util.Arrays.asList(0xff0000);
+    assertEquals(-1, TileRecolor.colorAt(pixels, 0, colors));
+    assertEquals(0xff0000, TileRecolor.colorAt(pixels, 1, colors));
+    assertEquals(0x123456, TileRecolor.colorAt(pixels, 2, colors));
+  }
 }

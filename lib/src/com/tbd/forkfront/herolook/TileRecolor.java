@@ -74,6 +74,25 @@ public final class TileRecolor {
     return out;
   }
 
+  /**
+   * The color of the list a pixel belongs to, or the pixel's own color (RGB) if none is near; -1
+   * for the background.
+   */
+  public static int colorAt(int[] pixels, int index, List<Integer> colors) {
+    int p = pixels[index];
+    if (isBackground(p, pixels[0])) return -1;
+    int best = -1;
+    int bestDistance = TOLERANCE * TOLERANCE + 1;
+    for (int c : colors) {
+      int d = distance2(p, c);
+      if (d < bestDistance) {
+        best = c;
+        bestDistance = d;
+      }
+    }
+    return best >= 0 ? best : p & 0xffffff;
+  }
+
   /** The main colors of a tile (RGB), most frequent first, without its background. */
   public static List<Integer> colorsOf(int[] pixels, int max) {
     if (pixels.length == 0) return Collections.emptyList();

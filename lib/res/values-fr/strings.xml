@@ -586,7 +586,7 @@
     <string name="hero_look_before">Avant</string>
     <string name="hero_look_note">Pour le jeu de tuiles utilisé. Les autres personnages du même rôle changent aussi, et un héros polymorphé montre le monstre.</string>
     <string name="hero_look_colors">Couleurs</string>
-    <string name="hero_look_colors_hint">Toucher une couleur pour la remplacer</string>
+    <string name="hero_look_colors_hint">Toucher une couleur, ou la tuile, pour la remplacer</string>
     <string name="hero_look_color">Couleur %1$s</string>
     <string name="hero_look_new_color">Nouvelle couleur</string>
     <string name="hero_look_original">Couleur d\'origine</string>

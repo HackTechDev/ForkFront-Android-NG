@@ -201,8 +201,6 @@ public class DrawerMenuController {
       HeroLookPage.open(mActivity, state);
     } else if (itemId == R.id.nav_map_editor) {
       mActivity.startActivity(new Intent(mActivity, MapEditorActivity.class));
-    } else if (itemId == R.id.nav_save_game) {
-      state.getCommands().sendKeyCmd('S');
     } else if (itemId == R.id.nav_quit) {
       showQuitConfirmation();
     } else if (itemId == R.id.nav_quit_no_save) {

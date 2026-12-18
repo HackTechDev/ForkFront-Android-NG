@@ -22,6 +22,7 @@ import com.tbd.forkfront.hearse.Hearse;
 import com.tbd.forkfront.settings.PreferencesCoordinator;
 import com.tbd.forkfront.settings.WidgetLayout;
 import com.tbd.forkfront.ui.ActivityScope;
+import com.tbd.forkfront.ui.CrashReport;
 import com.tbd.forkfront.ui.SoundPlayer;
 import com.tbd.forkfront.ui.SystemUiController;
 import com.tbd.forkfront.widgets.WidgetLayoutController;
@@ -164,6 +165,7 @@ public class NH_State implements ForkFrontHost {
 
     mIO.start(path);
     mPrefs.apply();
+    CrashReport.showIfNew(mScope.getActivity(), path);
     mMap.loadZoomLevel();
 
     SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(mScope.getApp());

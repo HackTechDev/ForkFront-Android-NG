@@ -392,6 +392,9 @@
     <string name="export_failed">The games could not be exported</string>
     <string name="import_bad_file">This file is not a valid export of this game</string>
     <string name="import_no_character">none</string>
+    <string name="crash_report_title">The engine noted an error</string>
+    <string name="crash_report_copy">Copy</string>
+    <string name="crash_report_copied">Copied</string>
     <string name="pref_restore_rescue">Restore a rescue copy</string>
     <string name="pref_restore_rescue_summary">The games as they were when the game was last started, in case a save was damaged</string>
     <string name="rescue_confirm">Copy from %1$s\nCharacters: %2$s\n\nIt replaces all your games and scores, which are set aside: you can go back to them with \"Undo the last import\". The game restarts.</string>

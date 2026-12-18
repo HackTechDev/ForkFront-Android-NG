@@ -128,10 +128,10 @@ public class StockLayoutEvaluator {
     String hAnchor = anchorObj.getString("horizontal");
     String vAnchor = anchorObj.getString("vertical");
 
-    int marginLeft = dpToPx(anchorObj.optString("marginLeft", "0dp"));
-    int marginTop = dpToPx(anchorObj.optString("marginTop", "0dp"));
-    int marginRight = dpToPx(anchorObj.optString("marginRight", "0dp"));
-    int marginBottom = dpToPx(anchorObj.optString("marginBottom", "0dp"));
+    int marginLeft = marginToPx(anchorObj.optString("marginLeft", "0dp"), bounds.width());
+    int marginTop = marginToPx(anchorObj.optString("marginTop", "0dp"), bounds.height());
+    int marginRight = marginToPx(anchorObj.optString("marginRight", "0dp"), bounds.width());
+    int marginBottom = marginToPx(anchorObj.optString("marginBottom", "0dp"), bounds.height());
 
     // Evaluate size with margin awareness
     String widthSpec = sizeObj.getString("width");
@@ -240,6 +240,17 @@ public class StockLayoutEvaluator {
 
     android.util.Log.w("StockLayoutEvaluator", "Unknown size spec: " + spec);
     return dpToPx("200dp"); // fallback
+  }
+
+  /**
+   * A margin in pixels: "XXdp", or "XX%" of the window, to keep clear of a widget sized in percent.
+   */
+  private int marginToPx(String spec, int windowSize) {
+    if (spec.endsWith("%")) {
+      int percent = Integer.parseInt(spec.substring(0, spec.length() - 1).trim());
+      return (windowSize * percent) / 100;
+    }
+    return dpToPx(spec);
   }
 
   /** Convert DP string to pixels. */

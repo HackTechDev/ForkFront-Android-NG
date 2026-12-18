@@ -188,6 +188,7 @@
     <string name="answer_menu">Menu</string>
     <string name="game_over">Game over</string>
     <string name="best_scores">Best scores</string>
+    <string name="dungeon_overview">Dungeon overview</string>
     <string name="messages_history">Last messages</string>
     <string name="messages_none">No message yet</string>
     <string name="layout_draft_pending">The changes to the overlay were not saved</string>

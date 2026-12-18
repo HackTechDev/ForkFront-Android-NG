@@ -10,6 +10,10 @@
             android:icon="@android:drawable/ic_menu_recent_history"
             android:title="@string/messages_history" />
         <item
+            android:id="@+id/nav_overview"
+            android:icon="@android:drawable/ic_menu_mapmode"
+            android:title="@string/dungeon_overview" />
+        <item
             android:id="@+id/nav_settings"
             android:icon="@android:drawable/ic_menu_preferences"
             android:title="@string/settings" />

@@ -139,6 +139,9 @@ public class NH_Question {
           return mRoot.getResources().getString(R.string.answer_continue);
         case '-':
           return mRoot.getResources().getString(R.string.answer_none);
+        case 'm':
+          // Choose with a menu: "Itemized billing? [ynq m]"
+          return mRoot.getResources().getString(R.string.answer_menu);
         default:
           return Character.toString(choice);
       }

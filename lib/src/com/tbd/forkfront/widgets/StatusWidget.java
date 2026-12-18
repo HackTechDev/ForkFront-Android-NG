@@ -16,10 +16,13 @@ import java.util.HashMap;
 import java.util.Map;
 
 public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpdateListener {
-  private static final int ROW_COUNT = 4;
+  private static final int ROW_COUNT = 3;
 
-  /** Row of the badges: hunger, encumbrance and conditions. Hidden when there is none. */
-  private static final int BADGE_ROW = 3;
+  /**
+   * Row that ends with the badges: hunger, encumbrance and conditions. The one of the attributes,
+   * the shortest: a row of their own would not fit in the height of the widget.
+   */
+  private static final int BADGE_ROW = 1;
 
   /** Conditions that kill if nothing is done (bit numbers of BL_MASK_* in botl.h). */
   private static final long DEADLY =
@@ -70,6 +73,9 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
     for (int i = 0; i < ROW_COUNT; i++) {
       mViews[i] = (AutoFitTextView) container.getChildAt(i + BAR_COUNT);
     }
+    // Many badges must not push the hit points out of the widget
+    mViews[BADGE_ROW].setMaxLines(1);
+    mViews[BADGE_ROW].setEllipsize(android.text.TextUtils.TruncateAt.END);
     // Keep the background behind the text only, to show more of the map
     container.getLayoutParams().height = LayoutParams.WRAP_CONTENT;
     android.util.Log.d(
@@ -186,7 +192,6 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
       mViews[i].setText(mRows[i]);
       mViews[i].requestLayout();
     }
-    mViews[BADGE_ROW].setVisibility(mRows[BADGE_ROW].length() > 0 ? VISIBLE : GONE);
   }
 
   private void updateBars() {

@@ -2,6 +2,7 @@ package com.tbd.forkfront.ui;
 
 import android.content.Context;
 import android.graphics.Typeface;
+import android.text.Layout;
 import android.text.TextPaint;
 import android.util.AttributeSet;
 import android.util.TypedValue;
@@ -63,12 +64,13 @@ public class AutoFitTextView extends NH_TextView {
     paint.set(super.getPaint());
     float textSize = getOriginalTextSize();
     paint.setTextSize(textSize);
-    float textW = paint.measureText(text, 0, text.length());
+    // Counts the spans that change widths, such as the badges of the status bar
+    float textW = Layout.getDesiredWidth(text, paint);
     while (textSize > minSize && textW > viewW) // fast enough
     {
       textSize--;
       paint.setTextSize(textSize);
-      textW = paint.measureText(text, 0, text.length());
+      textW = Layout.getDesiredWidth(text, paint);
     }
 
     mMeasuredTextSize = textSize;

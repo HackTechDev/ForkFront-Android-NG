@@ -652,4 +652,12 @@
     <string name="pref_edge_markers_summary">When the map is zoomed in, arrows at its edge point at the stairs (cyan) and the monsters (red) out of view</string>
     <string name="widget_action">Action of the square</string>
     <string name="object_actions">Actions</string>
+    <string name="layouts_title">Button layouts</string>
+    <string name="layouts_none">No layout saved for this orientation yet. Save the current one to come back to it later.</string>
+    <string name="layouts_save">Save the current one</string>
+    <string name="layouts_save_short">Save</string>
+    <string name="layouts_delete">Delete…</string>
+    <string name="layouts_name">Name of the layout</string>
+    <string name="layouts_saved">Layout “%1$s” saved</string>
+    <string name="layouts_applied">Layout “%1$s” applied</string>
 </resources>

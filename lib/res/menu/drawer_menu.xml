@@ -26,6 +26,10 @@
             android:icon="@android:drawable/ic_menu_edit"
             android:title="@string/edit_overlay" />
         <item
+            android:id="@+id/nav_layouts"
+            android:icon="@android:drawable/ic_menu_agenda"
+            android:title="@string/layouts_title" />
+        <item
             android:id="@+id/nav_map_editor"
             android:icon="@android:drawable/ic_menu_mapmode"
             android:title="@string/map_editor" />

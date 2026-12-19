@@ -672,4 +672,12 @@
     <string name="pref_edge_markers_summary">Quand la carte est zoomée, des flèches au bord montrent les escaliers (cyan) et les monstres (rouge) hors du cadre</string>
     <string name="widget_action">Action selon la case</string>
     <string name="object_actions">Actions</string>
+    <string name="layouts_title">Dispositions des boutons</string>
+    <string name="layouts_none">Aucune disposition enregistrée pour cette orientation. Enregistrez l\'actuelle pour y revenir plus tard.</string>
+    <string name="layouts_save">Enregistrer l\'actuelle</string>
+    <string name="layouts_save_short">Enregistrer</string>
+    <string name="layouts_delete">Supprimer…</string>
+    <string name="layouts_name">Nom de la disposition</string>
+    <string name="layouts_saved">Disposition « %1$s » enregistrée</string>
+    <string name="layouts_applied">Disposition « %1$s » appliquée</string>
 </resources>

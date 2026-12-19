@@ -33,6 +33,9 @@ public class WidgetLayout extends FrameLayout {
   private static final String COMMITTED_PREFIX = "layouts/";
   private static final String DRAFT_PREFIX = "draft_layouts/";
 
+  /** Layouts saved under a name: named/<encoded name>/<screen>/<orientation>/... */
+  private static final String NAMED_PREFIX = "named/";
+
   private boolean mEditMode = false;
 
   /** Where the widgets come from: right after a rotation, not yet the new orientation. */
@@ -247,6 +250,72 @@ public class WidgetLayout extends FrameLayout {
       loadUserLayout(layoutKey, prefs, COMMITTED_PREFIX);
     } else {
       loadStockLayout(layoutKey);
+    }
+  }
+
+  private String namedPrefix(String name) {
+    return NAMED_PREFIX + android.net.Uri.encode(name) + "/";
+  }
+
+  /** The names of the layouts saved for this orientation, in alphabetical order. */
+  public List<String> getSavedLayoutNames() {
+    String ending = "/" + mScreenId + "/" + getLayoutKey() + "/widget_count";
+    List<String> names = new ArrayList<>();
+    for (String key : getPrefs().getAll().keySet()) {
+      if (key.startsWith(NAMED_PREFIX) && key.endsWith(ending)) {
+        String encoded = key.substring(NAMED_PREFIX.length(), key.length() - ending.length());
+        if (!encoded.contains("/")) names.add(android.net.Uri.decode(encoded));
+      }
+    }
+    java.util.Collections.sort(names, String.CASE_INSENSITIVE_ORDER);
+    return names;
+  }
+
+  /** Keeps the widgets on screen under this name, for this orientation. */
+  public void saveNamedLayout(String name) {
+    String prefix = buildPrefix(namedPrefix(name), getLayoutKey());
+    android.content.SharedPreferences.Editor editor = getPrefs().edit();
+    removeKeys(editor, prefix);
+    editor.commit();
+    saveLayoutToPrefs(namedPrefix(name));
+  }
+
+  /** Puts the layout saved under this name on screen, and keeps it as the current one. */
+  public void applyNamedLayout(String name) {
+    String layoutKey = getLayoutKey();
+    String from = buildPrefix(namedPrefix(name), layoutKey);
+    String to = buildPrefix(COMMITTED_PREFIX, layoutKey);
+    android.content.SharedPreferences prefs = getPrefs();
+    if (!prefs.contains(from + "widget_count")) return;
+    android.content.SharedPreferences.Editor editor = prefs.edit();
+    removeKeys(editor, to);
+    for (java.util.Map.Entry<String, ?> e : prefs.getAll().entrySet()) {
+      if (!e.getKey().startsWith(from)) continue;
+      String key = to + e.getKey().substring(from.length());
+      Object v = e.getValue();
+      if (v instanceof String) editor.putString(key, (String) v);
+      else if (v instanceof Integer) editor.putInt(key, (Integer) v);
+      else if (v instanceof Float) editor.putFloat(key, (Float) v);
+      else if (v instanceof Boolean) editor.putBoolean(key, (Boolean) v);
+      else if (v instanceof java.util.Set) {
+        @SuppressWarnings("unchecked")
+        java.util.Set<String> set = (java.util.Set<String>) v;
+        editor.putStringSet(key, set);
+      }
+    }
+    editor.commit();
+    loadCommittedLayout();
+  }
+
+  public void deleteNamedLayout(String name) {
+    android.content.SharedPreferences.Editor editor = getPrefs().edit();
+    removeKeys(editor, buildPrefix(namedPrefix(name), getLayoutKey()));
+    editor.apply();
+  }
+
+  private void removeKeys(android.content.SharedPreferences.Editor editor, String prefix) {
+    for (String key : getPrefs().getAll().keySet()) {
+      if (key.startsWith(prefix)) editor.remove(key);
     }
   }
 

@@ -211,6 +211,8 @@ public class DrawerMenuController {
       mActivity.launchSettings();
     } else if (itemId == R.id.nav_edit_overlay) {
       state.getWidgets().setEditMode(true);
+    } else if (itemId == R.id.nav_layouts) {
+      LayoutsDialog.show(mActivity, state.getWidgets().getPrimaryWidgetLayout());
     } else if (itemId == R.id.nav_messages) {
       if (state.getMessageWindow() != null) state.getMessageWindow().showHistory();
     } else if (itemId == R.id.nav_overview) {

@@ -697,4 +697,6 @@
     <string name="game_stats_most">Most vanquished:</string>
     <string name="game_stats_unavailable">Available while the game waits for a command.</string>
     <string name="named_copies_just_now">Just now</string>
+    <string name="pref_aim_lines">Aim lines</string>
+    <string name="pref_aim_lines_summary">When a direction is asked, the eight lines from the hero, and a reticle on the first monster of each. A tap on a line chooses it.</string>
 </resources>

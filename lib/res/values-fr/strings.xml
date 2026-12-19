@@ -717,4 +717,6 @@
     <string name="game_stats_most">Les plus vaincues :</string>
     <string name="game_stats_unavailable">Disponible quand le jeu attend une commande.</string>
     <string name="named_copies_just_now">À l\'instant</string>
+    <string name="pref_aim_lines">Lignes de visée</string>
+    <string name="pref_aim_lines_summary">Quand une direction est demandée, les huit lignes partant du héros, et un réticule sur le premier monstre de chacune. Un appui sur une ligne la choisit.</string>
 </resources>

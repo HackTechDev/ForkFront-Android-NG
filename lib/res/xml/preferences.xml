@@ -182,6 +182,13 @@
                 android:key="damagePopup"/>
 
         <androidx.preference.CheckBoxPreference
+                android:title="@string/pref_aim_lines"
+                android:summary="@string/pref_aim_lines_summary"
+                android:persistent="true"
+                android:defaultValue="true"
+                android:key="aimLines"/>
+
+        <androidx.preference.CheckBoxPreference
                 android:title="@string/pref_theme_sounds"
                 android:summary="@string/pref_theme_sounds_summary"
                 android:persistent="true"

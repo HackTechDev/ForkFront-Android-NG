@@ -92,6 +92,7 @@ public class NHW_Map implements NH_Window {
   MapTooltip mTooltip;
   HeroAlerts mHeroAlerts;
   DamagePopup mDamagePopup;
+  final AimLines mAimLines;
   final MapInputCoordinator mMapInput;
   final ByteDecoder mDecoder;
   int mBorderColor;
@@ -136,6 +137,7 @@ public class NHW_Map implements NH_Window {
     mGameBackgroundColor = 0xFF000000;
     clear();
     setContext(context);
+    mAimLines = new AimLines(mDisplayDensity);
     mHeroAlerts = new HeroAlerts(this, mDisplayDensity);
     status.addListener(mHeroAlerts);
     mDamagePopup = new DamagePopup(this, mDisplayDensity);

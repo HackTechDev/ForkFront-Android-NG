@@ -401,6 +401,8 @@ public final class NhEngineCallbacks implements NH_Handler {
   @Override
   public void highlightDPad() {
     mCommands.setDPadActive(true);
+    NHW_Map aimMap = mMapProvider.get();
+    if (aimMap != null) aimMap.redraw();
     mScope.runOnActivity(
         () -> {
           AppCompatActivity activity = mScope.getActivity();
@@ -423,6 +425,8 @@ public final class NhEngineCallbacks implements NH_Handler {
   @Override
   public void hideDPad() {
     mCommands.setDPadActive(false);
+    NHW_Map aimMap = mMapProvider.get();
+    if (aimMap != null) aimMap.redraw();
     // updateVisibleState() in NH_State is empty, so skipping for now.
     // If we need to preserve the call chain, we'd need NH_State reference.
   }

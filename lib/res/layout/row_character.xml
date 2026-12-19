@@ -16,15 +16,32 @@
 	android:focusable="true"
 	android:clickable="true">
 
-	<TextView
-		android:id="@+id/character_identity"
-		style="@style/ListText1"
+	<LinearLayout
+		android:orientation="vertical"
 		android:layout_width="0dp"
 		android:layout_height="wrap_content"
-		android:layout_weight="1"
-		android:ellipsize="end"
-		android:maxLines="1"
-		android:textColor="?attr/colorOnSurface"/>
+		android:layout_weight="1">
+
+		<TextView
+			android:id="@+id/character_identity"
+			style="@style/ListText1"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:ellipsize="end"
+			android:maxLines="1"
+			android:textColor="?attr/colorOnSurface"/>
+
+		<!-- Where the game stood at the last save -->
+		<TextView
+			android:id="@+id/character_details"
+			android:layout_width="match_parent"
+			android:layout_height="wrap_content"
+			android:ellipsize="end"
+			android:maxLines="1"
+			android:textAppearance="?attr/textAppearanceBodySmall"
+			android:textColor="?attr/colorOnSurfaceVariant"
+			android:visibility="gone"/>
+	</LinearLayout>
 
 	<LinearLayout
 		android:id="@+id/chip_container"

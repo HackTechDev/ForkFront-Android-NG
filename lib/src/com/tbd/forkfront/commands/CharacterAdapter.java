@@ -74,6 +74,7 @@ public class CharacterAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
   class CharacterViewHolder extends RecyclerView.ViewHolder {
     TextView identityText;
+    TextView detailsText;
     TextView raceChip;
     TextView alignmentChip;
     TextView wizardChip;
@@ -84,6 +85,7 @@ public class CharacterAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
       super(itemView);
       root = itemView.findViewById(R.id.character_row_root);
       identityText = itemView.findViewById(R.id.character_identity);
+      detailsText = itemView.findViewById(R.id.character_details);
       raceChip = itemView.findViewById(R.id.chip_race);
       alignmentChip = itemView.findViewById(R.id.chip_alignment);
       wizardChip = itemView.findViewById(R.id.chip_wizard);
@@ -106,6 +108,9 @@ public class CharacterAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
 
     void bind(String name, boolean isLast) {
       SaveMetadata meta = SaveMetadata.load(saveDir, name);
+      String details = meta.getSummary();
+      detailsText.setText(details);
+      detailsText.setVisibility(details.isEmpty() ? View.GONE : View.VISIBLE);
       if (meta.hasMetadata()) {
         identityText.setText(
             itemView.getResources().getString(R.string.character_identity, name, meta.getRole()));

@@ -14,6 +14,7 @@ public class SaveMetadata {
   private final String alignment;
   private final boolean wizard;
   private final boolean hasMetadata;
+  private String summary = "";
 
   public SaveMetadata(
       String role,
@@ -70,13 +71,22 @@ public class SaveMetadata {
       return new SaveMetadata("", "", "", "", false, false);
     }
 
-    return new SaveMetadata(
-        values.get("role"),
-        values.get("race"),
-        values.get("gender"),
-        values.get("alignment"),
-        "1".equals(values.get("wizard")),
-        true);
+    SaveMetadata meta =
+        new SaveMetadata(
+            values.get("role"),
+            values.get("race"),
+            values.get("gender"),
+            values.get("alignment"),
+            "1".equals(values.get("wizard")),
+            true);
+    String summary = values.get("summary");
+    if (summary != null) meta.summary = summary;
+    return meta;
+  }
+
+  /** Where the game stood at the last save, as on the status line: "Dlvl:2 HP:16(16) T:1". */
+  public String getSummary() {
+    return summary;
   }
 
   public String getRole() {

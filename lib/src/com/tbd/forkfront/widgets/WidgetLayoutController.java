@@ -335,15 +335,50 @@ public class WidgetLayoutController {
     data.type = "item";
     data.label = label;
     data.command = command;
-    data.w = (int) (140 * density);
+    // Wide enough for the name, which buttons cut short
+    android.graphics.Paint paint = new android.graphics.Paint();
+    paint.setTextSize(15 * layout.getResources().getDisplayMetrics().scaledDensity);
+    int textWidth = (int) paint.measureText(label);
+    data.w =
+        Math.max(
+            (int) (100 * density),
+            Math.min((int) (300 * density), textWidth + (int) (72 * density)));
     data.h = (int) (56 * density);
-    data.x = Math.max(0, (layout.getWidth() - data.w) / 2);
-    data.y = Math.max(0, layout.getHeight() / 3);
+    android.graphics.Point spot = findFreeSpot(layout, data.w, data.h, (int) (8 * density));
+    data.x = spot.x;
+    data.y = spot.y;
     ControlWidget widget = layout.createWidget(data);
     if (widget == null) return;
     widget.setWidgetData(data);
     layout.addWidget(widget);
     layout.saveLayout();
+  }
+
+  /**
+   * A place for a new widget that covers no other one, in the lower half of the screen, away from
+   * the hero; the middle of that half if there is none.
+   */
+  static android.graphics.Point findFreeSpot(WidgetLayout layout, int w, int h, int step) {
+    int width = layout.getWidth();
+    int height = layout.getHeight();
+    android.graphics.Rect spot = new android.graphics.Rect();
+    android.graphics.Rect other = new android.graphics.Rect();
+    for (int y = height / 2; y + h <= height; y += step) {
+      for (int x = width - w; x >= 0; x -= step) {
+        spot.set(x, y, x + w, y + h);
+        boolean free = true;
+        for (int i = 0; i < layout.getChildCount() && free; i++) {
+          View child = layout.getChildAt(i);
+          if (!(child instanceof ControlWidget) || child.getVisibility() != View.VISIBLE) continue;
+          // Where the widget is kept: its view may not be laid out yet
+          ControlWidget.WidgetData d = ((ControlWidget) child).getWidgetData();
+          other.set((int) d.x, (int) d.y, (int) d.x + d.w, (int) d.y + d.h);
+          if (android.graphics.Rect.intersects(spot, other)) free = false;
+        }
+        if (free) return new android.graphics.Point(x, y);
+      }
+    }
+    return new android.graphics.Point(Math.max(0, (width - w) / 2), Math.max(0, height / 2));
   }
 
   public void addMinimapWidget(AppCompatActivity activity) {

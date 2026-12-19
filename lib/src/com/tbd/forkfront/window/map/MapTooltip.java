@@ -7,7 +7,7 @@ import android.os.SystemClock;
 
 /** The name of a monster or object, shown in a bubble above its square for a moment. */
 final class MapTooltip {
-  static final long DURATION_MS = 2500;
+  static final long DURATION_MS = 4000;
 
   private final Paint mBack = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint mBorder = new Paint(Paint.ANTI_ALIAS_FLAG);

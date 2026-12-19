@@ -318,14 +318,16 @@ public class NHW_Map implements NH_Window {
 
   /** Shows the button that brings the map back on the hero only when it is elsewhere. */
   private void updateRecenterButton() {
-    if (mContext == null) return;
+    // Also called while the viewport is being made
+    if (mContext == null || mViewport == null) return;
     View button = mContext.findViewById(R.id.btn_recenter);
     if (button == null) return;
     boolean away = mViewport.isAwayFromHero();
     button.post(
         () -> {
           button.setOnClickListener(v -> mViewport.centerView(mPlayerPos.x, mPlayerPos.y));
-          button.setVisibility(away ? View.VISIBLE : View.GONE);
+          // Never GONE: a new layout would center the map on the hero again
+          button.setVisibility(away ? View.VISIBLE : View.INVISIBLE);
         });
   }
 

@@ -137,7 +137,7 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="@string/ui_recenter"
                 android:src="@drawable/ic_recenter"
-                android:visibility="gone" />
+                android:visibility="invisible" />
 
             <!-- In the middle, where there are the fewest widgets -->
             <include

@@ -19,6 +19,9 @@ final class DamagePopup
   /** Messages older than this are not the cause of the loss. */
   private static final long CAUSE_MS = 1500;
 
+  /** Losses closer than this are one turn's blows: shown as their sum. */
+  static final long SAME_TURN_MS = 600;
+
   private final NHW_Map mMap;
   private final Paint mNumber = new Paint(Paint.ANTI_ALIAS_FLAG);
   private final Paint mBack = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -35,6 +38,7 @@ final class DamagePopup
   private String mCause;
   private long mShownAt;
   private long mDuration;
+  private int mLost;
 
   DamagePopup(NHW_Map map, float density) {
     mMap = map;
@@ -67,8 +71,9 @@ final class DamagePopup
     mHp = hp;
     if (lost <= 0) return;
     long now = SystemClock.uptimeMillis();
-    mShown = "\u2212" + lost;
-    boolean big = isBig(lost, mHpMax);
+    mLost = addLoss(mShown != null ? mLost : 0, mShownAt, lost, now);
+    mShown = "\u2212" + mLost;
+    boolean big = isBig(mLost, mHpMax);
     mCause = big && mLastMessage != null && now - mLastMessageAt < CAUSE_MS ? mLastMessage : null;
     mShownAt = now;
     mDuration = mCause != null ? BIG_DURATION_MS : DURATION_MS;
@@ -83,6 +88,11 @@ final class DamagePopup
             t);
       }
     }
+  }
+
+  /** The loss to show: added to the one shown if it came in the same turn. */
+  static int addLoss(int shown, long shownAt, int lost, long now) {
+    return shown > 0 && now - shownAt < SAME_TURN_MS ? shown + lost : lost;
   }
 
   private static int parse(String value, int fallback) {

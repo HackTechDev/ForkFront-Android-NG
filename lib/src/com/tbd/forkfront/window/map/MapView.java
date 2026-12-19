@@ -51,6 +51,8 @@ class MapView extends TextureView implements TextureView.SurfaceTextureListener 
     mIsRendering = false;
     mNeedsRedraw = true;
 
+    getViewTreeObserver().addOnGlobalLayoutListener(this::updateWidgetRects);
+
     // Set up WindowInsets listener for edge-to-edge support
     ViewCompat.setOnApplyWindowInsetsListener(
         this,
@@ -179,6 +181,40 @@ class MapView extends TextureView implements TextureView.SurfaceTextureListener 
             }
           }
         }
+      }
+    }
+  }
+
+  /** Notes where the widgets over the map are, after each layout. */
+  private void updateWidgetRects() {
+    int[] me = new int[2];
+    int[] other = new int[2];
+    getLocationOnScreen(me);
+    java.util.List<float[]> rects = new java.util.ArrayList<>();
+    collectWidgets(getRootView(), me, other, rects);
+    float[][] found = rects.toArray(new float[0][]);
+    if (!java.util.Arrays.deepEquals(found, mMap.mWidgetRects)) {
+      mMap.mWidgetRects = found;
+      requestRedraw();
+    }
+  }
+
+  private static void collectWidgets(
+      View view, int[] me, int[] other, java.util.List<float[]> rects) {
+    if (view.getVisibility() != View.VISIBLE) return;
+    if (view instanceof com.tbd.forkfront.widgets.ControlWidget) {
+      if (view.getWidth() > 0 && view.getHeight() > 0) {
+        view.getLocationOnScreen(other);
+        float l = other[0] - me[0];
+        float t = other[1] - me[1];
+        rects.add(new float[] {l, t, l + view.getWidth(), t + view.getHeight()});
+      }
+      return;
+    }
+    if (view instanceof ViewGroup) {
+      ViewGroup group = (ViewGroup) view;
+      for (int i = 0; i < group.getChildCount(); i++) {
+        collectWidgets(group.getChildAt(i), me, other, rects);
       }
     }
   }

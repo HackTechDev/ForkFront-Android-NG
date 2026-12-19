@@ -93,6 +93,10 @@ public class NHW_Map implements NH_Window {
   HeroAlerts mHeroAlerts;
   DamagePopup mDamagePopup;
   final AimLines mAimLines;
+
+  /** The widgets over the map, left, top, right and bottom, for the edge markers to avoid them. */
+  volatile float[][] mWidgetRects;
+
   final MapInputCoordinator mMapInput;
   final ByteDecoder mDecoder;
   int mBorderColor;

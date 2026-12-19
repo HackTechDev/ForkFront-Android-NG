@@ -92,9 +92,51 @@ final class EdgeMarkers {
         }
         float mx = Math.max(left, Math.min(right, cx));
         float my = Math.max(top, Math.min(bottom, cy));
+        float[][] widgets = map.mWidgetRects;
+        if (widgets != null && widgets.length > 0) {
+          float[] moved = avoid(mx, my, mSize, inset, left, top, right, bottom, widgets);
+          mx = moved[0];
+          my = moved[1];
+        }
         arrow(canvas, mx, my, (float) Math.atan2(cy - my, cx - mx), color);
       }
     }
+  }
+
+  /**
+   * Where to draw a marker so that no widget hides it: beside the widget that covers it, on the
+   * side of the map. Its place is kept when there is no free place inside the frame.
+   *
+   * @param widgets left, top, right and bottom of each widget, in the coordinates of the map
+   */
+  static float[] avoid(
+      float x,
+      float y,
+      float size,
+      float inset,
+      float left,
+      float top,
+      float right,
+      float bottom,
+      float[][] widgets) {
+    float mx = x;
+    float my = y;
+    for (int tries = 0; tries < 4; tries++) {
+      float[] hit = null;
+      for (float[] w : widgets) {
+        if (mx + size > w[0] && mx - size < w[2] && my + size > w[1] && my - size < w[3]) {
+          hit = w;
+          break;
+        }
+      }
+      if (hit == null) return new float[] {mx, my};
+      if (x >= right) mx = hit[0] - inset;
+      else if (x <= left) mx = hit[2] + inset;
+      else if (y <= top) my = hit[3] + inset;
+      else my = hit[1] - inset;
+      if (mx < left || mx > right || my < top || my > bottom) break;
+    }
+    return new float[] {x, y};
   }
 
   private void arrow(Canvas canvas, float x, float y, float angle, int color) {

@@ -673,4 +673,6 @@
     <string name="level_features_distance">%1$s, %2$d steps away</string>
     <string name="pref_danger_alert">Danger next to the hero</string>
     <string name="pref_danger_alert_summary">A faint red edge while a hostile monster is next to the hero.</string>
+    <string name="pref_damage_popup">Hit points lost</string>
+    <string name="pref_damage_popup_summary">Shown above the hero. After a big loss, with the message that names what hit.</string>
 </resources>

@@ -175,6 +175,13 @@
                 android:key="dangerAlert"/>
 
         <androidx.preference.CheckBoxPreference
+                android:title="@string/pref_damage_popup"
+                android:summary="@string/pref_damage_popup_summary"
+                android:persistent="true"
+                android:defaultValue="true"
+                android:key="damagePopup"/>
+
+        <androidx.preference.CheckBoxPreference
                 android:title="@string/pref_theme_sounds"
                 android:summary="@string/pref_theme_sounds_summary"
                 android:persistent="true"

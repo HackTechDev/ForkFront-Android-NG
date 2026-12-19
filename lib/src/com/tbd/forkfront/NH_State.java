@@ -139,6 +139,7 @@ public class NH_State implements ForkFrontHost {
       }
       if (mMap == null) {
         mMap = new NHW_Map(activity, mTileset, mStatus, mCommands, mMapInput, mDecoder);
+        mMap.listenToMessages(mMessage);
       }
 
       mWidgets.attachPrimary((WidgetLayout) activity.findViewById(R.id.widgetLayout1));

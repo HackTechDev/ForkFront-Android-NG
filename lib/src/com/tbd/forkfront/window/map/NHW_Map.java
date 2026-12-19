@@ -91,6 +91,7 @@ public class NHW_Map implements NH_Window {
   final EngineCommands mCommands;
   MapTooltip mTooltip;
   HeroAlerts mHeroAlerts;
+  DamagePopup mDamagePopup;
   final MapInputCoordinator mMapInput;
   final ByteDecoder mDecoder;
   int mBorderColor;
@@ -137,6 +138,13 @@ public class NHW_Map implements NH_Window {
     setContext(context);
     mHeroAlerts = new HeroAlerts(this, mDisplayDensity);
     status.addListener(mHeroAlerts);
+    mDamagePopup = new DamagePopup(this, mDisplayDensity);
+    status.addListener(mDamagePopup);
+  }
+
+  /** The messages name what hit the hero, after a big loss of hit points. */
+  public void listenToMessages(com.tbd.forkfront.window.message.NHW_Message messages) {
+    messages.addListener(mDamagePopup);
   }
 
   @Override

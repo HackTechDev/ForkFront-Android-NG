@@ -21,6 +21,7 @@ class MapRenderer {
   private EdgeMarkers mEdgeMarkers;
   private volatile boolean mShowEdgeMarkers = true;
   private volatile boolean mShowHeroAlerts = true;
+  private volatile boolean mShowDamage = true;
   TextPaint mPaint;
   Typeface mTypeface;
   final float mBaseTextSize;
@@ -48,6 +49,9 @@ class MapRenderer {
             .getBoolean("edgeMarkers", true);
     mShowHeroAlerts =
         PreferenceManager.getDefaultSharedPreferences(mMap.mContext).getBoolean("heroAlerts", true);
+    mShowDamage =
+        PreferenceManager.getDefaultSharedPreferences(mMap.mContext)
+            .getBoolean("damagePopup", true);
 
     // Create preference change listener (registered in surfaceCreated)
     mPrefListener =
@@ -60,6 +64,8 @@ class MapRenderer {
             } else if ("edgeMarkers".equals(key)) {
               mShowEdgeMarkers = sharedPreferences.getBoolean(key, true);
               if (mMap.mUI != null) mMap.mUI.requestRedraw();
+            } else if ("damagePopup".equals(key)) {
+              mShowDamage = sharedPreferences.getBoolean(key, true);
             } else if ("heroAlerts".equals(key)) {
               mShowHeroAlerts = sharedPreferences.getBoolean(key, true);
               if (mMap.mUI != null) mMap.mUI.requestRedraw();
@@ -111,6 +117,7 @@ class MapRenderer {
             getScaledTileHeight());
       }
       if (mShowHeroAlerts && mMap.mHeroAlerts != null) mMap.mHeroAlerts.draw(canvas, this);
+      if (mShowDamage && mMap.mDamagePopup != null) mMap.mDamagePopup.draw(canvas, this);
       if (mMap.mTooltip != null) mMap.mTooltip.draw(canvas, this);
     }
   }

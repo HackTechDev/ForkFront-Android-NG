@@ -104,6 +104,7 @@ class MapRenderer {
             getScaledTileWidth(),
             getScaledTileHeight());
       }
+      if (mMap.mTooltip != null) mMap.mTooltip.draw(canvas, this);
     }
   }
 

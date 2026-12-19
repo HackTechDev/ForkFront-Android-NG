@@ -6,6 +6,8 @@ import android.os.Looper;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.ViewConfiguration;
+import androidx.preference.PreferenceManager;
+import com.tbd.forkfront.engine.NetHackIO;
 import java.util.Arrays;
 import java.util.List;
 
@@ -329,6 +331,23 @@ class MapGestureController {
       return;
     }
 
+    final boolean panned = mIsViewPanned;
+    if (!bLongClick
+        && showTooltip(
+            tileX,
+            tileY,
+            () -> {
+              mIsViewPanned = panned;
+              act(tileX, tileY, dx, dy, distFromSelfSquared, false);
+            })) {
+      mIsViewPanned = false;
+      return;
+    }
+    act(tileX, tileY, dx, dy, distFromSelfSquared, bLongClick);
+  }
+
+  private void act(
+      int tileX, int tileY, float dx, float dy, float distFromSelfSquared, boolean bLongClick) {
     switch (getTouchResult(tileX, tileY, distFromSelfSquared)) {
       case SEND_MY_POS:
         tileX = mMap.mPlayerPos.x;
@@ -353,6 +372,34 @@ class MapGestureController {
         break;
     }
     mIsViewPanned = false;
+  }
+
+  /**
+   * A tap on a monster or object two squares or more away shows its name; a second tap on it acts
+   * as usual. Calls {@code act} when the engine sees nothing to name there.
+   */
+  private boolean showTooltip(int tileX, int tileY, Runnable act) {
+    if (!PreferenceManager.getDefaultSharedPreferences(mView.getContext())
+        .getBoolean("mapTooltips", true)) return false;
+    if (mMap.mCommands.isMouseLocked() || mMap.mCommands.expectsDirection()) return false;
+    if (tileX < 0 || tileX >= NHW_Map.TileCols || tileY < 0 || tileY >= NHW_Map.TileRows)
+      return false;
+    int distance =
+        Math.max(Math.abs(tileX - mMap.mPlayerPos.x), Math.abs(tileY - mMap.mPlayerPos.y));
+    if (distance < 2) return false;
+    if (mMap.isTooltipShownAt(tileX, tileY)) {
+      mMap.clearTooltip();
+      return false;
+    }
+    mMap.mCommands.query(
+        NetHackIO.QUERY_SQUARE_NAME,
+        tileX,
+        tileY,
+        lines -> {
+          if (lines != null && lines.length > 0) mMap.showTooltip(tileX, tileY, lines[0]);
+          else act.run();
+        });
+    return true;
   }
 
   /**

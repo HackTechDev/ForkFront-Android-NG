@@ -218,6 +218,13 @@
 			android:key="edgeMarkers"/>
 
 		<androidx.preference.CheckBoxPreference
+			android:title="@string/pref_map_tooltips"
+			android:summary="@string/pref_map_tooltips_summary"
+			android:persistent="true"
+			android:defaultValue="true"
+			android:key="mapTooltips"/>
+
+		<androidx.preference.CheckBoxPreference
 			android:title="@string/pref_monospace"
 			android:summary="@string/pref_monospace_summary"
 			android:persistent="true"

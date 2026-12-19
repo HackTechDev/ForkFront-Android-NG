@@ -54,6 +54,10 @@ public interface EngineCommandSender {
   @AnyThread
   void requestObjectInfo(char letter, Consumer<String[]> receiver);
 
+  /** See {@link NetHackIO#query}. */
+  @AnyThread
+  void query(int kind, int a, int b, Consumer<String[]> receiver);
+
   @AnyThread
   void equip(int slot, char letter, Runnable refused);
 

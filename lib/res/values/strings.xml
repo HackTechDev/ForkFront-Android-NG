@@ -660,4 +660,6 @@
     <string name="layouts_name">Name of the layout</string>
     <string name="layouts_saved">Layout “%1$s” saved</string>
     <string name="layouts_applied">Layout “%1$s” applied</string>
+    <string name="pref_map_tooltips">Names on the map</string>
+    <string name="pref_map_tooltips_summary">A tap on a monster or an object away from the hero shows its name. Tap it again to go there.</string>
 </resources>

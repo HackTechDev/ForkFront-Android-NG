@@ -48,6 +48,7 @@ public class NetHackIO implements EngineCommandSender {
     SAVE_STATE,
     EQUIPMENT,
     OBJECT_INFO,
+    QUERY,
     EQUIP,
     ABORT;
   }
@@ -95,6 +96,25 @@ public class NetHackIO implements EngineCommandSender {
     @Override
     public CmdType type() {
       return CmdType.OBJECT_INFO;
+    }
+  }
+
+  private static class QueryCmd implements Cmd {
+    private final int kind;
+    private final int a;
+    private final int b;
+    private final Consumer<String[]> receiver;
+
+    QueryCmd(int kind, int a, int b, Consumer<String[]> receiver) {
+      this.kind = kind;
+      this.a = a;
+      this.b = b;
+      this.receiver = receiver;
+    }
+
+    @Override
+    public CmdType type() {
+      return CmdType.QUERY;
     }
   }
 
@@ -258,6 +278,17 @@ public class NetHackIO implements EngineCommandSender {
     mCmdQue.add(new ObjectInfoCmd(letter, receiver));
   }
 
+  /** The name of the monster or object seen on a square (one line). */
+  public static final int QUERY_SQUARE_NAME = 1;
+
+  /**
+   * Asks the engine for information while it waits for a command. The receiver is called on the UI
+   * thread, with null when there is nothing or the game is not waiting for a command.
+   */
+  public void query(int kind, int a, int b, Consumer<String[]> receiver) {
+    mCmdQue.add(new QueryCmd(kind, a, b, receiver));
+  }
+
   /**
    * Puts the object with this inventory letter in a slot of the equipment, or empties the slot for
    * '-'. Runs the usual command of the game, with its rules and its messages.
@@ -405,6 +436,11 @@ public class NetHackIO implements EngineCommandSender {
         ObjectInfoCmd info = (ObjectInfoCmd) cmd;
         String[] lines = GetObjectInfo(info.letter);
         mHandler.post(() -> info.receiver.accept(lines));
+        break;
+      case QUERY:
+        QueryCmd query = (QueryCmd) cmd;
+        String[] answer = Query(query.kind, query.a, query.b);
+        mHandler.post(() -> query.receiver.accept(answer));
         break;
       case EQUIP:
         EquipCmd equip = (EquipCmd) cmd;
@@ -952,6 +988,8 @@ public class NetHackIO implements EngineCommandSender {
   private native String[][] GetEquipment();
 
   private native String[] GetObjectInfo(int letter);
+
+  private native String[] Query(int kind, int a, int b);
 
   private native int PrepareEquip(int slot, int letter);
 

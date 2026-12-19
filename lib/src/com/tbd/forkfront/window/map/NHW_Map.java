@@ -89,6 +89,7 @@ public class NHW_Map implements NH_Window {
   boolean mIsBlocking;
   private int mWid;
   final EngineCommands mCommands;
+  MapTooltip mTooltip;
   final MapInputCoordinator mMapInput;
   final ByteDecoder mDecoder;
   int mBorderColor;
@@ -353,6 +354,29 @@ public class NHW_Map implements NH_Window {
 
   public void cliparound(final int tileX, final int tileY, final int playerX, final int playerY) {
     mViewport.cliparound(tileX, tileY, playerX, playerY);
+  }
+
+  /** Shows the name of what is on this square for a moment. */
+  void showTooltip(int tileX, int tileY, String name) {
+    if (mUI == null) return;
+    if (mTooltip == null) mTooltip = new MapTooltip(mDisplayDensity);
+    mTooltip.show(tileX, tileY, name);
+    mUI.requestRedraw();
+    mUI.postDelayed(
+        () -> {
+          if (mUI != null) mUI.requestRedraw();
+        },
+        MapTooltip.DURATION_MS + 50);
+  }
+
+  boolean isTooltipShownAt(int tileX, int tileY) {
+    return mTooltip != null && mTooltip.isShownAt(tileX, tileY);
+  }
+
+  void clearTooltip() {
+    if (mTooltip == null) return;
+    mTooltip.clear();
+    if (mUI != null) mUI.requestRedraw();
   }
 
   public void centerView(final int tileX, final int tileY) {

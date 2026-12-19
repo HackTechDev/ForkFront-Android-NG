@@ -281,6 +281,9 @@ public class NetHackIO implements EngineCommandSender {
   /** The name of the monster or object seen on a square (one line). */
   public static final int QUERY_SQUARE_NAME = 1;
 
+  /** The places the hero remembers on the level: x, y, distance and name, separated by tabs. */
+  public static final int QUERY_LEVEL_FEATURES = 2;
+
   /**
    * Asks the engine for information while it waits for a command. The receiver is called on the UI
    * thread, with null when there is nothing or the game is not waiting for a command.

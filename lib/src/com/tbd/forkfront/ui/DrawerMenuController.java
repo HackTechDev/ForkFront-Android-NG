@@ -216,7 +216,7 @@ public class DrawerMenuController {
     } else if (itemId == R.id.nav_messages) {
       if (state.getMessageWindow() != null) state.getMessageWindow().showHistory();
     } else if (itemId == R.id.nav_overview) {
-      state.getCommands().sendStringCmd("#overview\n");
+      LevelFeaturesDialog.show(mActivity, state);
     } else if (itemId == R.id.nav_equipment) {
       EquipmentPage.open(mActivity, state);
     } else if (itemId == R.id.nav_hero_look) {

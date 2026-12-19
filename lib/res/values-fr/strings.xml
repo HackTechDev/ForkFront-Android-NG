@@ -686,4 +686,9 @@
     <string name="pref_hero_alerts_summary">Étiquettes colorées sous le héros : jaunes, puis rouges quand cela devient dangereux.</string>
     <string name="object_shortcut">Raccourci</string>
     <string name="object_shortcut_added">Bouton « %1$s » ajouté. Déplacez-le avec Modifier l\'affichage.</string>
+    <string name="level_features_title">Sur cet étage</string>
+    <string name="level_features_none">Rien de remarquable n\'a encore été vu sur cet étage.</string>
+    <string name="level_features_all">Tout le donjon</string>
+    <string name="level_features_here">%1$s (ici)</string>
+    <string name="level_features_distance">%1$s, à %2$d pas</string>
 </resources>

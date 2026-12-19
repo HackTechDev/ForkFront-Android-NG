@@ -17,6 +17,7 @@ import com.tbd.forkfront.ui.LayoutConfiguration;
 import com.tbd.forkfront.ui.StockLayoutEvaluator;
 import com.tbd.forkfront.ui.ThemeUtils;
 import com.tbd.forkfront.widgets.CommandPaletteWidget;
+import com.tbd.forkfront.widgets.ContextActionButton;
 import com.tbd.forkfront.widgets.ControlWidget;
 import com.tbd.forkfront.widgets.MessageWidget;
 import com.tbd.forkfront.widgets.MinimapWidget;
@@ -446,6 +447,12 @@ public class WidgetLayout extends FrameLayout {
       ControlWidget w = new ControlWidget(getContext(), btn, "palette");
       w.getWidgetData().label = data.label;
       return w;
+    } else if ("action".equals(data.type)) {
+      if (mController != null) {
+        MaterialButton btn = ThemeUtils.createButtonText(getContext());
+        ContextActionButton.bind(btn, mController.getContextActions(), mCommands, this::isEditMode);
+        return new ControlWidget(getContext(), btn, "action");
+      }
     } else if ("status".equals(data.type)) {
       if (mController != null && mController.getStatusWindow() != null) {
         ControlWidget w = new StatusWidget(getContext(), mController.getStatusWindow());

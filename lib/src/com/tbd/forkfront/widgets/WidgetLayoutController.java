@@ -307,6 +307,21 @@ public class WidgetLayoutController {
     layout.addWidget(messageWidget);
   }
 
+  /** A button whose command follows the hero's square. */
+  public void addActionWidgetForLayout(final WidgetLayout layout) {
+    float density = layout.getResources().getDisplayMetrics().density;
+    ControlWidget.WidgetData data = new ControlWidget.WidgetData();
+    data.type = "action";
+    data.x = 100;
+    data.y = 100;
+    data.w = (int) (120 * density);
+    data.h = (int) (60 * density);
+    ControlWidget widget = layout.createWidget(data);
+    if (widget == null) return;
+    widget.setWidgetData(data);
+    layout.addWidget(widget);
+  }
+
   public void addMinimapWidget(AppCompatActivity activity) {
     addMinimapWidgetForLayout(activity, mPrimaryWidgetLayout);
   }
@@ -372,7 +387,8 @@ public class WidgetLayoutController {
       activity.getString(R.string.command_palette),
       activity.getString(R.string.widget_status),
       activity.getString(R.string.widget_message),
-      activity.getString(R.string.widget_minimap)
+      activity.getString(R.string.widget_minimap),
+      activity.getString(R.string.widget_action)
     };
     new MaterialAlertDialogBuilder(activity)
         .setTitle(R.string.add_widget)
@@ -400,6 +416,9 @@ public class WidgetLayoutController {
                   break;
                 case 6:
                   addMinimapWidgetForLayout(activity, layout);
+                  break;
+                case 7:
+                  addActionWidgetForLayout(layout);
                   break;
               }
             })

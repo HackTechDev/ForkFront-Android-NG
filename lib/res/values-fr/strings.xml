@@ -662,7 +662,9 @@
     <string name="hero_look_feminine">Féminin</string>
     <string name="hero_look_masculine">Masculin</string>
     <string name="hero_look_other_sex_applied">Apparence mise sur la tuile de l\'autre sexe : enregistrez pour la garder.</string>
-    <string name="pref_hero_height">Hauteur du héros à l\'écran</string>
+    <string name="pref_hero_height">Hauteur du héros à l\'écran (portrait)</string>
     <string name="pref_hero_height_summary">Où la carte garde le héros, depuis le haut de l\'écran</string>
     <string name="pref_hero_height_message" formatted="false">De tout en haut (20 %) au milieu (50 %)</string>
+    <string name="pref_hero_height_land">Hauteur du héros à l\'écran (paysage)</string>
+    <string name="pref_hero_height_land_summary">La même chose, téléphone tenu en largeur</string>
 </resources>

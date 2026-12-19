@@ -11,6 +11,7 @@ import com.tbd.forkfront.ui.Util;
 class MapViewport {
   private static final double ZOOM_BASE = 1.005;
   private static final int DEFAULT_HERO_HEIGHT = 35;
+  private static final int DEFAULT_HERO_HEIGHT_LAND = 50;
 
   enum Travel {
     Never,
@@ -100,10 +101,19 @@ class MapViewport {
     }
   }
 
-  /** Where the hero stays, as a fraction of the map height from the top: above the controls. */
+  /**
+   * Where the hero stays, as a fraction of the map height from the top: above the controls in
+   * portrait, between them in landscape, where they are on the sides.
+   */
   float heroHeight() {
     SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(mMap.mContext);
-    int percent = prefs.getInt("heroHeight", DEFAULT_HERO_HEIGHT);
+    boolean landscape =
+        mMap.mContext.getResources().getConfiguration().orientation
+            == Configuration.ORIENTATION_LANDSCAPE;
+    int percent =
+        landscape
+            ? prefs.getInt("heroHeightLand", DEFAULT_HERO_HEIGHT_LAND)
+            : prefs.getInt("heroHeight", DEFAULT_HERO_HEIGHT);
     return Math.min(Math.max(percent, 20), 50) / 100.f;
   }
 

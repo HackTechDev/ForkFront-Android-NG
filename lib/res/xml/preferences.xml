@@ -199,6 +199,17 @@
 			forkfront:min="20"
 			android:max="50"/>
 
+		<com.tbd.forkfront.settings.SliderPreference
+			android:title="@string/pref_hero_height_land"
+			android:summary="@string/pref_hero_height_land_summary"
+			android:persistent="true"
+			android:key="heroHeightLand"
+			android:dialogMessage="@string/pref_hero_height_message"
+			android:defaultValue="50"
+			android:text=" %"
+			forkfront:min="20"
+			android:max="50"/>
+
 		<androidx.preference.CheckBoxPreference
 			android:title="@string/pref_monospace"
 			android:summary="@string/pref_monospace_summary"

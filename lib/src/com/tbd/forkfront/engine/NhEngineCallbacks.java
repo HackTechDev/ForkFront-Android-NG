@@ -360,6 +360,13 @@ public final class NhEngineCallbacks implements NH_Handler {
   public void cliparound(
       int x, int y, int playerX, int playerY, int objectFlags, int nearbyMonsters) {
     mContextActions.onCliparound(x, y, playerX, playerY, objectFlags, nearbyMonsters);
+    AppCompatActivity activity = mScope.getActivity();
+    if (activity != null) {
+      com.tbd.forkfront.widgets.LowHealthView edge =
+          activity.findViewById(com.tbd.forkfront.R.id.low_health);
+      // 512: a hostile monster seen next to the hero
+      if (edge != null) edge.setDanger((objectFlags & 512) != 0);
+    }
   }
 
   @MainThread

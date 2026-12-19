@@ -16,10 +16,14 @@ import androidx.preference.PreferenceManager;
 import com.tbd.forkfront.R;
 import com.tbd.forkfront.ui.ThemeUtils;
 
-/** Red edge over the game when few hit points are left, with a vibration at each loss. */
+/**
+ * Red edge over the game when few hit points are left, with a vibration at each loss. A fainter one
+ * when a hostile monster is next to the hero.
+ */
 public class LowHealthView extends View {
   private static final int EDGE_DP = 28;
   private static final float STEADY_ALPHA = 0.6f;
+  private static final float DANGER_ALPHA = 0.3f;
   private static final long FLASH_MS = 600;
 
   private final Paint mPaint = new Paint();
@@ -28,6 +32,7 @@ public class LowHealthView extends View {
   private final float mEdge;
   // Left, top, right, bottom
   private final Shader[] mShaders = new Shader[4];
+  private boolean mDanger;
 
   public LowHealthView(Context context, @Nullable AttributeSet attrs) {
     super(context, attrs);
@@ -46,18 +51,34 @@ public class LowHealthView extends View {
     animate().alpha(STEADY_ALPHA).setDuration(FLASH_MS);
   }
 
+  /** A hostile monster is next to the hero, or no longer is. */
+  public void setDanger(boolean danger) {
+    if (danger == mDanger) return;
+    mDanger = danger;
+    updateVisibility();
+  }
+
   /** No game, or its hit points are not known. */
   public void reset() {
     mHealth.reset();
+    mDanger = false;
     updateVisibility();
   }
 
   private void updateVisibility() {
-    boolean show = mHealth.isLow() && isEnabledInSettings();
-    if (show == (getVisibility() == VISIBLE)) return;
+    boolean low = mHealth.isLow() && isEnabledInSettings();
+    boolean danger = mDanger && isDangerEnabled();
+    boolean show = low || danger;
+    float alpha = low ? STEADY_ALPHA : DANGER_ALPHA;
+    if (show == (getVisibility() == VISIBLE) && (!show || getAlpha() == alpha)) return;
     animate().cancel();
-    setAlpha(STEADY_ALPHA);
+    setAlpha(alpha);
     setVisibility(show ? VISIBLE : GONE);
+  }
+
+  private boolean isDangerEnabled() {
+    return PreferenceManager.getDefaultSharedPreferences(getContext())
+        .getBoolean("dangerAlert", true);
   }
 
   private boolean isEnabledInSettings() {

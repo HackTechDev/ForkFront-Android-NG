@@ -691,4 +691,6 @@
     <string name="level_features_all">Tout le donjon</string>
     <string name="level_features_here">%1$s (ici)</string>
     <string name="level_features_distance">%1$s, à %2$d pas</string>
+    <string name="pref_danger_alert">Danger au contact</string>
+    <string name="pref_danger_alert_summary">Un léger bord rouge tant qu\'un monstre hostile touche le héros.</string>
 </resources>

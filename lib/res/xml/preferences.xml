@@ -168,6 +168,13 @@
                 android:key="lowHealthAlert"/>
 
         <androidx.preference.CheckBoxPreference
+                android:title="@string/pref_danger_alert"
+                android:summary="@string/pref_danger_alert_summary"
+                android:persistent="true"
+                android:defaultValue="true"
+                android:key="dangerAlert"/>
+
+        <androidx.preference.CheckBoxPreference
                 android:title="@string/pref_theme_sounds"
                 android:summary="@string/pref_theme_sounds_summary"
                 android:persistent="true"

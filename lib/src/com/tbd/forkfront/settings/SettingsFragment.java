@@ -272,7 +272,9 @@ public class SettingsFragment extends PreferenceFragmentCompat
     if (preference instanceof SliderPreference) {
       androidx.fragment.app.DialogFragment f =
           SliderPreferenceDialogFragment.newInstance(preference.getKey());
-      f.show(getChildFragmentManager(), "androidx.preference.PreferenceFragment.DIALOG");
+      // PreferenceDialogFragmentCompat needs this fragment as its target, in the same manager
+      f.setTargetFragment(this, 0);
+      f.show(getParentFragmentManager(), "androidx.preference.PreferenceFragment.DIALOG");
     } else {
       super.onDisplayPreferenceDialog(preference);
     }

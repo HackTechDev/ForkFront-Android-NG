@@ -72,6 +72,10 @@ public final class EngineCommands {
     mIO.requestEquipment(receiver);
   }
 
+  public void requestObjectInfo(char letter, java.util.function.Consumer<String[]> receiver) {
+    mIO.requestObjectInfo(letter, receiver);
+  }
+
   public void equip(int slot, char letter, Runnable refused) {
     mIO.equip(slot, letter, refused);
   }

@@ -53,6 +53,11 @@ public class NHW_Menu extends AbstractNhWindow {
     mIO.sendSelectCmd(item.getId(), count);
   }
 
+  /** The sheet of an inventory object, or null outside the inventory: see NetHackIO. */
+  public void requestObjectInfo(char letter, java.util.function.Consumer<String[]> receiver) {
+    mIO.requestObjectInfo(letter, receiver);
+  }
+
   public void sendSelectNone() {
     mIO.sendSelectNoneCmd();
   }

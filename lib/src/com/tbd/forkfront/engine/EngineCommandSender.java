@@ -52,6 +52,9 @@ public interface EngineCommandSender {
   void requestEquipment(Consumer<String[][]> receiver);
 
   @AnyThread
+  void requestObjectInfo(char letter, Consumer<String[]> receiver);
+
+  @AnyThread
   void equip(int slot, char letter, Runnable refused);
 
   @AnyThread

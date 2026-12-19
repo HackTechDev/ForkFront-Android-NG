@@ -47,6 +47,7 @@ public class NetHackIO implements EngineCommandSender {
     SELECT,
     SAVE_STATE,
     EQUIPMENT,
+    OBJECT_INFO,
     EQUIP,
     ABORT;
   }
@@ -79,6 +80,21 @@ public class NetHackIO implements EngineCommandSender {
     @Override
     public CmdType type() {
       return CmdType.EQUIPMENT;
+    }
+  }
+
+  private static class ObjectInfoCmd implements Cmd {
+    private final char letter;
+    private final Consumer<String[]> receiver;
+
+    ObjectInfoCmd(char letter, Consumer<String[]> receiver) {
+      this.letter = letter;
+      this.receiver = receiver;
+    }
+
+    @Override
+    public CmdType type() {
+      return CmdType.OBJECT_INFO;
     }
   }
 
@@ -234,6 +250,15 @@ public class NetHackIO implements EngineCommandSender {
   }
 
   /**
+   * Asks for the sheet of the object with this letter while the inventory is shown: its name, its
+   * kind, its weight, then what is not known yet. The receiver is called on the UI thread, with
+   * null outside the inventory.
+   */
+  public void requestObjectInfo(char letter, Consumer<String[]> receiver) {
+    mCmdQue.add(new ObjectInfoCmd(letter, receiver));
+  }
+
+  /**
    * Puts the object with this inventory letter in a slot of the equipment, or empties the slot for
    * '-'. Runs the usual command of the game, with its rules and its messages.
    *
@@ -375,6 +400,11 @@ public class NetHackIO implements EngineCommandSender {
       case EQUIPMENT:
         String[][] equipment = GetEquipment();
         mHandler.post(() -> ((EquipmentCmd) cmd).receiver.accept(equipment));
+        break;
+      case OBJECT_INFO:
+        ObjectInfoCmd info = (ObjectInfoCmd) cmd;
+        String[] lines = GetObjectInfo(info.letter);
+        mHandler.post(() -> info.receiver.accept(lines));
         break;
       case EQUIP:
         EquipCmd equip = (EquipCmd) cmd;
@@ -920,6 +950,8 @@ public class NetHackIO implements EngineCommandSender {
   private native void SaveNetHackState();
 
   private native String[][] GetEquipment();
+
+  private native String[] GetObjectInfo(int letter);
 
   private native int PrepareEquip(int slot, int letter);
 

@@ -114,7 +114,18 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
           (parent, view, position, id) -> {
             if (foldAt(position)) return true;
             MenuItem item = (MenuItem) mListView.getItemAtPosition(position);
-            if (item.isSelectable() && item.getMaxCount() > 1) {
+            if (item.isHeader() || !item.isSelectable()) return false;
+            if (mController.mHow == MenuSelectMode.PickOne && item.hasAcc()) {
+              // In the inventory, the sheet of the object; elsewhere, as before
+              mController.requestObjectInfo(
+                  item.getAcc(),
+                  lines -> {
+                    if (lines != null) showObjectSheet(item, lines);
+                    else if (item.getMaxCount() > 1 && mListView != null) dispatchShowAmount(item);
+                  });
+              return true;
+            }
+            if (item.getMaxCount() > 1) {
               dispatchShowAmount(item);
               return true;
             }
@@ -220,6 +231,23 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
   private void dispatchSelectOne(MenuItem item, int count) {
     mController.sendSelectOne(item, count);
     mController.close();
+  }
+
+  /** Name, kind, weight and what is unknown, with a button for the actions of the game. */
+  private void showObjectSheet(MenuItem item, String[] lines) {
+    if (!isAdded() || lines.length == 0) return;
+    StringBuilder text = new StringBuilder();
+    for (int i = 1; i < lines.length; i++) {
+      if (text.length() > 0) text.append('\n');
+      text.append(lines[i]);
+    }
+    new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireActivity())
+        .setTitle(lines[0])
+        .setMessage(text)
+        .setPositiveButton(
+            R.string.object_actions, (d, w) -> dispatchSelectOne(item, mController.mKeyboardCount))
+        .setNegativeButton(R.string.close, null)
+        .show();
   }
 
   private void dispatchShowAmount(MenuItem item) {

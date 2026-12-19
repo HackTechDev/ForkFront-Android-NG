@@ -31,27 +31,43 @@ public class SaveMetadata {
     this.hasMetadata = hasMetadata;
   }
 
-  public static SaveMetadata load(File saveDir, String plname) {
-    File metaFile = null;
-    if (saveDir != null && saveDir.isDirectory()) {
-      String regularized = plname.replaceAll("[^a-zA-Z0-9]", "_");
-      String[] suffixes = {plname + ".meta", regularized + ".meta"};
-      File[] entries = saveDir.listFiles();
-      if (entries != null) {
-        outer:
-        for (File f : entries) {
-          String name = f.getName();
-          for (String suffix : suffixes) {
-            if (name.endsWith(suffix)
-                && name.length() > suffix.length()
-                && Character.isDigit(name.charAt(0))) {
-              metaFile = f;
-              break outer;
-            }
-          }
+  /** The file of this character with this ending ("" for the save itself), or null. */
+  private static File findFile(File saveDir, String plname, String ending) {
+    if (saveDir == null || !saveDir.isDirectory()) return null;
+    String regularized = plname.replaceAll("[^a-zA-Z0-9]", "_");
+    String[] suffixes = {plname + ending, regularized + ending};
+    File[] entries = saveDir.listFiles();
+    if (entries == null) return null;
+    for (File f : entries) {
+      String name = f.getName();
+      for (String suffix : suffixes) {
+        // The save is the user id then the name: "1sam", beside "1sam.meta"
+        if (name.endsWith(suffix)
+            && name.length() > suffix.length()
+            && Character.isDigit(name.charAt(0))
+            && (!ending.isEmpty()
+                || isDigits(name.substring(0, name.length() - suffix.length())))) {
+          return f;
         }
       }
     }
+    return null;
+  }
+
+  private static boolean isDigits(String s) {
+    for (int i = 0; i < s.length(); i++) if (!Character.isDigit(s.charAt(i))) return false;
+    return !s.isEmpty();
+  }
+
+  /** When the game of this character was last saved, in milliseconds, or 0 if unknown. */
+  public static long lastPlayed(File saveDir, String plname) {
+    File save = findFile(saveDir, plname, "");
+    if (save == null) save = findFile(saveDir, plname, ".meta");
+    return save != null ? save.lastModified() : 0;
+  }
+
+  public static SaveMetadata load(File saveDir, String plname) {
+    File metaFile = findFile(saveDir, plname, ".meta");
 
     if (metaFile == null) {
       android.util.Log.d("NH_SaveMetadata", "No meta file found for " + plname + " in " + saveDir);

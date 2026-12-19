@@ -17,6 +17,7 @@ import com.tbd.forkfront.NH_State;
 import com.tbd.forkfront.R;
 import com.tbd.forkfront.commands.CharacterAdapter;
 import com.tbd.forkfront.engine.NetHackIO;
+import com.tbd.forkfront.engine.SaveMetadata;
 import com.tbd.forkfront.engine.TryLevel;
 import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.ui.Util;
@@ -65,6 +66,10 @@ public class NH_CharacterPicker {
     mSaves = new ArrayList<>(Arrays.asList(saves));
     // A try of the map editor that was saved (Back, "Save and quit"): the next try deletes it
     mSaves.removeIf(name -> name.equalsIgnoreCase(TryLevel.CHARACTER));
+    // The game played last first
+    java.util.Map<String, Long> played = new java.util.HashMap<>();
+    for (String name : mSaves) played.put(name, SaveMetadata.lastPlayed(mSaveDir, name));
+    mSaves.sort((a, b) -> Long.compare(played.get(b), played.get(a)));
 
     mState
         .getScope()

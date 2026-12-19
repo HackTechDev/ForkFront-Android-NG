@@ -1,5 +1,6 @@
 package com.tbd.forkfront.commands;
 
+import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -109,6 +110,13 @@ public class CharacterAdapter extends RecyclerView.Adapter<RecyclerView.ViewHold
     void bind(String name, boolean isLast) {
       SaveMetadata meta = SaveMetadata.load(saveDir, name);
       String details = meta.getSummary();
+      long played = SaveMetadata.lastPlayed(saveDir, name);
+      if (played > 0) {
+        CharSequence when =
+            DateUtils.getRelativeTimeSpanString(
+                played, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS);
+        details = details.isEmpty() ? when.toString() : details + "  ·  " + when;
+      }
       detailsText.setText(details);
       detailsText.setVisibility(details.isEmpty() ? View.GONE : View.VISIBLE);
       if (meta.hasMetadata()) {

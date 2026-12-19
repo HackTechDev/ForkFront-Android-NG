@@ -647,4 +647,5 @@
     <string name="pref_hero_height_message" formatted="false">From high up (20 %) to the middle (50 %)</string>
     <string name="pref_hero_height_land">Hero height on screen (landscape)</string>
     <string name="pref_hero_height_land_summary">The same, when the phone is held sideways</string>
+    <string name="ui_recenter">Back to the hero</string>
 </resources>

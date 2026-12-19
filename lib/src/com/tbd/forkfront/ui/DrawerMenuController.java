@@ -142,6 +142,26 @@ public class DrawerMenuController {
     // Relative to the corner, where the layout puts the button
     button.setTranslationX(x - cornerX);
     button.setTranslationY(y);
+
+    View recenter = mActivity.findViewById(R.id.btn_recenter);
+    if (recenter != null) placeBelow(recenter, widgets, x, y + size, size, cornerX);
+  }
+
+  /** In the column of the menu button, under it, where there is no widget. */
+  private void placeBelow(
+      View button, WidgetLayout widgets, int x, int from, int size, int cornerX) {
+    int bottom =
+        widgets.getHeight()
+            - mActivity.getResources().getDimensionPixelSize(R.dimen.command_palette_peek_height);
+    int y = from;
+    for (int top = from; top + size <= bottom; top += size / 8) {
+      if (isFreeForIcon(widgets, x, top, size)) {
+        y = top;
+        break;
+      }
+    }
+    button.setTranslationX(x - cornerX);
+    button.setTranslationY(y);
   }
 
   private static boolean isFreeForIcon(WidgetLayout widgets, int x, int y, int size) {

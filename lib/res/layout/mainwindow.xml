@@ -127,6 +127,18 @@
                 android:contentDescription="@string/ui_open_drawer"
                 android:src="@drawable/ic_menu" />
 
+            <!-- Brings the map back on the hero after looking elsewhere; placed under the menu
+                 button by DrawerMenuController -->
+            <ImageButton
+                android:id="@+id/btn_recenter"
+                android:layout_width="@dimen/menu_button_size"
+                android:layout_height="@dimen/menu_button_size"
+                android:layout_gravity="top|end"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/ui_recenter"
+                android:src="@drawable/ic_recenter"
+                android:visibility="gone" />
+
             <!-- In the middle, where there are the fewest widgets -->
             <include
                 android:id="@+id/edit_bar"

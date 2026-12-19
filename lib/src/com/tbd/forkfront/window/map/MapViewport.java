@@ -90,8 +90,9 @@ class MapViewport {
       float margin = Math.min(mLockTopMargin, hDiff);
       ofsY = mCanvasRect.top + (hDiff + margin) * .5f;
     } else {
-      ofsX = mCanvasRect.left + (mCanvasRect.width() - tileW) * .5f - tileW * tileX;
-      ofsY = mCanvasRect.top + mCanvasRect.height() * heroHeight() - tileH * (tileY + .5f);
+      PointF centered = centeredOffset(tileX, tileY, tileW, tileH);
+      ofsX = centered.x;
+      ofsY = centered.y;
     }
 
     if (mViewOffset.x != ofsX || mViewOffset.y != ofsY) {
@@ -99,6 +100,23 @@ class MapViewport {
       mView.requestRedraw();
       mMap.notifyViewportChanged();
     }
+  }
+
+  /** The offset that puts this square where the hero stays on screen. */
+  private PointF centeredOffset(int tileX, int tileY, float tileW, float tileH) {
+    return new PointF(
+        mCanvasRect.left + (mCanvasRect.width() - tileW) * .5f - tileW * tileX,
+        mCanvasRect.top + mCanvasRect.height() * heroHeight() - tileH * (tileY + .5f));
+  }
+
+  /** True when the player has moved the map away from the hero, by more than two squares. */
+  boolean isAwayFromHero() {
+    float tileW = mRenderer.getScaledTileWidth();
+    float tileH = mRenderer.getScaledTileHeight();
+    if (tileW <= 0 || tileH <= 0 || shouldLockView(tileW, tileH)) return false;
+    PointF centered = centeredOffset(mMap.mPlayerPos.x, mMap.mPlayerPos.y, tileW, tileH);
+    return Math.abs(mViewOffset.x - centered.x) > 2 * tileW
+        || Math.abs(mViewOffset.y - centered.y) > 2 * tileH;
   }
 
   /**

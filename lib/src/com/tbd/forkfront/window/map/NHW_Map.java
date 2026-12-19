@@ -6,6 +6,7 @@ import android.graphics.*;
 import android.util.TypedValue;
 import android.view.KeyEvent;
 import android.view.MotionEvent;
+import android.view.View;
 import android.view.ViewGroup;
 import androidx.appcompat.app.AppCompatActivity;
 import com.tbd.forkfront.Log;
@@ -306,12 +307,26 @@ public class NHW_Map implements NH_Window {
   }
 
   void notifyViewportChanged() {
+    updateRecenterButton();
     for (MapUpdateListener listener : mMapListeners) {
       listener.onViewportChanged(
           new PointF(mViewport.mViewOffset.x, mViewport.mViewOffset.y),
           mViewport.mScale,
           new RectF(mViewport.mCanvasRect));
     }
+  }
+
+  /** Shows the button that brings the map back on the hero only when it is elsewhere. */
+  private void updateRecenterButton() {
+    if (mContext == null) return;
+    View button = mContext.findViewById(R.id.btn_recenter);
+    if (button == null) return;
+    boolean away = mViewport.isAwayFromHero();
+    button.post(
+        () -> {
+          button.setOnClickListener(v -> mViewport.centerView(mPlayerPos.x, mPlayerPos.y));
+          button.setVisibility(away ? View.VISIBLE : View.GONE);
+        });
   }
 
   public PointF getViewOffset() {

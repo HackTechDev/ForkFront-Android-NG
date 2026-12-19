@@ -667,4 +667,5 @@
     <string name="pref_hero_height_message" formatted="false">De tout en haut (20 %) au milieu (50 %)</string>
     <string name="pref_hero_height_land">Hauteur du héros à l\'écran (paysage)</string>
     <string name="pref_hero_height_land_summary">La même chose, téléphone tenu en largeur</string>
+    <string name="ui_recenter">Revenir au héros</string>
 </resources>

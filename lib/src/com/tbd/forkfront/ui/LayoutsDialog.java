@@ -14,8 +14,15 @@ import java.util.List;
 public final class LayoutsDialog {
   private LayoutsDialog() {}
 
+  /** Layouts given with the app, shown before the saved ones. */
+  private static final String COLUMN = "column";
+
   public static void show(AppCompatActivity activity, WidgetLayout layout) {
-    List<String> names = layout.getSavedLayoutNames();
+    List<String> saved = layout.getSavedLayoutNames();
+    boolean column = layout.hasStockVariant(COLUMN);
+    List<String> names = new java.util.ArrayList<>();
+    if (column) names.add(activity.getString(R.string.layouts_column));
+    names.addAll(saved);
     MaterialAlertDialogBuilder builder =
         new MaterialAlertDialogBuilder(activity)
             .setTitle(R.string.layouts_title)
@@ -27,14 +34,16 @@ public final class LayoutsDialog {
       builder.setItems(
           names.toArray(new String[0]),
           (d, which) -> {
-            layout.applyNamedLayout(names.get(which));
+            if (column && which == 0) layout.applyStockVariant(COLUMN);
+            else layout.applyNamedLayout(names.get(which));
             Toast.makeText(
                     activity,
                     activity.getString(R.string.layouts_applied, names.get(which)),
                     Toast.LENGTH_SHORT)
                 .show();
           });
-      builder.setNeutralButton(R.string.layouts_delete, (d, w) -> askDelete(activity, layout));
+      if (!saved.isEmpty())
+        builder.setNeutralButton(R.string.layouts_delete, (d, w) -> askDelete(activity, layout));
     }
     builder.show();
   }

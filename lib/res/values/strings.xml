@@ -679,4 +679,5 @@
     <string name="palette_neon">Theme colours</string>
     <string name="palette_green">Terminal green</string>
     <string name="palette_amber">Amber</string>
+    <string name="layouts_column">Side column (given with the app)</string>
 </resources>

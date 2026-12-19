@@ -271,6 +271,20 @@ public class WidgetLayout extends FrameLayout {
     return names;
   }
 
+  /** A layout given with the app for this orientation, as "landscape_column" for "column". */
+  public boolean hasStockVariant(String variant) {
+    String deviceKey = mController != null ? mController.getDeviceKey() : null;
+    return com.tbd.forkfront.ui.LayoutConfiguration.hasStockLayout(
+        getContext(), mScreenId, deviceKey, getLayoutKey() + "_" + variant);
+  }
+
+  /** Puts a layout given with the app on screen, and keeps it as the current one. */
+  public void applyStockVariant(String variant) {
+    if (!hasStockVariant(variant)) return;
+    loadStockLayout(getLayoutKey() + "_" + variant);
+    saveLayout();
+  }
+
   /** Keeps the widgets on screen under this name, for this orientation. */
   public void saveNamedLayout(String name) {
     String prefix = buildPrefix(namedPrefix(name), getLayoutKey());

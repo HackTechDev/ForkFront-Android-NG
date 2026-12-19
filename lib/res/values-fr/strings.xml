@@ -699,4 +699,5 @@
     <string name="palette_neon">Couleurs du thème</string>
     <string name="palette_green">Vert terminal</string>
     <string name="palette_amber">Ambre</string>
+    <string name="layouts_column">Colonne latérale (fournie)</string>
 </resources>

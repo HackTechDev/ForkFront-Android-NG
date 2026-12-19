@@ -439,6 +439,7 @@ public class NHW_Map implements NH_Window {
 
   @Override
   public void preferencesUpdated(SharedPreferences prefs) {
+    mViewport.centerView(mCursorPos.x, mCursorPos.y);
     int borderOpacity = prefs.getInt("borderOpacity", 50);
 
     int red = 0xc9;

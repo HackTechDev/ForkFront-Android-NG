@@ -188,6 +188,17 @@
                 android:defaultValue="true"
                 android:key="lockView"/>
 
+		<com.tbd.forkfront.settings.SliderPreference
+			android:title="@string/pref_hero_height"
+			android:summary="@string/pref_hero_height_summary"
+			android:persistent="true"
+			android:key="heroHeight"
+			android:dialogMessage="@string/pref_hero_height_message"
+			android:defaultValue="35"
+			android:text=" %"
+			forkfront:min="20"
+			android:max="50"/>
+
 		<androidx.preference.CheckBoxPreference
 			android:title="@string/pref_monospace"
 			android:summary="@string/pref_monospace_summary"

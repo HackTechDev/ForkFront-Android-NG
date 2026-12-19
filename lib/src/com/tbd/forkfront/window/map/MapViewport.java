@@ -10,6 +10,7 @@ import com.tbd.forkfront.ui.Util;
 
 class MapViewport {
   private static final double ZOOM_BASE = 1.005;
+  private static final int DEFAULT_HERO_HEIGHT = 35;
 
   enum Travel {
     Never,
@@ -89,7 +90,7 @@ class MapViewport {
       ofsY = mCanvasRect.top + (hDiff + margin) * .5f;
     } else {
       ofsX = mCanvasRect.left + (mCanvasRect.width() - tileW) * .5f - tileW * tileX;
-      ofsY = mCanvasRect.top + (mCanvasRect.height() - tileH) * .5f - tileH * tileY;
+      ofsY = mCanvasRect.top + mCanvasRect.height() * heroHeight() - tileH * (tileY + .5f);
     }
 
     if (mViewOffset.x != ofsX || mViewOffset.y != ofsY) {
@@ -97,6 +98,13 @@ class MapViewport {
       mView.requestRedraw();
       mMap.notifyViewportChanged();
     }
+  }
+
+  /** Where the hero stays, as a fraction of the map height from the top: above the controls. */
+  float heroHeight() {
+    SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(mMap.mContext);
+    int percent = prefs.getInt("heroHeight", DEFAULT_HERO_HEIGHT);
+    return Math.min(Math.max(percent, 20), 50) / 100.f;
   }
 
   boolean shouldLockView() {

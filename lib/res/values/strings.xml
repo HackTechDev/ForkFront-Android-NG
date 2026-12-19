@@ -642,4 +642,7 @@
     <string name="hero_look_feminine">Female</string>
     <string name="hero_look_masculine">Male</string>
     <string name="hero_look_other_sex_applied">Look put on the tile of the other sex: save it to keep it.</string>
+    <string name="pref_hero_height">Hero height on screen</string>
+    <string name="pref_hero_height_summary">Where the map keeps the hero, from the top of the screen</string>
+    <string name="pref_hero_height_message" formatted="false">From high up (20 %) to the middle (50 %)</string>
 </resources>

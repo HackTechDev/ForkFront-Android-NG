@@ -31,6 +31,10 @@ import java.util.List;
 public class WidgetLayout extends FrameLayout {
 
   private static final String COMMITTED_PREFIX = "layouts/";
+
+  /** Code sent before the command and the letter of a shortcut: ITEM_SHORTCUT in winandroid.c. */
+  private static final int ITEM_SHORTCUT = 0x84;
+
   private static final String DRAFT_PREFIX = "draft_layouts/";
 
   /** Layouts saved under a name: named/<encoded name>/<screen>/<orientation>/... */
@@ -538,6 +542,8 @@ public class WidgetLayout extends FrameLayout {
           v -> {
             if (mCommands == null || isEditMode() || data.command == null) return;
             if (data.command.length() != 2) return;
+            // The engine queues the letter for the question of the command
+            mCommands.sendKeyCmd(ITEM_SHORTCUT);
             mCommands.sendKeyCmd(data.command.charAt(0));
             mCommands.sendKeyCmd(data.command.charAt(1));
           });

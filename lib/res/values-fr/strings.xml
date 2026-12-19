@@ -684,4 +684,6 @@
     <string name="pref_map_tooltips_summary">Un appui sur un monstre ou un objet loin du héros montre son nom. Un second appui pour y aller.</string>
     <string name="pref_hero_alerts">Faim et charge sous le héros</string>
     <string name="pref_hero_alerts_summary">Étiquettes colorées sous le héros : jaunes, puis rouges quand cela devient dangereux.</string>
+    <string name="object_shortcut">Raccourci</string>
+    <string name="object_shortcut_added">Bouton « %1$s » ajouté. Déplacez-le avec Modifier l\'affichage.</string>
 </resources>

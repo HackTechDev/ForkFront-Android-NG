@@ -664,4 +664,6 @@
     <string name="pref_map_tooltips_summary">A tap on a monster or an object away from the hero shows its name. Tap it again to go there.</string>
     <string name="pref_hero_alerts">Hunger and load under the hero</string>
     <string name="pref_hero_alerts_summary">Coloured labels under the hero: yellow, then red when it becomes dangerous.</string>
+    <string name="object_shortcut">Shortcut</string>
+    <string name="object_shortcut_added">Button “%1$s” added. Move it in Edit layout.</string>
 </resources>

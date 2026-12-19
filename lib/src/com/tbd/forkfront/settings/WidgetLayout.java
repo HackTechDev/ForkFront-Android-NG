@@ -516,6 +516,21 @@ public class WidgetLayout extends FrameLayout {
       ControlWidget w = new ControlWidget(getContext(), btn, "palette");
       w.getWidgetData().label = data.label;
       return w;
+    } else if ("item".equals(data.type)) {
+      // A shortcut: the command that uses an object, then its inventory letter
+      MaterialButton btn = ThemeUtils.createButtonText(getContext());
+      btn.setText(data.label);
+      btn.setOnClickListener(
+          v -> {
+            if (mCommands == null || isEditMode() || data.command == null) return;
+            if (data.command.length() != 2) return;
+            mCommands.sendKeyCmd(data.command.charAt(0));
+            mCommands.sendKeyCmd(data.command.charAt(1));
+          });
+      ControlWidget w = new ControlWidget(getContext(), btn, "item");
+      w.getWidgetData().label = data.label;
+      w.getWidgetData().command = data.command;
+      return w;
     } else if ("action".equals(data.type)) {
       if (mController != null) {
         MaterialButton btn = ThemeUtils.createButtonText(getContext());

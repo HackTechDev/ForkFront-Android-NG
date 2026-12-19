@@ -322,6 +322,30 @@ public class WidgetLayoutController {
     layout.addWidget(widget);
   }
 
+  /**
+   * Adds a button that uses an object of the inventory, in the middle of the screen, and keeps it.
+   *
+   * @param command the key of the command, then the inventory letter of the object
+   */
+  public void addItemShortcut(String label, String command) {
+    WidgetLayout layout = mPrimaryWidgetLayout;
+    if (layout == null) return;
+    float density = layout.getResources().getDisplayMetrics().density;
+    ControlWidget.WidgetData data = new ControlWidget.WidgetData();
+    data.type = "item";
+    data.label = label;
+    data.command = command;
+    data.w = (int) (140 * density);
+    data.h = (int) (56 * density);
+    data.x = Math.max(0, (layout.getWidth() - data.w) / 2);
+    data.y = Math.max(0, layout.getHeight() / 3);
+    ControlWidget widget = layout.createWidget(data);
+    if (widget == null) return;
+    widget.setWidgetData(data);
+    layout.addWidget(widget);
+    layout.saveLayout();
+  }
+
   public void addMinimapWidget(AppCompatActivity activity) {
     addMinimapWidgetForLayout(activity, mPrimaryWidgetLayout);
   }

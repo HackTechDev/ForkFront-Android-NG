@@ -234,20 +234,44 @@ public class MenuFragment extends Fragment implements AmountSelector.Listener {
   }
 
   /** Name, kind, weight and what is unknown, with a button for the actions of the game. */
+  /**
+   * The sheet of an object: the key of its shortcut and a short name, then the lines shown, its
+   * full name first.
+   */
   private void showObjectSheet(MenuItem item, String[] lines) {
-    if (!isAdded() || lines.length == 0) return;
+    if (!isAdded() || lines.length < 3) return;
     StringBuilder text = new StringBuilder();
-    for (int i = 1; i < lines.length; i++) {
+    for (int i = 3; i < lines.length; i++) {
       if (text.length() > 0) text.append('\n');
       text.append(lines[i]);
     }
-    new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireActivity())
-        .setTitle(lines[0])
-        .setMessage(text)
-        .setPositiveButton(
-            R.string.object_actions, (d, w) -> dispatchSelectOne(item, mController.mKeyboardCount))
-        .setNegativeButton(R.string.close, null)
-        .show();
+    com.google.android.material.dialog.MaterialAlertDialogBuilder builder =
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(requireActivity())
+            .setTitle(lines[2])
+            .setMessage(text)
+            .setPositiveButton(
+                R.string.object_actions,
+                (d, w) -> dispatchSelectOne(item, mController.mKeyboardCount))
+            .setNegativeButton(R.string.close, null);
+    String key = lines[0];
+    String name = lines[1];
+    if (key.length() == 1 && requireActivity() instanceof com.tbd.forkfront.ForkFront) {
+      com.tbd.forkfront.NH_State state =
+          ((com.tbd.forkfront.ForkFront) requireActivity()).getState();
+      if (state != null && state.getWidgets() != null) {
+        builder.setNeutralButton(
+            R.string.object_shortcut,
+            (d, w) -> {
+              state.getWidgets().addItemShortcut(name, key + item.getAcc());
+              android.widget.Toast.makeText(
+                      requireContext(),
+                      getString(R.string.object_shortcut_added, name),
+                      android.widget.Toast.LENGTH_LONG)
+                  .show();
+            });
+      }
+    }
+    builder.show();
   }
 
   private void dispatchShowAmount(MenuItem item) {

@@ -700,4 +700,17 @@
     <string name="palette_green">Vert terminal</string>
     <string name="palette_amber">Ambre</string>
     <string name="layouts_column">Colonne latérale (fournie)</string>
+    <string name="named_copies_title">Copies de secours</string>
+    <string name="named_copies_none">Aucune copie pour l\'instant. Enregistrez-en une avant un passage risqué pour y revenir.</string>
+    <string name="named_copies_make">Enregistrer une copie</string>
+    <string name="named_copies_delete">Supprimer…</string>
+    <string name="named_copies_name">Nom de la copie</string>
+    <string name="named_copies_hint">Avant le Sokoban</string>
+    <string name="named_copies_save">Enregistrer</string>
+    <string name="named_copies_saved">Copie « %1$s » enregistrée</string>
+    <string name="named_copies_failed">La copie n\'a pas pu être enregistrée.</string>
+    <string name="named_copies_restore">Revenir</string>
+    <string name="named_copies_restore_confirm">Revenir à cette copie ? Toutes les parties reprennent où elles en étaient ; le jeu redémarre. Les parties actuelles peuvent être retrouvées avec « Annuler le dernier import ».</string>
+    <string name="pref_named_copies">Copies de secours nommées</string>
+    <string name="pref_named_copies_summary">« Copies de secours » dans le menu latéral : enregistrer les parties avant un passage risqué et y revenir. Une forme de triche.</string>
 </resources>

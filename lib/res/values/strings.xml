@@ -680,4 +680,17 @@
     <string name="palette_green">Terminal green</string>
     <string name="palette_amber">Amber</string>
     <string name="layouts_column">Side column (given with the app)</string>
+    <string name="named_copies_title">Rescue copies</string>
+    <string name="named_copies_none">No copy yet. Save one before a risky moment to come back to it.</string>
+    <string name="named_copies_make">Save a copy</string>
+    <string name="named_copies_delete">Delete…</string>
+    <string name="named_copies_name">Name of the copy</string>
+    <string name="named_copies_hint">Before Sokoban</string>
+    <string name="named_copies_save">Save</string>
+    <string name="named_copies_saved">Copy “%1$s” saved</string>
+    <string name="named_copies_failed">The copy could not be saved.</string>
+    <string name="named_copies_restore">Go back</string>
+    <string name="named_copies_restore_confirm">Go back to this copy? All the games return to where they were then; the game restarts. The current games can be brought back with “Undo the last import”.</string>
+    <string name="pref_named_copies">Named rescue copies</string>
+    <string name="pref_named_copies_summary">“Rescue copies” in the side menu: save the games before a risky moment and go back to them. A form of cheating.</string>
 </resources>

@@ -178,6 +178,8 @@ public class DrawerMenuController {
 
   /** Shows or hides the menu button, as chosen in the settings. */
   public void updateMenuButton() {
+    // The settings may have changed which entries the side menu shows
+    updateMapEditorItem(mActivity.findViewById(R.id.nav_view));
     View button = mActivity.findViewById(R.id.btn_menu);
     if (button == null) return;
     boolean show =
@@ -201,6 +203,9 @@ public class DrawerMenuController {
     if (navigationView == null) return;
     MenuItem item = navigationView.getMenu().findItem(R.id.nav_map_editor);
     if (item != null) item.setVisible(MapEditorActivity.isAvailable(mActivity));
+    MenuItem copies = navigationView.getMenu().findItem(R.id.nav_named_copies);
+    if (copies != null)
+      copies.setVisible(com.tbd.forkfront.engine.NamedCopies.isEnabled(mActivity));
   }
 
   private void handleNavigationItemSelected(int itemId) {
@@ -211,6 +216,8 @@ public class DrawerMenuController {
       mActivity.launchSettings();
     } else if (itemId == R.id.nav_edit_overlay) {
       state.getWidgets().setEditMode(true);
+    } else if (itemId == R.id.nav_named_copies) {
+      NamedCopiesDialog.show(mActivity, state);
     } else if (itemId == R.id.nav_layouts) {
       LayoutsDialog.show(mActivity, state.getWidgets().getPrimaryWidgetLayout());
     } else if (itemId == R.id.nav_messages) {

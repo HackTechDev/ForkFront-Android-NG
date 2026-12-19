@@ -306,6 +306,13 @@
 			android:summary="@string/pref_restore_rescue_summary"
 			android:key="restore_rescue"/>
 
+		<androidx.preference.CheckBoxPreference
+			android:title="@string/pref_named_copies"
+			android:summary="@string/pref_named_copies_summary"
+			android:persistent="true"
+			android:defaultValue="false"
+			android:key="namedCopies"/>
+
 	</androidx.preference.PreferenceCategory>
 
 	<androidx.preference.PreferenceCategory

@@ -284,6 +284,9 @@ public class NetHackIO implements EngineCommandSender {
   /** The places the hero remembers on the level: x, y, distance and name, separated by tabs. */
   public static final int QUERY_LEVEL_FEATURES = 2;
 
+  /** Turns, depth, experience, gold and creatures vanquished, then the most vanquished. */
+  public static final int QUERY_GAME_STATS = 3;
+
   /**
    * Asks the engine for information while it waits for a command. The receiver is called on the UI
    * thread, with null when there is nothing or the game is not waiting for a command.

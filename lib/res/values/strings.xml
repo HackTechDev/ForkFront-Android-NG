@@ -693,4 +693,7 @@
     <string name="named_copies_restore_confirm">Go back to this copy? All the games return to where they were then; the game restarts. The current games can be brought back with “Undo the last import”.</string>
     <string name="pref_named_copies">Named rescue copies</string>
     <string name="pref_named_copies_summary">“Rescue copies” in the side menu: save the games before a risky moment and go back to them. A form of cheating.</string>
+    <string name="game_stats_title">Statistics</string>
+    <string name="game_stats_most">Most vanquished:</string>
+    <string name="game_stats_unavailable">Available while the game waits for a command.</string>
 </resources>

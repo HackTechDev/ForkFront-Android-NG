@@ -18,6 +18,10 @@
             android:icon="@android:drawable/ic_menu_mapmode"
             android:title="@string/dungeon_overview" />
         <item
+            android:id="@+id/nav_stats"
+            android:icon="@android:drawable/ic_menu_info_details"
+            android:title="@string/game_stats_title" />
+        <item
             android:id="@+id/nav_settings"
             android:icon="@android:drawable/ic_menu_preferences"
             android:title="@string/settings" />

@@ -216,6 +216,8 @@ public class DrawerMenuController {
       mActivity.launchSettings();
     } else if (itemId == R.id.nav_edit_overlay) {
       state.getWidgets().setEditMode(true);
+    } else if (itemId == R.id.nav_stats) {
+      GameStatsDialog.show(mActivity, state);
     } else if (itemId == R.id.nav_named_copies) {
       NamedCopiesDialog.show(mActivity, state);
     } else if (itemId == R.id.nav_layouts) {

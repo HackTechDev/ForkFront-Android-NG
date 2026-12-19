@@ -713,4 +713,7 @@
     <string name="named_copies_restore_confirm">Revenir à cette copie ? Toutes les parties reprennent où elles en étaient ; le jeu redémarre. Les parties actuelles peuvent être retrouvées avec « Annuler le dernier import ».</string>
     <string name="pref_named_copies">Copies de secours nommées</string>
     <string name="pref_named_copies_summary">« Copies de secours » dans le menu latéral : enregistrer les parties avant un passage risqué et y revenir. Une forme de triche.</string>
+    <string name="game_stats_title">Statistiques</string>
+    <string name="game_stats_most">Les plus vaincues :</string>
+    <string name="game_stats_unavailable">Disponible quand le jeu attend une commande.</string>
 </resources>

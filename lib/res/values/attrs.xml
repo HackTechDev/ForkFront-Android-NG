@@ -17,4 +17,15 @@
     <declare-styleable name="NH_TextView">
         <attr name="useFittedSize" format="boolean" />
     </declare-styleable>
+
+    <!-- Accent colours of the theme, replaced by a colour palette -->
+    <attr name="nhPrimary" format="color" />
+    <attr name="nhOnPrimary" format="color" />
+    <attr name="nhPrimaryContainer" format="color" />
+    <attr name="nhOnPrimaryContainer" format="color" />
+    <attr name="nhTertiary" format="color" />
+    <attr name="nhOnTertiary" format="color" />
+    <attr name="nhTertiaryContainer" format="color" />
+    <attr name="nhOnTertiaryContainer" format="color" />
+    <attr name="nhOutline" format="color" />
 </resources>

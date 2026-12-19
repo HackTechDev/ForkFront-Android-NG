@@ -336,7 +336,7 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
   }
 
   private void appendTitle(NHW_Status.StatusField title) {
-    int color = ContextCompat.getColor(getContext(), R.color.nh_status_title);
+    int color = ThemeUtils.accent(getContext(), R.color.nh_status_title, R.attr.nhTertiary);
     // Keep the color chosen by the player's hilite_status options, if any
     if (Color.alpha(color) == 0 || (title.color & 0xFF) != TextAttr.NO_COLOR) {
       appendField(0, title.value + " ", title.color);
@@ -346,7 +346,7 @@ public class StatusWidget extends ControlWidget implements NHW_Status.StatusUpda
   }
 
   private void appendLabeled(int row, String label, String value, int color) {
-    int labelColor = ContextCompat.getColor(getContext(), R.color.nh_status_label);
+    int labelColor = ThemeUtils.accent(getContext(), R.color.nh_status_label, R.attr.nhPrimary);
     if (Color.alpha(labelColor) == 0) {
       appendField(row, label + value, color);
     } else {

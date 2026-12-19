@@ -105,6 +105,7 @@ public class Settings extends AppCompatActivity
   protected void onCreate(Bundle savedInstanceState) {
     CmdRegistry.init(this);
     super.onCreate(savedInstanceState);
+    com.tbd.forkfront.ui.ThemeUtils.applyPalette(this);
     if (savedInstanceState == null) {
       fragment = new SettingsFragment();
       getSupportFragmentManager()

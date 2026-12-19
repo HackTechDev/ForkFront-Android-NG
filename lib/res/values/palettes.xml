@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Colour palettes of the dark theme: ThemeUtils.paletteOverlay() -->
+    <string-array name="paletteNames">
+        <item>@string/palette_neon</item>
+        <item>@string/palette_green</item>
+        <item>@string/palette_amber</item>
+    </string-array>
+    <string-array name="paletteValues" translatable="false">
+        <item>neon</item>
+        <item>green</item>
+        <item>amber</item>
+    </string-array>
+</resources>

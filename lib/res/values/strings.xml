@@ -675,4 +675,8 @@
     <string name="pref_danger_alert_summary">A faint red edge while a hostile monster is next to the hero.</string>
     <string name="pref_damage_popup">Hit points lost</string>
     <string name="pref_damage_popup_summary">Shown above the hero. After a big loss, with the message that names what hit.</string>
+    <string name="pref_palette">Colours of the dark theme</string>
+    <string name="palette_neon">Theme colours</string>
+    <string name="palette_green">Terminal green</string>
+    <string name="palette_amber">Amber</string>
 </resources>

@@ -65,6 +65,10 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
   private NetHackViewModel mViewModel;
   private boolean mBackTracking;
   private DrawerMenuController mDrawerMenuController;
+
+  /** The colour palette the activity was made with. */
+  private String mPalette;
+
   private SecondaryDisplayController mSecondaryDisplayController;
 
   // Gamepad support
@@ -231,7 +235,17 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
     setDefaultKeyMode(DEFAULT_KEYS_DISABLE);
     // takeKeyEvents(true);
 
+    mPalette = ThemeUtils.palette(this);
+    ThemeUtils.applyPalette(this);
     setContentView(R.layout.mainwindow);
+    if (ThemeUtils.paletteOverlay(this) != 0) {
+      int accent = ThemeUtils.accent(this, R.color.nh_button_stroke, R.attr.nhPrimary);
+      for (int id : new int[] {R.id.btn_menu, R.id.btn_recenter}) {
+        android.widget.ImageView button = findViewById(id);
+        if (button != null)
+          button.setImageTintList(android.content.res.ColorStateList.valueOf(accent));
+      }
+    }
 
     // Initialization of controllers
     mSecondaryDisplayController = new SecondaryDisplayController(this);
@@ -440,6 +454,8 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
       mGamepadDispatcher.setSyntheticDispatcher(mSyntheticDispatcher);
     }
     super.onResume();
+    // A new colour palette was chosen in the settings
+    if (mPalette != null && !mPalette.equals(ThemeUtils.palette(this))) recreate();
     if (mDrawerMenuController != null) mDrawerMenuController.updateMenuButton();
   }
 

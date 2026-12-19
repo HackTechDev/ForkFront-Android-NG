@@ -271,6 +271,15 @@
 			android:entries="@array/themeNames"
 			android:entryValues="@array/themeValues"/>
 
+		<androidx.preference.ListPreference
+			android:title="@string/pref_palette"
+			android:summary="%s"
+			android:persistent="true"
+			android:key="colorPalette"
+			android:defaultValue="neon"
+			android:entries="@array/paletteNames"
+			android:entryValues="@array/paletteValues"/>
+
 	</androidx.preference.PreferenceCategory>
 
 	<androidx.preference.PreferenceCategory

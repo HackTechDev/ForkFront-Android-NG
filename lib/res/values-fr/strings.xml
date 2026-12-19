@@ -695,4 +695,8 @@
     <string name="pref_danger_alert_summary">Un léger bord rouge tant qu\'un monstre hostile touche le héros.</string>
     <string name="pref_damage_popup">Points de vie perdus</string>
     <string name="pref_damage_popup_summary">Affichés au-dessus du héros. Après une grosse perte, avec le message qui nomme ce qui a frappé.</string>
+    <string name="pref_palette">Couleurs du thème sombre</string>
+    <string name="palette_neon">Couleurs du thème</string>
+    <string name="palette_green">Vert terminal</string>
+    <string name="palette_amber">Ambre</string>
 </resources>

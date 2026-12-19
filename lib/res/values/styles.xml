@@ -1,6 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.ForkFront" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- The accent colours, also read by the dialogs: a colour palette
+             of the settings replaces them -->
+        <item name="nhPrimary">@color/md_theme_primary</item>
+        <item name="nhOnPrimary">@color/md_theme_onPrimary</item>
+        <item name="nhPrimaryContainer">@color/md_theme_primaryContainer</item>
+        <item name="nhOnPrimaryContainer">@color/md_theme_onPrimaryContainer</item>
+        <item name="nhTertiary">@color/md_theme_tertiary</item>
+        <item name="nhOnTertiary">@color/md_theme_onTertiary</item>
+        <item name="nhTertiaryContainer">@color/md_theme_tertiaryContainer</item>
+        <item name="nhOnTertiaryContainer">@color/md_theme_onTertiaryContainer</item>
+        <item name="nhOutline">@color/md_theme_outline</item>
+
         <item name="colorPrimary">@color/md_theme_primary</item>
         <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
         <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
@@ -63,20 +75,20 @@
     </style>
 
     <style name="NH_Dialog_Theme" parent="Theme.Material3.DayNight.Dialog.Alert">
-        <item name="colorPrimary">@color/md_theme_primary</item>
-        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
-        <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
-        <item name="colorOnPrimaryContainer">@color/md_theme_onPrimaryContainer</item>
+        <item name="colorPrimary">?attr/nhPrimary</item>
+        <item name="colorOnPrimary">?attr/nhOnPrimary</item>
+        <item name="colorPrimaryContainer">?attr/nhPrimaryContainer</item>
+        <item name="colorOnPrimaryContainer">?attr/nhOnPrimaryContainer</item>
 
         <item name="colorSecondary">@color/md_theme_secondary</item>
         <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
         <item name="colorSecondaryContainer">@color/md_theme_secondaryContainer</item>
         <item name="colorOnSecondaryContainer">@color/md_theme_onSecondaryContainer</item>
 
-        <item name="colorTertiary">@color/md_theme_tertiary</item>
-        <item name="colorOnTertiary">@color/md_theme_onTertiary</item>
-        <item name="colorTertiaryContainer">@color/md_theme_tertiaryContainer</item>
-        <item name="colorOnTertiaryContainer">@color/md_theme_onTertiaryContainer</item>
+        <item name="colorTertiary">?attr/nhTertiary</item>
+        <item name="colorOnTertiary">?attr/nhOnTertiary</item>
+        <item name="colorTertiaryContainer">?attr/nhTertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">?attr/nhOnTertiaryContainer</item>
 
         <item name="colorError">@color/md_theme_error</item>
         <item name="colorOnError">@color/md_theme_onError</item>
@@ -97,10 +109,10 @@
         <item name="colorSurfaceContainerHigh">@color/md_theme_surfaceContainerHigh</item>
         <item name="colorSurfaceContainerHighest">@color/md_theme_surfaceContainerHighest</item>
 
-        <item name="colorOutline">@color/md_theme_outline</item>
+        <item name="colorOutline">?attr/nhOutline</item>
         <item name="colorOutlineVariant">@color/md_theme_outlineVariant</item>
 
-        <item name="colorSurfaceTint">@color/md_theme_surfaceTint</item>
+        <item name="colorSurfaceTint">?attr/nhPrimary</item>
 
         <!-- Game viewport color (used by NHW_Map, MinimapWidget,
              SecondaryScreenPresentation) -->
@@ -112,20 +124,20 @@
     </style>
 
     <style name="NH_Dialog" parent="Theme.Material3.DayNight.Dialog">
-        <item name="colorPrimary">@color/md_theme_primary</item>
-        <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
-        <item name="colorPrimaryContainer">@color/md_theme_primaryContainer</item>
-        <item name="colorOnPrimaryContainer">@color/md_theme_onPrimaryContainer</item>
+        <item name="colorPrimary">?attr/nhPrimary</item>
+        <item name="colorOnPrimary">?attr/nhOnPrimary</item>
+        <item name="colorPrimaryContainer">?attr/nhPrimaryContainer</item>
+        <item name="colorOnPrimaryContainer">?attr/nhOnPrimaryContainer</item>
 
         <item name="colorSecondary">@color/md_theme_secondary</item>
         <item name="colorOnSecondary">@color/md_theme_onSecondary</item>
         <item name="colorSecondaryContainer">@color/md_theme_secondaryContainer</item>
         <item name="colorOnSecondaryContainer">@color/md_theme_onSecondaryContainer</item>
 
-        <item name="colorTertiary">@color/md_theme_tertiary</item>
-        <item name="colorOnTertiary">@color/md_theme_onTertiary</item>
-        <item name="colorTertiaryContainer">@color/md_theme_tertiaryContainer</item>
-        <item name="colorOnTertiaryContainer">@color/md_theme_onTertiaryContainer</item>
+        <item name="colorTertiary">?attr/nhTertiary</item>
+        <item name="colorOnTertiary">?attr/nhOnTertiary</item>
+        <item name="colorTertiaryContainer">?attr/nhTertiaryContainer</item>
+        <item name="colorOnTertiaryContainer">?attr/nhOnTertiaryContainer</item>
 
         <item name="colorError">@color/md_theme_error</item>
         <item name="colorOnError">@color/md_theme_onError</item>
@@ -146,10 +158,10 @@
         <item name="colorSurfaceContainerHigh">@color/md_theme_surfaceContainerHigh</item>
         <item name="colorSurfaceContainerHighest">@color/md_theme_surfaceContainerHighest</item>
 
-        <item name="colorOutline">@color/md_theme_outline</item>
+        <item name="colorOutline">?attr/nhOutline</item>
         <item name="colorOutlineVariant">@color/md_theme_outlineVariant</item>
 
-        <item name="colorSurfaceTint">@color/md_theme_surfaceTint</item>
+        <item name="colorSurfaceTint">?attr/nhPrimary</item>
 
         <!-- Game viewport color (used by NHW_Map, MinimapWidget,
              SecondaryScreenPresentation) -->
@@ -249,5 +261,49 @@
         <item name="cornerSize">16dp</item>
     </style>
 
+
+    <style name="ThemeOverlay.ForkFront.Green" parent="">
+        <item name="colorPrimary">#39FF6A</item>
+        <item name="nhPrimary">#39FF6A</item>
+        <item name="colorOnPrimary">#00210B</item>
+        <item name="nhOnPrimary">#00210B</item>
+        <item name="colorPrimaryContainer">#0B4D22</item>
+        <item name="nhPrimaryContainer">#0B4D22</item>
+        <item name="colorOnPrimaryContainer">#B9FFC9</item>
+        <item name="nhOnPrimaryContainer">#B9FFC9</item>
+        <item name="colorTertiary">#C6FF3D</item>
+        <item name="nhTertiary">#C6FF3D</item>
+        <item name="colorOnTertiary">#1F2B00</item>
+        <item name="nhOnTertiary">#1F2B00</item>
+        <item name="colorTertiaryContainer">#3E5200</item>
+        <item name="nhTertiaryContainer">#3E5200</item>
+        <item name="colorOnTertiaryContainer">#E4FFB0</item>
+        <item name="nhOnTertiaryContainer">#E4FFB0</item>
+        <item name="colorOutline">#3F8F5A</item>
+        <item name="nhOutline">#3F8F5A</item>
+        <item name="colorSurfaceTint">#39FF6A</item>
+    </style>
+
+    <style name="ThemeOverlay.ForkFront.Amber" parent="">
+        <item name="colorPrimary">#FFB300</item>
+        <item name="nhPrimary">#FFB300</item>
+        <item name="colorOnPrimary">#2B1B00</item>
+        <item name="nhOnPrimary">#2B1B00</item>
+        <item name="colorPrimaryContainer">#5C3D00</item>
+        <item name="nhPrimaryContainer">#5C3D00</item>
+        <item name="colorOnPrimaryContainer">#FFE0A6</item>
+        <item name="nhOnPrimaryContainer">#FFE0A6</item>
+        <item name="colorTertiary">#FF6E2E</item>
+        <item name="nhTertiary">#FF6E2E</item>
+        <item name="colorOnTertiary">#3A0F00</item>
+        <item name="nhOnTertiary">#3A0F00</item>
+        <item name="colorTertiaryContainer">#6E2300</item>
+        <item name="nhTertiaryContainer">#6E2300</item>
+        <item name="colorOnTertiaryContainer">#FFD2BF</item>
+        <item name="nhOnTertiaryContainer">#FFD2BF</item>
+        <item name="colorOutline">#9C7A3A</item>
+        <item name="nhOutline">#9C7A3A</item>
+        <item name="colorSurfaceTint">#FFB300</item>
+    </style>
 </resources>
 

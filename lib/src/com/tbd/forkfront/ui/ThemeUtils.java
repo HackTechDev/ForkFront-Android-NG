@@ -22,6 +22,43 @@ public final class ThemeUtils {
     AppCompatDelegate.setDefaultNightMode(Integer.parseInt(mode));
   }
 
+  /** The colour palette chosen in the settings: "neon" (the theme's own), "green" or "amber". */
+  public static String palette(Context context) {
+    return PreferenceManager.getDefaultSharedPreferences(context).getString("colorPalette", "neon");
+  }
+
+  /** The overlay of the chosen palette, or 0 for the theme's own colours. Dark theme only. */
+  public static int paletteOverlay(Context context) {
+    int night =
+        context.getResources().getConfiguration().uiMode
+            & android.content.res.Configuration.UI_MODE_NIGHT_MASK;
+    if (night != android.content.res.Configuration.UI_MODE_NIGHT_YES) return 0;
+    switch (palette(context)) {
+      case "green":
+        return R.style.ThemeOverlay_ForkFront_Green;
+      case "amber":
+        return R.style.ThemeOverlay_ForkFront_Amber;
+      default:
+        return 0;
+    }
+  }
+
+  /** Puts the chosen palette over the theme. Call it before setContentView(). */
+  public static void applyPalette(android.app.Activity activity) {
+    int overlay = paletteOverlay(activity);
+    if (overlay != 0) activity.getTheme().applyStyle(overlay, true);
+  }
+
+  /**
+   * An accent colour: the resource of the theme, or the colour of the palette chosen in the
+   * settings.
+   */
+  @ColorInt
+  public static int accent(Context context, @ColorRes int colorRes, @AttrRes int paletteAttr) {
+    if (paletteOverlay(context) == 0) return ContextCompat.getColor(context, colorRes);
+    return resolveColor(context, paletteAttr, colorRes);
+  }
+
   public static MaterialButton createButtonText(Context context) {
     MaterialButton btn =
         new MaterialButton(
@@ -40,7 +77,9 @@ public final class ThemeUtils {
     btn.setBackgroundTintList(android.content.res.ColorStateList.valueOf(surfaceColor));
 
     btn.setTextColor(ContextCompat.getColor(context, R.color.nh_button_text));
-    btn.setStrokeColor(ContextCompat.getColorStateList(context, R.color.nh_button_stroke));
+    btn.setStrokeColor(
+        android.content.res.ColorStateList.valueOf(
+            accent(context, R.color.nh_button_stroke, R.attr.nhPrimary)));
 
     return btn;
   }

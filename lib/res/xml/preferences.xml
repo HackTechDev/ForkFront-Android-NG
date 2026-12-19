@@ -211,6 +211,13 @@
 			android:max="50"/>
 
 		<androidx.preference.CheckBoxPreference
+			android:title="@string/pref_edge_markers"
+			android:summary="@string/pref_edge_markers_summary"
+			android:persistent="true"
+			android:defaultValue="true"
+			android:key="edgeMarkers"/>
+
+		<androidx.preference.CheckBoxPreference
 			android:title="@string/pref_monospace"
 			android:summary="@string/pref_monospace_summary"
 			android:persistent="true"

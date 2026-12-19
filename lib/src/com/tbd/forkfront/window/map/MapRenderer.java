@@ -18,6 +18,8 @@ import com.tbd.forkfront.window.text.TextAttr;
 class MapRenderer {
   private final NHW_Map mMap;
   private MapViewport mViewport;
+  private EdgeMarkers mEdgeMarkers;
+  private volatile boolean mShowEdgeMarkers = true;
   TextPaint mPaint;
   Typeface mTypeface;
   final float mBaseTextSize;
@@ -40,6 +42,9 @@ class MapRenderer {
 
     // Apply smooth tile scaling preference
     updateTileFiltering();
+    mShowEdgeMarkers =
+        PreferenceManager.getDefaultSharedPreferences(mMap.mContext)
+            .getBoolean("edgeMarkers", true);
 
     // Create preference change listener (registered in surfaceCreated)
     mPrefListener =
@@ -48,6 +53,9 @@ class MapRenderer {
           public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
             if ("smoothTileScaling".equals(key)) {
               updateTileFiltering();
+              if (mMap.mUI != null) mMap.mUI.requestRedraw();
+            } else if ("edgeMarkers".equals(key)) {
+              mShowEdgeMarkers = sharedPreferences.getBoolean(key, true);
               if (mMap.mUI != null) mMap.mUI.requestRedraw();
             }
           }
@@ -85,6 +93,17 @@ class MapRenderer {
       drawBorder(canvas);
       if (isTTY) drawAscii(canvas);
       else drawTiles(canvas);
+      if (mShowEdgeMarkers) {
+        if (mEdgeMarkers == null) mEdgeMarkers = new EdgeMarkers(mMap.mDisplayDensity);
+        mEdgeMarkers.draw(
+            canvas,
+            mMap,
+            mViewport.mCanvasRect,
+            mViewport.mViewOffset.x,
+            mViewport.mViewOffset.y,
+            getScaledTileWidth(),
+            getScaledTileHeight());
+      }
     }
   }
 

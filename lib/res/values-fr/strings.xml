@@ -668,4 +668,6 @@
     <string name="pref_hero_height_land">Hauteur du héros à l\'écran (paysage)</string>
     <string name="pref_hero_height_land_summary">La même chose, téléphone tenu en largeur</string>
     <string name="ui_recenter">Revenir au héros</string>
+    <string name="pref_edge_markers">Repères en bord d\'écran</string>
+    <string name="pref_edge_markers_summary">Quand la carte est zoomée, des flèches au bord montrent les escaliers (cyan) et les monstres (rouge) hors du cadre</string>
 </resources>

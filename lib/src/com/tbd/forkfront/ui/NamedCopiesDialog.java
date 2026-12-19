@@ -54,7 +54,10 @@ public final class NamedCopiesDialog {
         items[i] =
             copy.name
                 + "  \u00b7  "
-                + DateUtils.getRelativeTimeSpanString(copy.date, now, DateUtils.MINUTE_IN_MILLIS);
+                + (now - copy.date < DateUtils.MINUTE_IN_MILLIS
+                    ? activity.getString(R.string.named_copies_just_now)
+                    : DateUtils.getRelativeTimeSpanString(
+                        copy.date, now, DateUtils.MINUTE_IN_MILLIS));
       }
       builder.setItems(items, (d, which) -> askRestore(activity, copies.get(which)));
       builder.setNeutralButton(

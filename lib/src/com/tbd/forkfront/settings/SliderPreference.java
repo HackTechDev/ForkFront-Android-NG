@@ -13,7 +13,12 @@ public class SliderPreference extends DialogPreference {
 
   public SliderPreference(Context context, AttributeSet attrs) {
     super(context, attrs);
-    mDialogMessage = attrs.getAttributeValue(androidns, "dialogMessage");
+    // A resource gives "@<id>" as its value: read the text itself
+    int messageId = attrs.getAttributeResourceValue(androidns, "dialogMessage", 0);
+    mDialogMessage =
+        messageId != 0
+            ? context.getString(messageId)
+            : attrs.getAttributeValue(androidns, "dialogMessage");
     mSuffix = attrs.getAttributeValue(androidns, "text");
     mDefault = attrs.getAttributeIntValue(androidns, "defaultValue", 0);
     mMin = attrs.getAttributeIntValue(thisns, "min", 0);

@@ -90,6 +90,7 @@ public class NHW_Map implements NH_Window {
   private int mWid;
   final EngineCommands mCommands;
   MapTooltip mTooltip;
+  HeroAlerts mHeroAlerts;
   final MapInputCoordinator mMapInput;
   final ByteDecoder mDecoder;
   int mBorderColor;
@@ -134,6 +135,8 @@ public class NHW_Map implements NH_Window {
     mGameBackgroundColor = 0xFF000000;
     clear();
     setContext(context);
+    mHeroAlerts = new HeroAlerts(this, mDisplayDensity);
+    status.addListener(mHeroAlerts);
   }
 
   @Override

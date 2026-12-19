@@ -49,6 +49,12 @@ public class NHW_Status implements NH_Window {
     public String value;
     public int color;
 
+    /**
+     * For the hunger, the state of the engine (0 satiated, 1 not hungry, 2 hungry, 3 weak, 4
+     * fainting...); for the load, 0 unencumbered to 5 overloaded.
+     */
+    public int level;
+
     StatusField(String name) {
       this.name = name;
       this.enabled = false;
@@ -62,6 +68,7 @@ public class NHW_Status implements NH_Window {
       this.name = other.name;
       this.value = other.value;
       this.color = other.color;
+      this.level = other.level;
     }
   }
 
@@ -254,6 +261,7 @@ public class NHW_Status implements NH_Window {
     }
 
     field.color = color;
+    field.level = percent;
     notifyFieldUpdated(fieldIdx, field);
   }
 

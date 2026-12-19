@@ -682,4 +682,6 @@
     <string name="layouts_applied">Disposition « %1$s » appliquée</string>
     <string name="pref_map_tooltips">Noms sur la carte</string>
     <string name="pref_map_tooltips_summary">Un appui sur un monstre ou un objet loin du héros montre son nom. Un second appui pour y aller.</string>
+    <string name="pref_hero_alerts">Faim et charge sous le héros</string>
+    <string name="pref_hero_alerts_summary">Étiquettes colorées sous le héros : jaunes, puis rouges quand cela devient dangereux.</string>
 </resources>

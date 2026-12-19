@@ -225,6 +225,13 @@
 			android:key="mapTooltips"/>
 
 		<androidx.preference.CheckBoxPreference
+			android:title="@string/pref_hero_alerts"
+			android:summary="@string/pref_hero_alerts_summary"
+			android:persistent="true"
+			android:defaultValue="true"
+			android:key="heroAlerts"/>
+
+		<androidx.preference.CheckBoxPreference
 			android:title="@string/pref_monospace"
 			android:summary="@string/pref_monospace_summary"
 			android:persistent="true"

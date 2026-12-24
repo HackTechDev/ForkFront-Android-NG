@@ -167,7 +167,9 @@ public class NH_GetLine {
           new OnKeyListener() {
             @Override
             public boolean onKey(View v, int keyCode, KeyEvent event) {
-              if (event.getAction() != KeyEvent.ACTION_DOWN) return false;
+              // The release of the Enter that ran the command: it would move the focus to a button
+              if (event.getAction() != KeyEvent.ACTION_DOWN)
+                return keyCode == KeyEvent.KEYCODE_ENTER;
 
               if (keyCode == KeyEvent.KEYCODE_ENTER) ok();
               else if (keyCode == KeyEvent.KEYCODE_BACK || keyCode == KeyEvent.KEYCODE_ESCAPE)
@@ -288,6 +290,7 @@ public class NH_GetLine {
       if (mRoot != null) {
         mRoot.setVisibility(View.GONE);
         super.dismiss();
+        Util.focusGame(mContext);
         mState.getMapInput().showControls();
       }
       mUI = null;

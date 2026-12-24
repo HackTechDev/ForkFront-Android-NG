@@ -276,6 +276,7 @@ public class NH_CharacterPicker {
       mState.getGamepadContext().popContext(UiContext.CHARACTER_PICKER);
       ((ViewGroup) mRoot.getParent()).removeView(mRoot);
       mRoot = null;
+      Util.focusGame(mActivity);
     }
   }
 

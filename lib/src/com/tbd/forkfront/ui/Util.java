@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import androidx.appcompat.app.AppCompatActivity;
+import com.tbd.forkfront.R;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
@@ -62,6 +63,15 @@ public class Util {
     InputMethodManager imm =
         (InputMethodManager) context.getSystemService(Context.INPUT_METHOD_SERVICE);
     imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
+  }
+
+  /**
+   * Gives the focus back to the game once a text field is removed. In touch mode Android leaves it
+   * to nobody: the keyboard stays bound to the removed field, and takes the next keys typed.
+   */
+  public static void focusGame(Activity activity) {
+    View game = activity.findViewById(R.id.drawer_layout);
+    if (game != null) game.requestFocus();
   }
 
   public static int parseInt(String string, int def) {

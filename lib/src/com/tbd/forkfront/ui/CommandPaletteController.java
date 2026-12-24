@@ -96,12 +96,12 @@ public class CommandPaletteController {
               }
             } else if (newState == BottomSheetBehavior.STATE_COLLAPSED
                 || newState == BottomSheetBehavior.STATE_HIDDEN) {
-              if (searchViewRef != null) {
-                searchViewRef.clearFocus();
-              }
               if (mapFrame != null) {
                 mapFrame.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
               }
+              searchViewRef.clearFocus();
+              // A dialog opened by the command keeps the focus it took
+              if (mActivity.getCurrentFocus() == null) Util.focusGame(mActivity);
               mCommandPaletteListener = null;
             }
           }

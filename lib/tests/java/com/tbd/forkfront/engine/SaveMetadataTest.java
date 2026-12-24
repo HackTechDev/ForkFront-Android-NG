@@ -38,4 +38,10 @@ public class SaveMetadataTest {
     assertEquals("Solo", meta.getRole());
     assertEquals("Niv:2 PV:16(16) T:1", meta.getSummary());
   }
+
+  @Test
+  public void fileNameKeepsAccents() {
+    assertEquals("Élodie", SaveMetadata.fileName("Élodie"));
+    assertEquals("Jean_d_Arc", SaveMetadata.fileName("Jean d.Arc"));
+  }
 }

@@ -22,6 +22,7 @@ import com.tbd.forkfront.engine.TryLevel;
 import com.tbd.forkfront.gamepad.UiContext;
 import com.tbd.forkfront.ui.Util;
 import java.io.File;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -200,7 +201,8 @@ public class NH_CharacterPicker {
       mErrorText.setVisibility(View.VISIBLE);
       return false;
     }
-    if (name.length() > mMaxChars - 1) {
+    // The engine counts in bytes: an accented letter takes two
+    if (name.getBytes(StandardCharsets.UTF_8).length > mMaxChars - 1) {
       mErrorText.setText(R.string.name_too_long);
       mErrorText.setVisibility(View.VISIBLE);
       return false;
@@ -232,8 +234,7 @@ public class NH_CharacterPicker {
   // and <uid><name>.<level> while it runs. The scores and the dumplogs are kept.
   private void deleteGame(String name) {
     if (mSaveDir == null) return;
-    String quoted =
-        "(" + Pattern.quote(name) + "|" + Pattern.quote(name.replaceAll("[^a-zA-Z0-9]", "_")) + ")";
+    String quoted = Pattern.quote(SaveMetadata.fileName(name));
     Pattern saveFile = Pattern.compile("\\d+" + quoted + "(\\.meta)?");
     Pattern levelFile = Pattern.compile("\\d+" + quoted + "\\.\\d+");
     boolean ok = deleteMatching(mSaveDir, saveFile);

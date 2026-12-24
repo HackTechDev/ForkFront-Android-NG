@@ -31,10 +31,15 @@ public class SaveMetadata {
     this.hasMetadata = hasMetadata;
   }
 
+  /** The name of a character in the names of its files, as regularize() in androidunix.c. */
+  public static String fileName(String plname) {
+    return plname.replaceAll("[./ :]", "_");
+  }
+
   /** The file of this character with this ending ("" for the save itself), or null. */
   private static File findFile(File saveDir, String plname, String ending) {
     if (saveDir == null || !saveDir.isDirectory()) return null;
-    String regularized = plname.replaceAll("[^a-zA-Z0-9]", "_");
+    String regularized = fileName(plname);
     String[] suffixes = {plname + ending, regularized + ending};
     File[] entries = saveDir.listFiles();
     if (entries == null) return null;

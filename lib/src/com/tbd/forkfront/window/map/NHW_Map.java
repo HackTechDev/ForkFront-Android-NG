@@ -184,6 +184,8 @@ public class NHW_Map implements NH_Window {
     if (mIsVisible) show(mIsBlocking);
     else hide();
     updateZoomLimits();
+    // The new limits moved the zoom of the player
+    loadZoomLevel();
   }
 
   public void onConfigurationChanged(Configuration newConfig) {

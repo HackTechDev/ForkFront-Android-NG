@@ -1,5 +1,6 @@
 package com.tbd.forkfront.engine;
 
+import android.annotation.SuppressLint;
 import android.app.Application;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModel;
@@ -20,14 +21,21 @@ import java.util.Queue;
 public class NetHackViewModel extends ViewModel {
   private static final String TAG = "NetHackViewModel";
 
-  private NetHackIO mNetHackIO;
-  private NH_State mNHState;
-  private boolean mIsEngineStarted = false;
-  private String mDataPath;
+  // The engine keeps its state in C globals, so there is only one for the whole process. Android
+  // may destroy the activity and this ViewModel but keep the process: the next ViewModel must find
+  // the running game, not start a second engine over it.
+  private static final Object LOCK = new Object();
+
+  @SuppressLint("StaticFieldLeak") // Only uses an Activity while it is attached
+  private static NH_State sNHState;
+
+  private static boolean sEngineStarted;
 
   // Pending UI operations that require an Activity context
-  private final Queue<Runnable> mPendingUIOperations = new LinkedList<>();
-  private volatile AppCompatActivity mCurrentActivity; // Volatile for cross-thread visibility
+  private static final Queue<Runnable> sPendingUIOperations = new LinkedList<>();
+
+  @SuppressLint("StaticFieldLeak") // Cleared when the activity is paused
+  private static AppCompatActivity sCurrentActivity;
 
   public NetHackViewModel() {
     super();
@@ -36,32 +44,32 @@ public class NetHackViewModel extends ViewModel {
 
   /**
    * Initialize the ViewModel with Application context and decoder. Creates NetHackIO and NH_State
-   * internally using Application context. This only happens once - on first creation.
+   * internally using Application context. This only happens once in the process: a later ViewModel
+   * takes over the game that is already running.
    *
    * @param app Application context (survives Activity destruction)
    * @param decoder ByteDecoder for NetHack protocol
    */
   public void initialize(Application app, ByteDecoder decoder) {
-    if (mNHState == null) {
+    if (sNHState == null) {
       android.util.Log.d(TAG, "Initializing NetHackViewModel with Application context");
 
       // Create NetHackIO with null handler initially
       GameLanguage.applyToEngine(app);
       AutoPickup.applyToEngine(app);
       TryLevel.applyToEngine(app);
-      mNetHackIO = new NetHackIO(app, null, decoder);
+      NetHackIO io = new NetHackIO(app, null, decoder);
 
       // Create NH_State which creates the handler
-      mNHState = new NH_State(app, decoder, mNetHackIO);
-
-      // Set ViewModel reference for deferred UI operations
-      mNHState.setViewModel(this);
+      sNHState = new NH_State(app, decoder, io);
 
       // Inject handler using proper API (not reflection)
-      mNetHackIO.setHandler(mNHState.getNhHandler());
+      io.setHandler(sNHState.getNhHandler());
     } else {
       android.util.Log.d(TAG, "NetHackViewModel already initialized, skipping");
     }
+    // For deferred UI operations
+    sNHState.setViewModel(this);
   }
 
   /**
@@ -74,19 +82,16 @@ public class NetHackViewModel extends ViewModel {
   public void attachActivity(AppCompatActivity activity) {
     android.util.Log.d(TAG, "Attaching Activity: " + activity.getClass().getSimpleName());
 
-    synchronized (this) {
-      mCurrentActivity = activity;
-
-      if (mNHState != null) {
-        mNHState.setContext(activity);
-      }
-    }
-
     // Process pending operations without holding lock (prevents deadlock)
     List<Runnable> pending = new ArrayList<>();
-    synchronized (mPendingUIOperations) {
-      pending.addAll(mPendingUIOperations);
-      mPendingUIOperations.clear();
+    synchronized (LOCK) {
+      sCurrentActivity = activity;
+
+      if (sNHState != null) {
+        sNHState.setContext(activity);
+      }
+      pending.addAll(sPendingUIOperations);
+      sPendingUIOperations.clear();
     }
 
     int queueDepth = pending.size();
@@ -105,11 +110,11 @@ public class NetHackViewModel extends ViewModel {
    * background). UI operations will be queued until a new Activity is attached.
    */
   public void detachActivity() {
-    synchronized (this) {
-      if (mCurrentActivity != null) {
+    synchronized (LOCK) {
+      if (sCurrentActivity != null) {
         android.util.Log.d(
-            TAG, "Detaching Activity: " + mCurrentActivity.getClass().getSimpleName());
-        mCurrentActivity = null;
+            TAG, "Detaching Activity: " + sCurrentActivity.getClass().getSimpleName());
+        sCurrentActivity = null;
       }
     }
   }
@@ -122,15 +127,15 @@ public class NetHackViewModel extends ViewModel {
    * @param operation Runnable to execute on Activity (will run on UI thread)
    */
   public void runOnActivity(Runnable operation) {
-    synchronized (this) {
-      if (mCurrentActivity != null && !mCurrentActivity.isFinishing()) {
-        mCurrentActivity.runOnUiThread(operation);
+    synchronized (LOCK) {
+      if (sCurrentActivity != null && !sCurrentActivity.isFinishing()) {
+        sCurrentActivity.runOnUiThread(operation);
         android.util.Log.d(TAG, "Posted UI operation to current Activity");
         return;
       }
-      mPendingUIOperations.add(operation);
+      sPendingUIOperations.add(operation);
       android.util.Log.d(
-          TAG, "Queued UI operation (queue depth: " + mPendingUIOperations.size() + ")");
+          TAG, "Queued UI operation (queue depth: " + sPendingUIOperations.size() + ")");
     }
   }
 
@@ -140,14 +145,18 @@ public class NetHackViewModel extends ViewModel {
    * @param dataPath Path to NetHack data directory
    */
   public void startEngine(String dataPath) {
-    if (!mIsEngineStarted && mNHState != null) {
+    if (!sEngineStarted && sNHState != null) {
       android.util.Log.d(TAG, "Starting NetHack engine with data path: " + dataPath);
-      mDataPath = dataPath;
-      mNHState.startNetHack(dataPath);
-      mIsEngineStarted = true;
-    } else if (mIsEngineStarted) {
+      sNHState.startNetHack(dataPath);
+      sEngineStarted = true;
+    } else if (sEngineStarted) {
       android.util.Log.d(TAG, "Engine already started, ignoring startEngine() call");
     }
+  }
+
+  /** Whether the engine runs, and uses its files. */
+  public boolean isEngineStarted() {
+    return sEngineStarted;
   }
 
   /**
@@ -156,7 +165,7 @@ public class NetHackViewModel extends ViewModel {
    * @return NH_State instance, or null if not yet initialized
    */
   public NH_State getState() {
-    return mNHState;
+    return sNHState;
   }
 
   /**
@@ -168,8 +177,8 @@ public class NetHackViewModel extends ViewModel {
   @Override
   protected void onCleared() {
     android.util.Log.d(TAG, "NetHackViewModel cleared - saving the state");
-    if (mNHState != null) {
-      mNHState.getCommands().saveState();
+    if (sNHState != null) {
+      sNHState.getCommands().saveState();
     }
     super.onCleared();
   }

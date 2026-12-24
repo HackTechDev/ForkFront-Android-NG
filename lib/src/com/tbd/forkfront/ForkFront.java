@@ -314,6 +314,9 @@ public class ForkFront extends AppCompatActivity implements ForkFrontHost {
     // Set up command palette bottom sheet
     mCommandPaletteController.setup();
 
+    // The activity was made again while the game runs: its files are in use, and up to date
+    if (mViewModel.isEngineStarted()) return;
+
     // Get progress UI elements
     View loadingOverlay = findViewById(R.id.loading_overlay);
     LinearProgressIndicator progressBar = findViewById(R.id.asset_progress);

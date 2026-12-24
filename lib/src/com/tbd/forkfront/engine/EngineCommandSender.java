@@ -36,8 +36,9 @@ public interface EngineCommandSender {
   void sendCancelSelectCmd();
 
   // Lifecycle and sync
+  /** See {@link NetHackIO#sendExtCmd}. */
   @AnyThread
-  void pushInput(String str);
+  void sendExtCmd(String name);
 
   @AnyThread
   void saveAndQuit();

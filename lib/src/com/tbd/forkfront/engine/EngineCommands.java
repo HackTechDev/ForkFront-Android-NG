@@ -37,9 +37,7 @@ public final class EngineCommands {
 
   public void sendStringCmd(String str) {
     if (str.startsWith("#")) {
-      String cmd = str.substring(1).trim();
-      mIO.pushInput(cmd);
-      mIO.sendKeyCmd('#');
+      mIO.sendExtCmd(str.substring(1).trim());
     } else {
       mIO.sendLineCmd(str);
     }

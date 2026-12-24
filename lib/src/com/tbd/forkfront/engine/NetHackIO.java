@@ -10,8 +10,8 @@ import com.tbd.forkfront.window.menu.MenuItem;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.concurrent.ConcurrentLinkedQueue;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
@@ -28,7 +28,7 @@ public class NetHackIO implements EngineCommandSender {
   private final Thread mThread;
   private final ByteDecoder mDecoder;
   private final String mLibraryName;
-  private final ConcurrentLinkedQueue<Cmd> mCmdQue;
+  private final LinkedBlockingQueue<Cmd> mCmdQue;
   private int mNextWinId;
   private int mMessageWid;
   private volatile int mIsReady;
@@ -36,8 +36,11 @@ public class NetHackIO implements EngineCommandSender {
   private volatile CountDownLatch mSaveStateLatch;
   private String mDataDir;
 
-  /** Key that runs the command prepared by an EquipCmd, or 0. Only for the engine thread. */
-  private int mEquipKey;
+  /**
+   * Key that runs the command prepared by an EquipCmd or an ExtendedCmd, or 0. Only for the engine
+   * thread.
+   */
+  private int mPreparedKey;
 
   // TODO make responses explicit on requests instead of queuing them up
   enum CmdType {
@@ -50,6 +53,7 @@ public class NetHackIO implements EngineCommandSender {
     OBJECT_INFO,
     QUERY,
     EQUIP,
+    EXTENDED,
     ABORT;
   }
 
@@ -132,6 +136,19 @@ public class NetHackIO implements EngineCommandSender {
     @Override
     public CmdType type() {
       return CmdType.EQUIP;
+    }
+  }
+
+  private static class ExtendedCmd implements Cmd {
+    private final String name;
+
+    ExtendedCmd(String name) {
+      this.name = name;
+    }
+
+    @Override
+    public CmdType type() {
+      return CmdType.EXTENDED;
     }
   }
 
@@ -232,7 +249,7 @@ public class NetHackIO implements EngineCommandSender {
     mDecoder = decoder;
     mLibraryName = app.getResources().getString(R.string.libraryName);
     mNextWinId = 1;
-    mCmdQue = new ConcurrentLinkedQueue<>();
+    mCmdQue = new LinkedBlockingQueue<>();
     // Use main looper explicitly - works without Activity context
     // Handler posts JNI callbacks to main thread regardless of Activity state
     mHandler = new Handler(Looper.getMainLooper());
@@ -373,6 +390,17 @@ public class NetHackIO implements EngineCommandSender {
     mCmdQue.add(new KeyCmd(key));
   }
 
+  /**
+   * Runs an extended command, given without its '#'. Ignored if the game is not waiting for a
+   * command when its turn comes.
+   */
+  public void sendExtCmd(String name) {
+    if (mNhHandler != null) {
+      mNhHandler.hideDPad();
+    }
+    mCmdQue.add(new ExtendedCmd(name));
+  }
+
   public void sendDirKeyCmd(char key) {
     if (mNhHandler != null) {
       mNhHandler.hideDPad();
@@ -414,15 +442,13 @@ public class NetHackIO implements EngineCommandSender {
   // Receive commands called from nethack thread
 
   private Cmd removeFromQue() {
-    Cmd cmd = mCmdQue.poll();
-    while (cmd == null) {
+    while (true) {
       try {
-        Thread.sleep(50);
+        return mCmdQue.take();
       } catch (InterruptedException e) {
+        // Nothing interrupts the engine: wait again
       }
-      cmd = mCmdQue.poll();
     }
-    return cmd;
   }
 
   private void handleSpecialCmds(Cmd cmd) {
@@ -450,8 +476,11 @@ public class NetHackIO implements EngineCommandSender {
         break;
       case EQUIP:
         EquipCmd equip = (EquipCmd) cmd;
-        mEquipKey = PrepareEquip(equip.slot, equip.letter);
-        if (mEquipKey == 0) mHandler.post(equip.refused);
+        mPreparedKey = PrepareEquip(equip.slot, equip.letter);
+        if (mPreparedKey == 0) mHandler.post(equip.refused);
+        break;
+      case EXTENDED:
+        mPreparedKey = PrepareExtCmd(((ExtendedCmd) cmd).name);
         break;
     }
   }
@@ -470,7 +499,7 @@ public class NetHackIO implements EngineCommandSender {
     do {
       cmd = removeFromQue();
       handleSpecialCmds(cmd);
-    } while (mEquipKey == 0
+    } while (mPreparedKey == 0
         && cmd.type() != cmd0
         && cmd.type() != cmd1
         && cmd.type() != CmdType.ABORT);
@@ -526,9 +555,9 @@ public class NetHackIO implements EngineCommandSender {
 
     if (cmd.type() == CmdType.KEY) {
       key = ((KeyCmd) cmd).key;
-    } else if (cmd.type() == CmdType.EQUIP) {
-      key = mEquipKey;
-      mEquipKey = 0;
+    } else if (cmd.type() == CmdType.EQUIP || cmd.type() == CmdType.EXTENDED) {
+      key = mPreparedKey;
+      mPreparedKey = 0;
     } else if (cmd.type() == CmdType.POS) {
       key = ((PosCmd) cmd).key;
       pos[0] = ((PosCmd) cmd).x;
@@ -999,5 +1028,5 @@ public class NetHackIO implements EngineCommandSender {
 
   private native int PrepareEquip(int slot, int letter);
 
-  public native void pushInput(String str);
+  private native int PrepareExtCmd(String name);
 }
